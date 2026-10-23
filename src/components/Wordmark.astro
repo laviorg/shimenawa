@@ -3,12 +3,19 @@ import source from '../assets/brand/wordmark.svg?raw';
 
 interface Props {
   class?: string;
+  inline?: boolean;
 }
 
-const { class: className = 'wordmark' } = Astro.props;
+const { class: className = 'wordmark', inline = false } = Astro.props;
 const svg = source
   .trim()
   .replace('<svg ', `<svg class="${className}" aria-hidden="true" focusable="false" `);
 ---
 
-<Fragment set:html={svg} />
+{
+  inline ? (
+    <Fragment set:html={svg} />
+  ) : (
+    <span class={className} aria-hidden="true" />
+  )
+}

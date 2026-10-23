@@ -1,13 +1,4 @@
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
   font-family: "Noto Sans JP";
   font-style: normal;
   font-weight: 500;
@@ -26,7 +17,7 @@
   --shadow: 0 18px 50px rgba(35, 24, 21, 0.08);
   --header: 72px;
   --sans: "Manrope Variable", "Segoe UI", sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Liberation Serif", Georgia, "Times New Roman", serif;
   --jp: "Noto Sans JP", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
   --radius: 32px;
   --wrap: min(1180px, calc(100% - 40px));
@@ -145,9 +136,20 @@ textarea {
 
 .wordmark {
   display: block;
+  color: var(--ink);
+  background-color: currentColor;
+  aspect-ratio: 2853.5 / 369.3;
+  -webkit-mask: url("/logo.svg") center / contain no-repeat;
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+
+svg.wordmark {
   width: 100%;
   height: auto;
-  color: var(--ink);
+  background: none;
+  aspect-ratio: auto;
+  -webkit-mask: none;
+  mask: none;
 }
 
 .brand {
