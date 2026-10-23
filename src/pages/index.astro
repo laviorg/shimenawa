@@ -18,6 +18,10 @@ const news = articles.slice(0, 5);
   title={site.title}
   description={site.description}
   path="/"
+  preloadImage={{
+    srcset: '/shimenawa-rope-1600.avif 1600w, /shimenawa-rope-800.avif 800w, /shimenawa-rope-640.avif 640w',
+    sizes: '(min-width: 800px) 640px, min(340px, 88vw)',
+  }}
   schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
 >
   <section class="hero" data-hero>
