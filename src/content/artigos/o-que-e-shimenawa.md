@@ -4,7 +4,6 @@ description: "Shimenawa é a corda de palha que marca o sagrado no Japão. Veja 
 publishedAt: 2026-09-04
 updatedAt: 2026-10-02
 categories:
-  - talismas-e-amuletos
   - simbolos
   - cultura
 coverAlt: "Pintura em sumi-e de uma corda sagrada shimenawa com papéis shide, amarrada ao tronco de um cedro."

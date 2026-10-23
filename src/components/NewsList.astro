@@ -3,7 +3,7 @@ import type { ArticleEntry } from '../lib/articles';
 import { primaryCategory } from '../lib/articles';
 import CoverPicture from './CoverPicture.astro';
 import { coverImage } from '../lib/cover-images';
-import { articlePath, formatDotDate, isoDate } from '../lib/site';
+import { articlePath } from '../lib/site';
 
 interface Props {
   articles: ArticleEntry[];
@@ -23,9 +23,6 @@ const { articles } = Astro.props;
           <li data-reveal style={`--d:${index % 6}`}>
             <a href={articlePath(article.id)}>
               <span class="news-meta">
-                <time datetime={isoDate(article.data.publishedAt)}>
-                  {formatDotDate(article.data.publishedAt)}
-                </time>
                 <span class="news-cat">{category.short}</span>
               </span>
               <span class="news-thumb">

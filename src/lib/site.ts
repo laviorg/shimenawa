@@ -61,9 +61,9 @@ export const categories: Category[] = [
     ja: 'お守り',
     romaji: 'omamori',
     description:
-      'Omamori, ofuda, shimenawa, daruma e maneki-neko: o que protege uma casa, uma viagem ou um pedido no Japão.',
+      'Omamori, ofuda, daruma e maneki-neko: o que protege uma casa, uma viagem ou um pedido no Japão.',
     lede:
-      'Nem todo objeto de sorte é a mesma coisa. O omamori cabe no bolso e volta ao santuário. O ofuda fica na prateleira dos kami. A shimenawa marca um limite. O daruma espera um olho. O gato que chama nasceu de lenda de templo e virou peça de loja. Separar esses usos evita tratar fé viva como souvenir.',
+      'Nem todo objeto de sorte é a mesma coisa. O omamori cabe no bolso e volta ao santuário. O ofuda fica na prateleira dos kami. O daruma espera um olho. O gato que chama nasceu de lenda de templo e virou peça de loja. Separar esses usos evita tratar fé viva como souvenir.',
   },
   {
     id: 'mitologia-e-kami',

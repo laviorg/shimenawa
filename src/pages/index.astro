@@ -11,7 +11,12 @@ import { site } from '../lib/site';
 
 const articles = await getArticles();
 const featured = await featuredArticles();
-const news = articles.slice(0, 5);
+const news = articles.filter((article) => article.id !== 'kitsune-a-raposa-do-japao').slice(0, 5);
+const featuredLines: Record<string, string> = {
+  'kitsune-a-raposa-do-japao': 'O espírito que guarda os santuários de Inari.',
+  'o-que-e-shimenawa': 'A corda que dá nome a este site.',
+  'amaterasu-mitologia-xintoista': 'A deusa do sol e a origem do xintoísmo.',
+};
 ---
 
 <BaseLayout
@@ -46,17 +51,32 @@ const news = articles.slice(0, 5);
 
   <section class="sheet sheet-lead" id="portal">
     <div class="band band-lead">
-      <p class="label">(Portal)</p>
-      <p class="lead-xl" data-reveal>O Japão também se lê numa corda de palha.</p>
+      <p class="label">(O que é)</p>
+      <div>
+        <p class="lead-xl" data-reveal>Shimenawa é a corda que separa o comum do sagrado.</p>
+        <p class="band-follow" data-reveal>
+          Aqui, ela dá nome a um site sobre o que fica do outro lado: lendas, espíritos e crenças do Japão, em português.
+        </p>
+        <p class="band-action">
+          <a class="btn" href="/sobre">Conheça o site →</a>
+        </p>
+      </div>
     </div>
   </section>
 
   <section class="sheet sheet-copy">
     <div class="band band-copy">
-      <p class="label">(Leitura)</p>
-      <div class="copy-xl">
-        <p data-reveal>Numa raposa de pedra. Num amuleto que não se abre.</p>
-        <p data-reveal style="--d:1">Shimenawa explica, em português, os yokai, os kami e os objetos que protegem uma casa.</p>
+      <p class="label">(O que você encontra)</p>
+      <div>
+        <div class="copy-xl">
+          <p data-reveal>Yokai, kami e os objetos que protegem uma casa.</p>
+        </div>
+        <p class="band-follow" data-reveal style="--d:1">
+          A raposa de pedra no santuário. O amuleto que não se deve abrir. Cada matéria explica de onde vem uma crença e o que ela significa.
+        </p>
+        <p class="band-action">
+          <a class="btn" href="/categorias">Ver categorias →</a>
+        </p>
       </div>
     </div>
   </section>
@@ -64,17 +84,18 @@ const news = articles.slice(0, 5);
   <section class="band-work" id="foco">
     <ProjectHeart />
     <div class="work-inner">
-      <p class="label">(Em foco)</p>
-      <CardStack articles={featured} showCover />
+      <p class="label">(Comece por aqui)</p>
+      <CardStack articles={featured} showCover summaries={featuredLines} />
     </div>
   </section>
 
-  <section class="sheet sheet-news" id="noticias">
+  <section class="sheet sheet-news" id="recentes">
+    <span id="noticias" class="anchor-alias"></span>
     <div class="band band-news">
       <div class="news-side">
-        <p class="label">(Notícias)</p>
+        <p class="label">(Matérias recentes)</p>
         <p class="news-more">
-          <a class="btn" href="/artigos">Ver todas</a>
+          <a class="btn" href="/artigos">Todas as matérias →</a>
         </p>
       </div>
       <NewsList articles={news} />
@@ -83,9 +104,15 @@ const news = articles.slice(0, 5);
 
   <section class="sheet sheet-cta">
     <div class="band band-cta">
-      <p class="label">(Sobre)</p>
-      <p class="cta-line">Um portal sobre o que o Japão guarda na entrada de casa.</p>
-      <a class="btn" href="/sobre">Sobre</a>
+      <p class="label">(Atravesse a corda)</p>
+      <div class="cta-copy">
+        <p class="cta-line">Uma história nova a cada poucos dias.</p>
+        <p class="band-follow">Siga pelo RSS ou comece pelo arquivo. Do outro lado da corda, sempre há mais uma lenda.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="/artigos">Ver arquivo →</a>
+        <a class="btn" href="/rss.xml">RSS</a>
+      </div>
     </div>
   </section>
   <script>

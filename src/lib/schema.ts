@@ -1,6 +1,7 @@
 import {
   absoluteUrl,
   articlePath,
+  categories,
   categoryPath,
   isoDate,
   site,
@@ -127,6 +128,26 @@ export function collectionSchema(input: {
         position: index + 1,
         name: article.title,
         url: absoluteUrl(articlePath(article.slug)),
+      })),
+    },
+  };
+}
+
+export function categoryIndexSchema() {
+  return {
+    '@type': 'CollectionPage',
+    name: 'Categorias',
+    description: 'As seções do Shimenawa: lendas, yokai, kami, amuletos, símbolos e cultura.',
+    url: absoluteUrl('/categorias'),
+    inLanguage: site.locale,
+    isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: categories.map((category, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: category.name,
+        url: absoluteUrl(categoryPath(category.id)),
       })),
     },
   };

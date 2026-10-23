@@ -3,14 +3,15 @@ import type { ArticleEntry } from '../lib/articles';
 import { primaryCategory } from '../lib/articles';
 import CoverPicture from './CoverPicture.astro';
 import { coverImage } from '../lib/cover-images';
-import { articlePath, formatDotDate, isoDate } from '../lib/site';
+import { articlePath } from '../lib/site';
 
 interface Props {
   articles: ArticleEntry[];
   showCover?: boolean;
+  summaries?: Record<string, string>;
 }
 
-const { articles, showCover = false } = Astro.props;
+const { articles, showCover = false, summaries = {} } = Astro.props;
 const scope = articles.map((_, index) => `--c${index}`).join(', ');
 ---
 
@@ -41,17 +42,16 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
                   )}
                   <div class="stack-copy">
                     <div class="stack-text">
-                      <p class="eyebrow">
-                        {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
-                      </p>
-                      <h2>
-                        <a href={href}>{article.data.title}</a>
-                      </h2>
-                      <p>{article.data.description}</p>
+                      <div class="stack-heading">
+                        {!showCover && <p class="eyebrow">{category.short}</p>}
+                        <h2>
+                          <a href={href}>{article.data.title}</a>
+                        </h2>
+                      </div>
+                      <p>{summaries[article.id] ?? article.data.description}</p>
                     </div>
-                    <a class="btn" href={href}>
+                    <a class="btn" href={href} aria-label={`Ler: ${article.data.title}`}>
                       Ler
-                      <span class="sr-only">: {article.data.title}</span>
                     </a>
                   </div>
                 </div>

@@ -4,8 +4,8 @@ description: "Yuki-onna é a mulher da neve. Veja as versões regionais, o conto
 publishedAt: 2026-10-19
 updatedAt: 2026-10-21
 categories:
-  - lendas
   - yokai
+  - lendas
 coverAlt: "Pintura em sumi-e da yuki-onna, mulher de cabelos longos e quimono branco, numa nevasca."
 faq:
   - q: "Quem é a yuki-onna?"

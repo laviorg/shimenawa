@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, categoryIndexSchema } from '../../lib/schema';
+import { categories, categoryPath, site } from '../../lib/site';
+
+const title = `Categorias | ${site.name}`;
+const description = 'Yokai, kami, lendas, símbolos, amuletos e cultura: as seções do Shimenawa.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Categorias', path: '/categorias' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/categorias"
+  schemas={[breadcrumbSchema(crumbs), categoryIndexSchema()]}
+>
+  <section class="split">
+    <p class="label">(Seções)</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Categorias</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Categorias</h1>
+      <p class="lede" data-reveal>
+        Yokai, kami e os objetos que protegem uma casa. Cada seção explica de onde vem uma crença e o que ela significa.
+      </p>
+      <div class="prose" style="margin-top:28px;">
+        <ul>
+          {
+            categories.map((category) => (
+              <li>
+                <a href={categoryPath(category.id)}>{category.name}</a>
+                {' — '}
+                {category.description}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

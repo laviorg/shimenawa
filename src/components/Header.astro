@@ -8,7 +8,7 @@ const latest = (await getArticles()).slice(0, 4);
 const pill = [
   { href: '/sobre', label: 'SOBRE' },
   { href: '/artigos', label: 'MATÉRIAS' },
-  { href: '/#noticias', label: 'NOTÍCIAS' },
+  { href: '/#recentes', label: 'RECENTES' },
   { href: '/categorias/lendas', label: 'LENDAS' },
   { href: '/categorias/yokai', label: 'YOKAI' },
 ];
@@ -71,7 +71,7 @@ const pill = [
       <a class="menu-md" href="/politica-de-privacidade"><span>Privacidade</span></a>
     </div>
     <div class="menu-col">
-      <a class="menu-xl" href="/artigos"><span>Categorias</span></a>
+      <a class="menu-xl" href="/categorias"><span>Categorias</span></a>
       {
         categories.map((category) => (
           <a class="menu-md" href={`/categorias/${category.id}`}>
@@ -81,7 +81,7 @@ const pill = [
       }
     </div>
     <div class="menu-col">
-      <a class="menu-xl" href="/artigos"><span>Notícias</span></a>
+      <a class="menu-xl" href="/#recentes"><span>Recentes</span></a>
       {
         latest.map((article) => (
           <a class="menu-sm" href={articlePath(article.id)}>
