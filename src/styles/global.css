@@ -131,7 +131,18 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 0 16px 0 10px;
-  background: var(--bg);
+  background: rgba(247, 246, 243, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .site-header.is-hidden {
+  transform: translateY(-110%);
+}
+
+body.menu-open .site-header {
+  transform: none;
 }
 
 .wordmark {
@@ -226,7 +237,24 @@ body.menu-open .menu-btn .bars span:nth-child(3) {
   box-shadow: 0 10px 30px rgba(35, 24, 21, 0.06);
 }
 
+.pill-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 0;
+  width: 100px;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: var(--ink);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
 .pill a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -236,11 +264,27 @@ body.menu-open .menu-btn .bars span:nth-child(3) {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 .pill a:hover,
 .pill a[aria-current="page"] {
   background: var(--ink);
+  color: var(--white);
+}
+
+.js .pill.is-live .pill-thumb {
+  opacity: 1;
+}
+
+.js .pill.is-live a,
+.js .pill.is-live a:hover,
+.js .pill.is-live a[aria-current="page"] {
+  background: transparent;
+  color: var(--ink);
+}
+
+.js .pill.is-live a.is-lit {
   color: var(--white);
 }
 
@@ -328,6 +372,10 @@ main {
   padding: 24px 16px 8px;
 }
 
+.hero-parallax {
+  width: min(1080px, 100%);
+}
+
 .hero-lockup {
   display: grid;
   justify-items: center;
@@ -335,10 +383,55 @@ main {
   margin: 0;
 }
 
+.hero-draw {
+  display: block;
+  width: 100%;
+}
+
 .hero-wordmark {
   display: block;
   width: min(1080px, calc(100vw - 48px));
   height: auto;
+}
+
+.js .hero-draw {
+  animation: hero-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.js .gold-rule,
+.js .hero-lead {
+  animation: hero-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes hero-draw {
+  from { transform: translateY(24px) scale(0.985); }
+  to { transform: none; }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .js .hero-parallax {
+    animation-name: hero-drift;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@keyframes hero-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-28px); }
 }
 
 .about-mark {
@@ -391,6 +484,14 @@ main {
   text-transform: uppercase;
 }
 
+.hero-foot span {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-foot span:hover {
+  transform: translateX(6px);
+}
+
 .split {
   display: grid;
   grid-template-columns: 1fr;
@@ -411,10 +512,16 @@ main {
 
 .label {
   margin: 0;
+  width: fit-content;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.split, .footer-grid > div):hover .label {
+  transform: translateX(8px);
 }
 
 .display {
@@ -465,6 +572,11 @@ main {
 
 .path-go {
   font-size: 1.2rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.path:hover .path-go {
+  transform: translateX(6px);
 }
 
 .path:hover .path-name {
@@ -503,29 +615,89 @@ main {
 .stack {
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-sentinel {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
 }
 
 .stack-card {
   position: sticky;
-  top: calc(var(--header) + 16px + var(--i, 0) * 14px);
-  z-index: 1;
+  top: calc(var(--header) + 12px + var(--i, 0) * 14px);
+  z-index: calc(var(--i, 0) + 1);
+  margin: 0 0 18px;
+}
+
+.stack-card:last-child {
+  margin-bottom: 0;
+}
+
+.stack-motion {
+  position: relative;
+  transform-origin: center top;
+  border-radius: var(--radius);
+}
+
+.stack-motion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: rgba(35, 24, 21, 0.16);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stack-face {
+  position: relative;
   display: grid;
   gap: 18px;
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 22px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: 0 22px 48px rgba(35, 24, 21, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-card:hover .stack-face.is-in {
+  transform: translateY(-8px);
+}
+
+.stack-card:hover .stack-face::after {
+  opacity: 1;
 }
 
 @media (min-width: 800px) {
-  .stack-card {
+  .stack-face {
     grid-template-columns: 168px minmax(0, 1fr) auto;
     align-items: center;
     min-height: 230px;
     padding: 28px;
     gap: 28px;
+  }
+
+  .stack-face:not(:has(.stack-visual)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 }
 
@@ -540,6 +712,12 @@ main {
   width: 100%;
   height: 140%;
   display: block;
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-card:hover .stack-visual svg {
+  transform: scale(1.06);
 }
 
 @media (min-width: 800px) {
@@ -593,10 +771,12 @@ main {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   width: fit-content;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
 .btn:hover {
   background: #000;
+  transform: translateY(-2px);
 }
 
 .news {
@@ -627,6 +807,10 @@ main {
 }
 
 .news-title {
+  position: relative;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -691,8 +875,7 @@ main {
 }
 
 .crumbs a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .article-head h1 {
@@ -726,8 +909,7 @@ main {
 }
 
 .meta a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .cover-frame {
@@ -839,14 +1021,59 @@ main {
   margin-top: 0.35em;
 }
 
+.crumbs a,
+.meta a,
+.toc a,
+.footer-grid li a,
+.stack-card h2 a,
+.prose a,
+.news-title {
+  position: relative;
+  text-decoration: none;
+}
+
+.crumbs a::after,
+.meta a::after,
+.toc a::after,
+.footer-grid li a::after,
+.stack-card h2 a::after,
+.prose a::after,
+.news-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crumbs a:hover::after,
+.meta a:hover::after,
+.toc a:hover::after,
+.footer-grid li a:hover::after,
+.stack-card h2 a:hover::after,
+.prose a:hover::after,
+.news a:hover .news-title::after {
+  transform: scaleX(1);
+}
+
+.toc a::after,
+.footer-grid li a::after {
+  bottom: 8px;
+}
+
 .prose a {
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 .prose a:hover {
-  background: rgba(214, 181, 105, 0.45);
+  background-color: rgba(214, 181, 105, 0.45);
 }
 
 .prose blockquote {
@@ -1032,15 +1259,182 @@ textarea {
   letter-spacing: -0.03em;
 }
 
-.js [data-reveal] {
+.js [data-reveal],
+.js .prose > :is(h2, h3, p, ul, ol, blockquote, figure),
+.js .prose .faq > :is(h2, .faq-item),
+.js .prose .related > h2 {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(24px);
 }
 
-.js [data-reveal].is-in {
+.js .cover-frame {
+  transform: translateY(24px);
+}
+
+.js [data-reveal].is-in,
+.js .prose > .is-in,
+.js .prose .faq > .is-in,
+.js .prose .related > h2.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  animation: reveal-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+
+.js .cover-frame.is-in {
+  transform: none;
+  animation: reveal-slide 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-slide {
+  from { transform: translateY(24px); }
+  to { transform: none; }
+}
+
+.ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: var(--wrap);
+  margin: 0 auto;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+
+.ticker.is-paused .ticker-track,
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-track span {
+  padding-right: 2.4rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker-track span::before {
+  content: "·";
+  margin-right: 2.4rem;
+  opacity: 0.4;
+}
+
+.ticker-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@supports (animation-timeline: view()) {
+  .stack-sentinel {
+    height: 320px;
+    margin-bottom: -320px;
+  }
+
+  .js .stack-motion {
+    animation-name: stack-scale;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: exit 0% exit 100%;
+  }
+
+  .js .stack-motion::after {
+    animation-name: stack-shade;
+    animation-duration: auto;
+    animation-timeline: inherit;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@keyframes stack-scale {
+  from { transform: scale(1); }
+  to { transform: scale(0.95); }
+}
+
+@keyframes stack-shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@supports not (animation-timeline: view()) {
+  .js .stack-motion,
+  .js .stack-motion::after {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js .stack-card.is-covered .stack-motion {
+    transform: scale(0.95);
+  }
+
+  .js .stack-card.is-covered .stack-motion::after {
+    opacity: 1;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1049,11 +1443,82 @@ textarea {
   }
 
   .js [data-reveal],
-  .menu-btn .bars span {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .js .prose > :is(h2, h3, p, ul, ol, blockquote, figure),
+  .js .prose .faq > :is(h2, .faq-item),
+  .js .prose .related > h2,
+  .js .cover-frame {
+    transform: none;
   }
+
+  .js [data-reveal].is-in,
+  .js .prose > .is-in,
+  .js .prose .faq > .is-in,
+  .js .prose .related > h2.is-in,
+  .js .cover-frame.is-in {
+    animation: none;
+    transform: none;
+    transition: opacity 0.35s linear;
+  }
+
+  .js .hero-draw,
+  .js .gold-rule,
+  .js .hero-lead,
+  .js .hero-parallax,
+  .ticker-track,
+  .js .stack-motion,
+  .site-header,
+  .label,
+  .path-go,
+  .hero-foot span,
+  .stack-face,
+  .stack-visual svg,
+  .btn,
+  .menu-btn .bars span,
+  .crumbs a::after,
+  .meta a::after,
+  .toc a::after,
+  .footer-grid li a::after,
+  .stack-card h2 a::after,
+  .prose a::after,
+  .news-title::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .js .hero-draw,
+  .js .gold-rule,
+  .js .hero-lead,
+  .js .stack-motion {
+    opacity: 1 !important;
+  }
+
+  .js .stack-motion::after,
+  .pill-thumb,
+  .stack-face::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .ticker-btn {
+    display: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: 180ms linear both vt-fade-out !important;
+  }
+
+  ::view-transition-new(root) {
+    animation: 180ms linear both vt-fade-in !important;
+  }
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
 }
 
 @media print {

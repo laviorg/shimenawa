@@ -75,8 +75,8 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
           </ol>
         </nav>
         <h1>{article.data.title}</h1>
-        <p class="dek">{article.data.description}</p>
-        <p class="meta">
+        <p class="dek" data-reveal style="--d:0">{article.data.description}</p>
+        <p class="meta" data-reveal style="--d:1">
           <a href="/sobre#nicholas">{site.author}</a>
           <span aria-hidden="true">·</span>
           <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>

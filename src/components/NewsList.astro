@@ -15,10 +15,10 @@ const { articles } = Astro.props;
     <p class="empty">Nenhuma matéria nesta seção ainda.</p>
   ) : (
     <ol class="news">
-      {articles.map((article) => {
+      {articles.map((article, index) => {
         const category = primaryCategory(article);
         return (
-          <li>
+          <li data-reveal style={`--d:${index % 6}`}>
             <a href={articlePath(article.id)}>
               <time datetime={isoDate(article.data.publishedAt)}>
                 {formatDotDate(article.data.publishedAt)}

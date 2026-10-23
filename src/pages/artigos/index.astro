@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NewsList from '../../components/NewsList.astro';
+import CardStack from '../../components/CardStack.astro';
 import { getArticles } from '../../lib/articles';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { site } from '../../lib/site';
@@ -32,13 +32,13 @@ const crumbs = [
         </ol>
       </nav>
       <h1 class="page-title">Matérias</h1>
-      <p class="lede">
+      <p class="lede" data-reveal>
         Textos de {site.author} sobre o que o Japão conta, protege e repete. A data segue o calendário do portal.
       </p>
     </div>
   </section>
   <section class="split" style="padding-top:0;">
     <p class="label">(Arquivo)</p>
-    <NewsList articles={articles} />
+    <CardStack articles={articles} />
   </section>
 </BaseLayout>

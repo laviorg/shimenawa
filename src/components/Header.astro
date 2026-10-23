@@ -30,6 +30,7 @@ const pill = categories.filter((category) =>
   </div>
 
   <nav class="pill" aria-label="Seções">
+    <span class="pill-thumb" aria-hidden="true"></span>
     {
       pill.map((category) => {
         const href = `/categorias/${category.id}`;

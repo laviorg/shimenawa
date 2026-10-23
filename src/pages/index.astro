@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CardStack from '../components/CardStack.astro';
 import NewsList from '../components/NewsList.astro';
 import Wordmark from '../components/Wordmark.astro';
-import { featuredArticles, getArticles, primaryCategory } from '../lib/articles';
-import { coverSvg } from '../lib/covers';
+import { featuredArticles, getArticles } from '../lib/articles';
 import { itemListSchema } from '../lib/schema';
-import { articlePath, categories, formatDotDate, isoDate, site } from '../lib/site';
+import { categories, site } from '../lib/site';
 
 const articles = await getArticles();
 const featured = await featuredArticles();
+const ticker = [...categories, ...categories];
 ---
 
 <BaseLayout
@@ -19,12 +20,16 @@ const featured = await featuredArticles();
 >
   <section class="hero">
     <div class="hero-inner">
-      <h1 class="hero-lockup">
-        <Wordmark class="hero-wordmark" inline />
-        <span class="sr-only">Shimenawa</span>
-        <span class="gold-rule" aria-hidden="true"></span>
-        <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
-      </h1>
+      <div class="hero-parallax">
+        <h1 class="hero-lockup">
+          <span class="hero-draw">
+            <Wordmark class="hero-wordmark" inline />
+          </span>
+          <span class="sr-only">Shimenawa</span>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
+        </h1>
+      </div>
     </div>
     <div class="hero-foot">
       <span>(Portal)</span>
@@ -32,23 +37,32 @@ const featured = await featuredArticles();
     </div>
   </section>
 
-  <section class="split" data-reveal>
+  <div class="ticker">
+    <div class="ticker-viewport" aria-hidden="true">
+      <div class="ticker-track">
+        {ticker.map((category) => <span>{category.name}</span>)}
+      </div>
+    </div>
+    <button class="ticker-btn" type="button" aria-pressed="false">Pausar</button>
+  </div>
+
+  <section class="split">
     <p class="label">(Portal)</p>
     <div class="display">
-      <p>O Japão também se lê numa corda de palha.</p>
-      <p>Numa raposa de pedra. Num amuleto que não se abre.</p>
-      <p>Shimenawa explica, em português, os yokai, os kami e os objetos que protegem uma casa.</p>
+      <p data-reveal style="--d:0">O Japão também se lê numa corda de palha.</p>
+      <p data-reveal style="--d:1">Numa raposa de pedra. Num amuleto que não se abre.</p>
+      <p data-reveal style="--d:2">Shimenawa explica, em português, os yokai, os kami e os objetos que protegem uma casa.</p>
     </div>
   </section>
 
-  <section class="split" data-reveal>
+  <section class="split">
     <p class="label">(Caminhos)</p>
     <div style="position:relative;">
       <div class="ring" aria-hidden="true"></div>
       <nav class="paths" aria-label="Categorias">
         {
-          categories.map((category) => (
-            <a class="path" href={`/categorias/${category.id}`}>
+          categories.map((category, index) => (
+            <a class="path" href={`/categorias/${category.id}`} data-reveal style={`--d:${index % 6}`}>
               <span class="path-ja" lang="ja">{category.ja}</span>
               <span class="path-name">{category.name}</span>
               <span class="path-go" aria-hidden="true">→</span>
@@ -61,39 +75,16 @@ const featured = await featuredArticles();
 
   <section class="split stage">
     <p class="label">(Em foco)</p>
-    <div class="stack">
-      <div class="shape" data-reveal aria-hidden="true"></div>
-      {
-        featured.map((article, index) => {
-          const category = primaryCategory(article);
-          return (
-            <article class="stack-card" style={`--i:${index}`}>
-              <div class="stack-visual" aria-hidden="true">
-                <Fragment set:html={coverSvg(article.id)} />
-              </div>
-              <div>
-                <p class="eyebrow">
-                  {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
-                </p>
-                <h2><a href={articlePath(article.id)}>{article.data.title}</a></h2>
-                <p>{article.data.description}</p>
-              </div>
-              <a class="btn" href={articlePath(article.id)}>
-                Ler
-                <span class="sr-only">: {article.data.title}</span>
-              </a>
-            </article>
-          );
-        })
-      }
-    </div>
+    <CardStack articles={featured} showCover>
+      <div slot="decor" class="shape" data-reveal aria-hidden="true"></div>
+    </CardStack>
   </section>
 
-  <section class="split" data-reveal>
+  <section class="split">
     <p class="label">(Notícias)</p>
     <div>
       <NewsList articles={articles} />
-      <p style="margin-top:28px;">
+      <p data-reveal style="margin-top:28px;">
         <a class="btn" href="/artigos">Todas as matérias</a>
       </p>
     </div>

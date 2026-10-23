@@ -1,0 +1,57 @@
+---
+import type { ArticleEntry } from '../lib/articles';
+import { primaryCategory } from '../lib/articles';
+import { coverSvg } from '../lib/covers';
+import { articlePath, formatDotDate, isoDate } from '../lib/site';
+
+interface Props {
+  articles: ArticleEntry[];
+  showCover?: boolean;
+}
+
+const { articles, showCover = false } = Astro.props;
+const scope = articles.map((_, index) => `--c${index}`).join(', ');
+---
+
+{
+  articles.length === 0 ? (
+    <p class="empty">Nenhuma matéria nesta seção ainda.</p>
+  ) : (
+    <div class="stack" style={`timeline-scope: ${scope}`}>
+      <slot name="decor" />
+      {articles.map((article, index) => {
+        const category = primaryCategory(article);
+        const href = articlePath(article.id);
+        return (
+          <>
+            <div class="stack-sentinel" style={`view-timeline-name: --c${index}`} aria-hidden="true" />
+            <article class="stack-card" style={`--i:${index}`}>
+              <div class="stack-motion" style={`animation-timeline: --c${index}`}>
+                <div class="stack-face" data-reveal style={`--d:${index % 6}`}>
+                  {showCover && (
+                    <div class="stack-visual" aria-hidden="true">
+                      <Fragment set:html={coverSvg(article.id)} />
+                    </div>
+                  )}
+                  <div>
+                    <p class="eyebrow">
+                      {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
+                    </p>
+                    <h2>
+                      <a href={href}>{article.data.title}</a>
+                    </h2>
+                    <p>{article.data.description}</p>
+                  </div>
+                  <a class="btn" href={href}>
+                    Ler
+                    <span class="sr-only">: {article.data.title}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </>
+        );
+      })}
+    </div>
+  )
+}

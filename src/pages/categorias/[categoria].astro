@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NewsList from '../../components/NewsList.astro';
+import CardStack from '../../components/CardStack.astro';
 import { articlesInCategory } from '../../lib/articles';
 import { breadcrumbSchema, collectionSchema } from '../../lib/schema';
 import { categories, categoryPath, site, type CategoryId } from '../../lib/site';
@@ -47,11 +47,11 @@ const crumbs = [
       </nav>
       <p class="eyebrow" lang="ja">{category.ja} · {category.romaji}</p>
       <h1 class="page-title">{category.name}</h1>
-      <p class="lede">{category.lede}</p>
+      <p class="lede" data-reveal>{category.lede}</p>
     </div>
   </section>
   <section class="split" style="padding-top:0;">
     <p class="label">(Matérias)</p>
-    <NewsList articles={articles} />
+    <CardStack articles={articles} />
   </section>
 </BaseLayout>
