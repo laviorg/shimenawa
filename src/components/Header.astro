@@ -1,45 +1,46 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { categories } from '../lib/site';
+import { getArticles } from '../lib/articles';
+import { articlePath, categories } from '../lib/site';
 
 const path = Astro.url.pathname;
-const pill = categories.filter((category) =>
-  ['lendas', 'yokai', 'talismas-e-amuletos', 'mitologia-e-kami', 'cultura'].includes(category.id),
-);
+const latest = (await getArticles()).slice(0, 4);
+const pill = [
+  { href: '/sobre', label: 'SOBRE' },
+  { href: '/artigos', label: 'MATÉRIAS' },
+  { href: '/#noticias', label: 'NOTÍCIAS' },
+  { href: '/categorias/lendas', label: 'LENDAS' },
+  { href: '/categorias/yokai', label: 'YOKAI' },
+];
 ---
 
 <header class="site-header" data-pagefind-ignore>
-  <div class="header-start">
-    <button
-      class="menu-btn"
-      id="menu-btn"
-      type="button"
-      aria-expanded="false"
-      aria-controls="site-menu"
-      aria-label="Abrir menu"
-    >
-      <span class="bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-    <a class="brand" href="/" aria-label="Shimenawa, página inicial">
-      <Wordmark />
-    </a>
-  </div>
+  <button
+    class="menu-btn"
+    id="menu-btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    aria-label="Abrir menu"
+  >
+    <span class="bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+  <a class="brand" href="/" aria-label="Shimenawa, página inicial">
+    <Wordmark />
+  </a>
 
   <nav class="pill" aria-label="Seções">
     <span class="pill-thumb" aria-hidden="true"></span>
     {
-      pill.map((category) => {
-        const href = `/categorias/${category.id}`;
-        return (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>
-            {category.short}
-          </a>
-        );
-      })
+      pill.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
     }
   </nav>
 
@@ -50,7 +51,7 @@ const pill = categories.filter((category) =>
         <path d="M11.8 11.8 L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
       </svg>
     </button>
-    <a class="icon-btn" href="/contato" aria-label="Contato">
+    <a class="icon-btn contact-btn" href="/contato" aria-label="Contato">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none">
         <rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
         <path d="M2.5 5 L9 10 L15.5 5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
@@ -60,23 +61,35 @@ const pill = categories.filter((category) =>
 </header>
 
 <div class="menu" id="site-menu" hidden data-pagefind-ignore>
-  <nav class="menu-nav" aria-label="Menu">
-    {
-      categories.map((category) => {
-        const href = `/categorias/${category.id}`;
-        return (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>
+  <nav class="menu-grid" aria-label="Menu">
+    <div class="menu-col">
+      <a class="menu-xl" href="/">Início</a>
+      <a class="menu-md" href="/#portal">O portal</a>
+      <a class="menu-md" href="/artigos">Matérias</a>
+      <a class="menu-xl menu-break" href="/sobre">Sobre</a>
+      <a class="menu-md" href="/contato">Contato</a>
+      <a class="menu-md" href="/politica-de-privacidade">Privacidade</a>
+    </div>
+    <div class="menu-col">
+      <a class="menu-xl" href="/artigos">Categorias</a>
+      {
+        categories.map((category) => (
+          <a class="menu-md" href={`/categorias/${category.id}`}>
             {category.name}
           </a>
-        );
-      })
-    }
-    <div class="menu-sub">
-      <a href="/artigos" aria-current={path === '/artigos' ? 'page' : undefined}>Matérias</a>
-      <a href="/sobre" aria-current={path === '/sobre' ? 'page' : undefined}>Sobre</a>
-      <a href="/contato" aria-current={path === '/contato' ? 'page' : undefined}>Contato</a>
-      <a href="/politica-de-privacidade" aria-current={path === '/politica-de-privacidade' ? 'page' : undefined}>Privacidade</a>
-      <a href="/rss.xml">RSS</a>
+        ))
+      }
+    </div>
+    <div class="menu-col">
+      <a class="menu-xl" href="/artigos">Notícias</a>
+      {
+        latest.map((article) => (
+          <a class="menu-sm" href={articlePath(article.id)}>
+            {article.data.title}
+          </a>
+        ))
+      }
+      <a class="menu-md menu-break" href="/rss.xml">RSS</a>
     </div>
   </nav>
 </div>

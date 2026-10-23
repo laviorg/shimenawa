@@ -84,16 +84,19 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
   ]}
 >
   <article data-pagefind-body>
+    <nav class="crumbs article-crumbs" aria-label="Trilha" data-pagefind-ignore>
+      <ol>
+        <li><a href="/">Início</a></li>
+        <li><a href={categoryPath(category.id)}>{category.name}</a></li>
+        <li aria-current="page">{article.data.title}</li>
+      </ol>
+    </nav>
     <header class="split article-head">
-      <p class="label" data-pagefind-ignore>({category.short})</p>
+      <div class="article-side" data-pagefind-ignore>
+        <p class="label">({category.short})</p>
+        <time class="article-date" datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
+      </div>
       <div>
-        <nav class="crumbs" aria-label="Trilha" data-pagefind-ignore>
-          <ol>
-            <li><a href="/">Início</a></li>
-            <li><a href={categoryPath(category.id)}>{category.name}</a></li>
-            <li aria-current="page">{article.data.title}</li>
-          </ol>
-        </nav>
         <h1 data-pagefind-meta="title">{article.data.title}</h1>
         <span data-pagefind-meta="image[data-thumb]" data-thumb={searchThumb.src} hidden></span>
         <p class="dek" data-reveal style="--d:0">{article.data.description}</p>

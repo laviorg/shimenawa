@@ -2,18 +2,28 @@ const button = document.querySelector<HTMLButtonElement>('#menu-btn');
 const menu = document.querySelector<HTMLElement>('#site-menu');
 const header = document.querySelector<HTMLElement>('.site-header');
 
+function hideMenu(): void {
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+}
+
 function setMenu(open: boolean) {
   if (!button || !menu) return;
   button.setAttribute('aria-expanded', open ? 'true' : 'false');
   button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  menu.hidden = !open;
-  document.body.classList.toggle('menu-open', open);
-  if (open) header?.classList.remove('is-hidden');
   if (open) {
-    menu.querySelector<HTMLElement>('a')?.focus();
-  } else if (document.activeElement === menu || menu.contains(document.activeElement)) {
-    button.focus();
+    menu.hidden = false;
+    header?.classList.remove('is-hidden');
+    requestAnimationFrame(() => {
+      document.body.classList.add('menu-open');
+      menu.querySelector<HTMLElement>('a')?.focus();
+    });
+    return;
   }
+  document.body.classList.remove('menu-open');
+  menu.addEventListener('transitionend', hideMenu, { once: true });
+  window.setTimeout(hideMenu, 700);
+  if (document.activeElement === menu || menu.contains(document.activeElement)) button.focus();
 }
 
 button?.addEventListener('click', () => {
@@ -162,19 +172,15 @@ window.addEventListener('resize', measureStacksOnce, { passive: true });
 window.addEventListener('scroll', measureStacksOnce, { passive: true, once: true });
 
 const stackCards = [...document.querySelectorAll<HTMLElement>('.stack-card')];
-let lastY = window.scrollY;
 let ticking = false;
 
 function syncHeader() {
   if (!header || reduce) return;
-  const y = window.scrollY;
-  header.classList.toggle('is-scrolled', y > 8);
-  const menuOpen = document.body.classList.contains('menu-open');
-  const focused = header.contains(document.activeElement);
-  const hide = !menuOpen && !focused && y > lastY + 6 && y > 96;
-  if (hide) header.classList.add('is-hidden');
-  if (menuOpen || focused || y < lastY - 4 || y < 12) header.classList.remove('is-hidden');
-  lastY = y;
+  header.classList.remove('is-hidden', 'is-scrolled');
+  const dark = document.querySelector('.band-work');
+  if (!(dark instanceof HTMLElement)) return;
+  const box = dark.getBoundingClientRect();
+  header.classList.toggle('is-on-dark', box.top < 70 && box.bottom > 36);
 }
 
 function syncCover() {
@@ -225,7 +231,10 @@ if (coverTemplate) {
     if (!id || slot.querySelector('picture')) return;
     const source = coverTemplate.content.querySelector<HTMLElement>(`[data-cover="${CSS.escape(id)}"]`);
     const picture = source?.querySelector('picture');
-    if (picture) slot.append(picture);
+    if (!picture) return;
+    const image = picture.querySelector('img');
+    if (image) image.loading = 'eager';
+    slot.append(picture);
   };
   const slots = document.querySelectorAll<HTMLElement>('[data-cover-slot]');
   const coverObserver = new IntersectionObserver(

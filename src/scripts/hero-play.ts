@@ -1,151 +1,226 @@
-const SLICES: ReadonlyArray<readonly [number, number]> = [
-  [0, 0.128],
-  [0.134, 0.244],
-  [0.252, 0.288],
-  [0.294, 0.436],
-  [0.442, 0.532],
-  [0.536, 0.648],
-  [0.65, 0.76],
-  [0.758, 0.88],
-  [0.878, 1],
-];
-
 const hero = document.querySelector<HTMLElement>('[data-hero]');
 const magnet = hero?.querySelector<HTMLElement>('[data-hero-magnet]') ?? null;
-const mark = hero?.querySelector<HTMLElement>('[data-hero-mark]') ?? null;
 const rope = hero?.querySelector<HTMLElement>('[data-hero-rope]') ?? null;
+const flock = hero?.querySelector<HTMLElement>('[data-hero-ducks]') ?? null;
 
-function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, rope: HTMLElement): void {
-  const cord = rope.querySelector<SVGElement>('.rope-cord');
-  const papers = [...rope.querySelectorAll<SVGElement>('.shide')];
-  const letterRoot = mark.querySelector<HTMLElement>('[data-hero-letters]');
-  let letters: HTMLElement[] = [];
-  let built = false;
-  let x = 0;
-  let y = 0;
-  let vx = 0;
-  let vy = 0;
-  let tx = 0;
-  let ty = 0;
-  let rot = 0;
-  let vrot = 0;
-  let trot = 0;
-  let clickSign = 1;
-  let raf = 0;
-  let onscreen = true;
-  let tabOn = document.visibilityState !== 'hidden';
+type Level = 0 | 1 | 2 | 3 | 4;
+
+const AREA = { item2: 1550, item3: 1303, item4: 989, item5: 680 } as const;
+
+function countRange(level: Level, mobile: boolean): readonly [number, number] {
+  switch (level) {
+    case 0:
+      return mobile ? [15, 20] : [10, 15];
+    case 1:
+      return mobile ? [15, 20] : [15, 20];
+    case 2:
+      return mobile ? [20, 30] : [20, 25];
+    case 3:
+      return mobile ? [20, 30] : [25, 30];
+    case 4:
+      return mobile ? [30, 40] : [35, 40];
+    default: {
+      const neverLevel: never = level;
+      return neverLevel;
+    }
+  }
+}
+
+function elasticOut(t: number): number {
+  if (t === 0 || t === 1) return t;
+  const period = 0.4;
+  const amplitude = 1;
+  const shift = (period / (2 * Math.PI)) * Math.asin(1 / amplitude);
+  return amplitude * 2 ** (-10 * t) * Math.sin(((t - shift) * (2 * Math.PI)) / period) + 1;
+}
+
+function svgEl(name: string, attrs: Record<string, string>): SVGElement {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+function duckGraphic(hen: boolean, wing: 0 | 1): SVGSVGElement {
+  const svg = svgEl('svg', { viewBox: '0 0 72 40', fill: 'none' }) as SVGSVGElement;
+  const body = hen ? '#b7a48c' : '#c4b49a';
+  const breast = hen ? '#7a5534' : '#8a4030';
+  const wingFill = hen ? '#a89884' : '#a3988c';
+  const spec = hen ? '#3e5348' : '#2c4a6e';
+  const head = hen ? '#6d4a2e' : '#246b38';
+  const beak = hen ? '#d9922e' : '#e09a28';
+  const wingPath =
+    wing === 0
+      ? 'M20 21c8-4 20-4 30 2-3 5-16 8-28 5-2-2-3-5-2-7Z'
+      : 'M18 18c10-9 24-8 34-1-2 4-14 6-26 3-4-1-7-2-8-2Z';
+  const parts: Array<[string, string, Record<string, string>]> = [
+    ['path', '', { fill: '#161616', d: 'M14 22 L1 14 L8 28 Z' }],
+    ['path', '', { fill: body, stroke: '#161616', 'stroke-width': '1.4', 'stroke-linejoin': 'round', d: 'M14 22 L2 15 L7 27 Z' }],
+    ['path', '', { fill: body, stroke: '#161616', 'stroke-width': '1.4', 'stroke-linejoin': 'round', d: 'M12 23c1-9 14-12 28-10 10 1.4 20 3 24 8 3 7-4 14-16 15C32 37 14 33 12 23Z' }],
+    ['path', '', { fill: breast, d: 'M46 16c7-1 14 3 15 9 1 6-5 11-13 10-3-5-4-13-2-19Z' }],
+    ['path', '', { fill: wingFill, stroke: '#161616', 'stroke-width': '1.2', 'stroke-linejoin': 'round', d: wingPath }],
+    ['path', '', { fill: spec, d: 'M34 21.5h16l-2 4H33Z' }],
+    ['path', '', { fill: head, stroke: '#161616', 'stroke-width': '1.4', d: 'M52 8.2a8 8 0 1 1 .1 16 8 8 0 0 1-.1-16Z' }],
+    ['path', '', { fill: beak, stroke: '#161616', 'stroke-width': '1.2', 'stroke-linejoin': 'round', d: 'M63 14.6 L72 17.4 L63 20.2 Z' }],
+    ['circle', '', { cx: '57.2', cy: '14.4', r: '1.15', fill: '#111' }],
+  ];
+  for (const [name, , attrs] of parts) svg.append(svgEl(name, attrs));
+  return svg;
+}
+
+function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLElement, flockEl: HTMLElement): void {
+  const papers = [...ropeEl.querySelectorAll<SVGElement>('.shide')];
+  const mobileQuery = window.matchMedia('(max-width: 799px)');
+  let amountX = 0;
+  let amountY = 0;
+  let mouseX = 0;
+  let mouseY = 0;
   let hovering = false;
   let dragging = false;
-  let sliced = false;
   let mode: 'idle' | 'pending' | 'drag' = 'idle';
   let pressTimer = 0;
   let originX = 0;
   let originY = 0;
   let touch = false;
-  let tiltTimer = 0;
+  let raf = 0;
+  let onscreen = true;
+  let tabOn = document.visibilityState !== 'hidden';
+  let returning = false;
+  let returnFrom = { x: 0, y: 0, rot: 0, scale: 1 };
+  let returnStart = 0;
 
-  function buildLetters(): void {
-    if (built || !letterRoot) return;
-    built = true;
-    const fragment = document.createDocumentFragment();
-    for (const [start, end] of SLICES) {
-      const el = document.createElement('span');
-      el.className = 'hero-letter';
-      const left = Math.max(0, start - 0.002);
-      const right = Math.min(1, end + 0.002);
-      el.style.clipPath = `inset(0 ${(1 - right) * 100}% 0 ${left * 100}%)`;
-      el.style.transformOrigin = `${((start + end) / 2) * 100}% 62%`;
-      fragment.append(el);
+  function radii(): { item2: number; item3: number; item4: number; item5: number } {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const aspect = width / Math.max(height, 1);
+    const baseAspect = 1440 / 800;
+    const scale = aspect > baseAspect ? height / 800 : width / 1440;
+    return {
+      item2: (AREA.item2 * scale) / 2,
+      item3: (AREA.item3 * scale) / 2,
+      item4: (AREA.item4 * scale) / 2,
+      item5: (AREA.item5 * scale) / 2,
+    };
+  }
+
+  function levelFor(clientX: number, clientY: number): Level {
+    const dist = Math.hypot(Math.abs(clientX - window.innerWidth / 2), Math.abs(clientY - window.innerHeight / 2));
+    const rings = radii();
+    const stops: readonly number[] = [rings.item5, rings.item4, rings.item3, rings.item2];
+    for (let index = 0; index < stops.length; index += 1) {
+      const edge = stops[index] ?? Number.POSITIVE_INFINITY;
+      if (dist < edge) {
+        switch (index) {
+          case 0:
+            return 0;
+          case 1:
+            return 1;
+          case 2:
+            return 2;
+          case 3:
+            return 3;
+          default: {
+            const neverIndex: never = index as never;
+            return neverIndex;
+          }
+        }
+      }
     }
-    letterRoot.append(fragment);
-    letters = [...letterRoot.children] as HTMLElement[];
+    return 4;
   }
 
-  function rubber(dx: number, dy: number, cap: number): { x: number; y: number } {
-    const dist = Math.hypot(dx, dy);
-    if (dist < 0.001) return { x: 0, y: 0 };
-    const pulled = cap * (1 - Math.exp(-dist / (cap * 1.35)));
-    const scale = pulled / dist;
-    return { x: dx * scale, y: dy * scale };
-  }
-
-  function aim(clientX: number, clientY: number, cap: number): void {
-    const rect = magnet.getBoundingClientRect();
-    const dx = clientX - (rect.left + rect.width / 2 - x);
-    const dy = clientY - (rect.top + rect.height / 2 - y);
-    const next = rubber(dx, dy, cap);
-    tx = next.x;
-    ty = next.y;
-    const sign = dx === 0 ? clickSign : dx > 0 ? 1 : -1;
-    const max = cap > 30 ? 9 : 3;
-    const amount = cap > 30 && Math.abs(dx) < 10 ? 1 : Math.min(1, Math.abs(dx) / 48);
-    trot = sign * max * amount;
-    wake();
-  }
-
-  function poseRope(now: number): void {
-    const pull = Math.min(1, Math.hypot(x, y) / 60);
-    if (cord) cord.style.transform = `rotate(${(x * 0.16).toFixed(2)}deg)`;
+  function pose(x: number, y: number, rot: number, scale: number): void {
+    magnetEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     papers.forEach((paper, index) => {
-      const swing = x * 0.05 * (index - 2) + Math.sin(now / 260 + index * 0.85) * (1.4 + pull * 10);
+      const swing = x * 0.08 * (index - 2);
       paper.style.transform = `rotate(${swing.toFixed(2)}deg)`;
     });
   }
 
-  function poseLetters(): void {
-    const pull = Math.min(1, Math.hypot(x, y) / 48);
-    const mid = (letters.length - 1) / 2;
-    letters.forEach((el, index) => {
-      const fromMid = index - mid;
-      const wave = Math.sin(index * 0.85 + x * 0.05);
-      const letterRot = fromMid * x * 0.14 + wave * 12 * pull;
-      const oy = wave * 11 * pull + fromMid * y * 0.035;
-      const ox = fromMid * x * 0.055;
-      el.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) rotate(${letterRot.toFixed(2)}deg)`;
-    });
-  }
-
   function clearPose(): void {
-    magnet.style.transform = '';
-    if (cord) cord.style.transform = '';
+    magnetEl.style.transform = '';
     papers.forEach((paper) => {
       paper.style.transform = '';
     });
-    letters.forEach((el) => {
-      el.style.transform = '';
-    });
-    mark.classList.remove('is-sliced');
-    hero.classList.remove('is-magnetic');
+  }
+
+  function readPose(): { x: number; y: number; rot: number; scale: number } {
+    const tx = amountX * window.innerWidth * 0.25 * 1.05;
+    const ty = amountY * window.innerHeight * 0.25 * 1.05;
+    const rot = amountX * amountY * 540 * 0.7;
+    const extra = touch && dragging ? 0.125 : 0;
+    const scale = 1 + Math.abs(amountX * amountY) * 3 + extra;
+    return { x: tx, y: ty, rot, scale };
+  }
+
+  function burst(level: Level): void {
+    const mobile = mobileQuery.matches;
+    const [min, max] = countRange(level, mobile);
+    const count = min + Math.floor(Math.random() * (max - min));
+    const stage = Math.max(window.innerWidth, window.innerHeight);
+    const width = window.innerWidth;
+    while (flockEl.childElementCount + count > 80) flockEl.firstElementChild?.remove();
+    for (let index = 0; index < count; index += 1) {
+      const sizeFactor = mobile ? 0.07 + Math.random() * 0.04 : 0.04 + Math.random() * 0.018;
+      const size = Math.round(sizeFactor * width);
+      const travel = stage * 0.5 - size * 0.5 - Math.random() * stage * 0.15;
+      const angle = (Math.PI * 2 * index + Math.random() * Math.PI * 2) / count;
+      const dx = travel * Math.cos(angle) + (Math.random() - 0.5) * stage * 0.2;
+      const dy = travel * Math.sin(angle) + (Math.random() - 0.5) * stage * 0.2;
+      const duration = 1.25 + Math.random() * 0.5;
+      const endScale = Math.random() * 0.125;
+      const node = document.createElement('span');
+      node.className = 'burst-duck';
+      const heading = (Math.atan2(dy, dx) * 180) / Math.PI;
+      node.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+      node.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+      node.style.setProperty('--size', `${size}px`);
+      node.style.setProperty('--dur', `${duration.toFixed(3)}s`);
+      node.style.setProperty('--end', endScale.toFixed(3));
+      node.style.setProperty('--delay', `${(Math.random() * 0.0125).toFixed(4)}s`);
+      node.style.setProperty('--rot', `${heading.toFixed(2)}deg`);
+      const wing: 0 | 1 = index % 2 === 0 ? 0 : 1;
+      node.append(duckGraphic(index % 3 === 1, wing));
+      node.addEventListener('animationend', (event) => {
+        if (event.animationName === 'duck-move') node.remove();
+      });
+      flockEl.append(node);
+    }
   }
 
   function frame(now: number): void {
     raf = 0;
-    vx = (vx + (tx - x) * 0.2) * 0.75;
-    vy = (vy + (ty - y) * 0.2) * 0.75;
-    vrot = (vrot + (trot - rot) * 0.2) * 0.75;
-    x += vx;
-    y += vy;
-    rot += vrot;
-    const energy = Math.hypot(tx, ty, x, y, vx, vy, rot, vrot, trot);
-    if (!dragging && !hovering && energy < 0.35) {
-      x = 0;
-      y = 0;
-      vx = 0;
-      vy = 0;
-      rot = 0;
-      vrot = 0;
-      trot = 0;
-      sliced = false;
+    if (returning) {
+      const t = Math.min(1, (now - returnStart) / 800);
+      const eased = elasticOut(t);
+      const x = returnFrom.x * (1 - eased);
+      const y = returnFrom.y * (1 - eased);
+      const rot = returnFrom.rot * (1 - eased);
+      const scale = returnFrom.scale + (1 - returnFrom.scale) * eased;
+      if (t >= 1) {
+        returning = false;
+        amountX = 0;
+        amountY = 0;
+        clearPose();
+        return;
+      }
+      pose(x, y, rot, scale);
+      if (onscreen && tabOn) raf = requestAnimationFrame(frame);
+      return;
+    }
+    const follow = hovering || dragging;
+    const destX = follow ? mouseX * 0.4 : 0;
+    const destY = follow ? mouseY * 0.4 : 0;
+    amountX += (destX - amountX) * 0.3;
+    amountY += (destY - amountY) * 0.3;
+    const current = readPose();
+    const energy = Math.hypot(amountX, amountY, destX, destY);
+    if (!follow && energy < 0.004) {
+      amountX = 0;
+      amountY = 0;
       clearPose();
       return;
     }
-    magnet.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-    hero.classList.add('is-magnetic');
-    poseRope(now);
-    if (sliced) {
-      mark.classList.add('is-sliced');
-      poseLetters();
-    }
+    pose(current.x, current.y, current.rot, current.scale);
     if (onscreen && tabOn) raf = requestAnimationFrame(frame);
   }
 
@@ -154,55 +229,55 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     raf = requestAnimationFrame(frame);
   }
 
-  function beginDrag(event: PointerEvent): void {
-    window.clearTimeout(pressTimer);
-    mode = 'drag';
-    dragging = true;
-    sliced = true;
-    hovering = false;
-    const rect = magnet.getBoundingClientRect();
-    const localX = event.clientX - (rect.left + rect.width / 2 - x);
-    clickSign = localX >= 0 ? 1 : -1;
-    trot = clickSign * 9;
-    buildLetters();
-    window.clearTimeout(tiltTimer);
-    hero.classList.add('is-dragging');
-    try {
-      magnet.setPointerCapture(event.pointerId);
-    } catch {
-      /* The pointer can already be gone if the long-press timer loses the race. */
-    }
-    aim(event.clientX, event.clientY, 60);
+  function setPointer(clientX: number, clientY: number): void {
+    mouseX = Math.max(-1, Math.min(1, (2 * clientX - window.innerWidth) / window.innerWidth));
+    mouseY = Math.max(-1, Math.min(1, (2 * clientY - window.innerHeight) / window.innerHeight));
   }
 
-  function finish(): void {
-    window.clearTimeout(pressTimer);
-    window.clearTimeout(tiltTimer);
-    const click = Math.hypot(tx, ty) < 14 && Math.hypot(x, y) < 24;
-    mode = 'idle';
-    dragging = false;
+  function beginReturn(): void {
+    const current = readPose();
+    returnFrom = current;
+    returnStart = performance.now();
+    returning = true;
     hovering = false;
-    touch = false;
-    hero.classList.remove('is-pulled', 'is-dragging');
-    tx = 0;
-    ty = 0;
-    trot = click ? clickSign * 9 : 0;
-    if (click) {
-      tiltTimer = window.setTimeout(() => {
-        if (!dragging) {
-          trot = 0;
-          wake();
-        }
-      }, 220);
+    dragging = false;
+    wake();
+  }
+
+  function beginDrag(event: PointerEvent): void {
+    window.clearTimeout(pressTimer);
+    returning = false;
+    mode = 'drag';
+    dragging = true;
+    hovering = false;
+    touch = event.pointerType === 'touch';
+    heroEl.classList.add('is-dragging');
+    setPointer(event.clientX, event.clientY);
+    try {
+      magnetEl.setPointerCapture(event.pointerId);
+    } catch {
+      /* The pointer can already be gone if the long-press timer loses the race. */
     }
     wake();
   }
 
-  magnet.addEventListener('pointerdown', (event) => {
+  function finish(clientX: number, clientY: number, spawn: boolean): void {
+    window.clearTimeout(pressTimer);
+    const wasDrag = mode === 'drag';
+    mode = 'idle';
+    dragging = false;
+    hovering = false;
+    touch = false;
+    heroEl.classList.remove('is-dragging');
+    if (spawn && wasDrag) burst(levelFor(clientX, clientY));
+    beginReturn();
+  }
+
+  magnetEl.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    touch = event.pointerType === 'touch';
     originX = event.clientX;
     originY = event.clientY;
+    touch = event.pointerType === 'touch';
     if (!touch) {
       event.preventDefault();
       beginDrag(event);
@@ -215,7 +290,7 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     }, 280);
   });
 
-  hero.addEventListener(
+  window.addEventListener(
     'pointermove',
     (event) => {
       if (mode === 'pending') {
@@ -231,37 +306,43 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
       }
       if (mode === 'drag') {
         if (touch) event.preventDefault();
-        const moved = Math.hypot(event.clientX - originX, event.clientY - originY);
-        if (moved > 8) hero.classList.add('is-pulled');
-        aim(event.clientX, event.clientY, 60);
+        setPointer(event.clientX, event.clientY);
+        wake();
         return;
       }
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || returning) return;
+      if (!heroEl.contains(event.target as Node)) return;
       hovering = true;
-      aim(event.clientX, event.clientY, 18);
+      setPointer(event.clientX, event.clientY);
+      wake();
     },
     { passive: false },
   );
 
-  hero.addEventListener('pointerleave', () => {
-    hovering = false;
-    if (mode !== 'drag') {
-      tx = 0;
-      ty = 0;
-      trot = 0;
-      wake();
+  window.addEventListener('pointerup', (event) => {
+    if (mode === 'pending') {
+      window.clearTimeout(pressTimer);
+      mode = 'idle';
+      burst(0);
+      return;
     }
+    if (mode !== 'drag') return;
+    finish(event.clientX, event.clientY, true);
   });
 
-  hero.addEventListener('pointerup', () => {
-    finish();
+  window.addEventListener('pointercancel', (event) => {
+    if (mode === 'idle') return;
+    finish(event.clientX, event.clientY, false);
   });
 
-  hero.addEventListener('pointercancel', () => {
-    finish();
+  heroEl.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch' || mode === 'drag') return;
+    if (!hovering) return;
+    hovering = false;
+    beginReturn();
   });
 
-  magnet.addEventListener('contextmenu', (event) => {
+  magnetEl.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
 
@@ -269,18 +350,18 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     onscreen = entry?.isIntersecting ?? false;
     if (onscreen) wake();
   });
-  observer.observe(hero);
+  observer.observe(heroEl);
 
   document.addEventListener('visibilitychange', () => {
     tabOn = document.visibilityState !== 'hidden';
     if (tabOn) wake();
   });
 
-  hero.dataset.play = 'ready';
+  heroEl.dataset.play = 'ready';
 }
 
-if (hero && magnet && mark && rope && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  startHero(hero, magnet, mark, rope);
+if (hero && magnet && rope && flock && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  startHero(hero, magnet, rope, flock);
 }
 
 export {};

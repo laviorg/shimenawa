@@ -30,10 +30,13 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
               <div class="stack-motion" style={`animation-timeline: --c${index}`}>
                 <div class="stack-face" data-reveal style={`--d:${index % 6}`}>
                   {showCover && (
-                    <div class="stack-visual" data-cover-slot={article.id}>
-                      <noscript>
-                        <CoverPicture src={coverImage(article.id)} alt={article.data.coverAlt} variant="card" />
-                      </noscript>
+                    <div class="stack-visual">
+                      <p class="stack-kicker">{category.name}</p>
+                      <div class="stack-photo" data-cover-slot={article.id}>
+                        <noscript>
+                          <CoverPicture src={coverImage(article.id)} alt={article.data.coverAlt} variant="card" />
+                        </noscript>
+                      </div>
                     </div>
                   )}
                   <div class="stack-copy">

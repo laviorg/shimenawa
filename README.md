@@ -9,7 +9,7 @@ Portal em português do Brasil sobre lendas japonesas, yokai, kami, talismãs e 
 - Conteúdo em Markdown ou MDX, via Content Collections
 - Sitemap (`@astrojs/sitemap`), RSS e dados estruturados schema.org
 - Busca estática com [Pagefind](https://pagefind.app), indexada no build
-- Fonte Manrope (latin e latin-ext), auto-hospedada
+- Fonte Inter (latin, OFL), auto-hospedada
 - Subconjunto de Noto Sans JP só com os caracteres japoneses usados no site
 - Deploy previsto na Vercel, sem banco, sem chave de API e sem servidor de aplicação
 
