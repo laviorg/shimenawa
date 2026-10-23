@@ -384,6 +384,31 @@ main {
   }
 }
 
+.about-mark {
+  width: var(--wrap);
+  margin: 28px auto 0;
+}
+
+.about-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-mark + .split {
+  padding-top: 28px;
+}
+
+@media (min-width: 860px) {
+  .about-mark {
+    margin-top: 56px;
+  }
+
+  .about-mark + .split {
+    padding-top: 48px;
+  }
+}
+
 .label {
   margin: 0;
   font-size: 12px;
