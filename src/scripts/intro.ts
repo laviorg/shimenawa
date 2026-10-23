@@ -34,8 +34,40 @@ function scaleAt(elapsed: number): number {
   return 1;
 }
 
+function ropeCandidate(): string {
+  const slot = window.innerWidth >= 800 ? 640 : Math.min(340, window.innerWidth * 0.88);
+  const need = slot * (window.devicePixelRatio || 1);
+  const width = need <= 640 ? 640 : need <= 800 ? 800 : 1600;
+  return `/shimenawa-rope-${width}.avif`;
+}
+
+function preloadRope(href: string): void {
+  if (document.head.querySelector(`link[rel="preload"][href="${href}"]`)) return;
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.type = 'image/avif';
+  link.href = href;
+  link.setAttribute('fetchpriority', 'high');
+  document.head.append(link);
+}
+
+async function decodeRope(img: HTMLImageElement | null): Promise<void> {
+  const href = img?.currentSrc || ropeCandidate();
+  preloadRope(href);
+  if (!img) return;
+  try {
+    await img.decode();
+  } catch {
+    /* A rejected decode should not hold the opening. */
+  }
+}
+
 function finishIntro(lockup: HTMLElement, header: HTMLElement | null): void {
+  lockup.style.willChange = '';
   lockup.style.transform = '';
+  const rope = lockup.querySelector<HTMLElement>('.hero-rope');
+  if (rope) rope.style.willChange = '';
   if (header) {
     header.style.transition = 'none';
     header.style.transform = 'none';
@@ -67,10 +99,11 @@ export function startIntro(): void {
     header.style.transition = 'none';
     header.style.transform = 'translate3d(0, -100%, 0)';
   }
+  lockup.style.willChange = 'transform';
+  const rope = lockup.querySelector<HTMLElement>('.hero-rope');
+  if (rope) rope.style.willChange = 'transform';
 
-  const started = performance.now();
-  root.dataset.introStart = String(Math.round(started));
-  let revealed = false;
+  let started = 0;
   let done = false;
   let frame = 0;
   let timer = 0;
@@ -97,7 +130,10 @@ export function startIntro(): void {
       skipper.abort();
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
+      lockup.style.willChange = '';
       lockup.style.transform = '';
+      const ropeEl = lockup.querySelector<HTMLElement>('.hero-rope');
+      if (ropeEl) ropeEl.style.willChange = '';
       if (header) {
         header.style.transition = 'none';
         header.style.transform = 'none';
@@ -109,21 +145,14 @@ export function startIntro(): void {
       return;
     }
     const elapsed = performance.now() - started;
-    lockup.style.transform = `scale(${scaleAt(elapsed).toFixed(4)})`;
-    if (header) {
+    const nextScale = `scale(${scaleAt(elapsed).toFixed(4)})`;
+    if (lockup.style.transform !== nextScale) lockup.style.transform = nextScale;
+    if (header && elapsed >= HEADER_AT_MS) {
       const headerElapsed = elapsed - HEADER_AT_MS;
-      if (headerElapsed < 0) {
-        header.style.transform = 'translate3d(0, -100%, 0)';
-      } else if (headerElapsed >= HEADER_MS) {
-        header.style.transform = 'none';
-      } else {
-        const y = -100 * (1 - quartOut(headerElapsed / HEADER_MS));
-        header.style.transform = `translate3d(0, ${y.toFixed(3)}%, 0)`;
-      }
-    }
-    if (!revealed && elapsed >= HEADER_AT_MS) {
-      revealed = true;
-      root.classList.add('is-intro-reveal');
+      const nextHeader = headerElapsed >= HEADER_MS
+        ? 'none'
+        : `translate3d(0, ${(-100 * (1 - quartOut(headerElapsed / HEADER_MS))).toFixed(3)}%, 0)`;
+      if (header.style.transform !== nextHeader) header.style.transform = nextHeader;
     }
     if (elapsed >= END_MS) {
       done = true;
@@ -160,5 +189,11 @@ export function startIntro(): void {
 
   window.addEventListener('pointerdown', skip, { signal: skipper.signal });
   window.addEventListener('keydown', skip, { signal: skipper.signal });
-  step();
+  const mark = lockup.querySelector<HTMLImageElement>('.rope-img');
+  void decodeRope(mark).then(() => {
+    if (!root.classList.contains('is-intro') || done) return;
+    started = performance.now();
+    root.dataset.introStart = String(Math.round(started));
+    step();
+  });
 }

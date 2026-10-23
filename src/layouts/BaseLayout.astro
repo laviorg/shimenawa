@@ -81,12 +81,19 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
     </noscript>
     <script is:inline>
       addEventListener('load', function () {
-        setTimeout(function () {
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = '/fonts/noto.css';
-          document.head.append(link);
-        }, 1000);
+        var arm = function () {
+          setTimeout(function () {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = '/fonts/noto.css';
+            document.head.append(link);
+          }, 1000);
+        };
+        if (document.documentElement.classList.contains('is-intro')) {
+          document.documentElement.addEventListener('intro:done', arm, { once: true });
+          return;
+        }
+        arm();
       });
     </script>
     <link rel="alternate" type="application/rss+xml" title="Shimenawa" href="/rss.xml" />
@@ -119,6 +126,13 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
             } catch (error) {
               /* Storage can be blocked; the opening still plays once. */
             }
+            var slot = window.innerWidth >= 800 ? 640 : Math.min(340, window.innerWidth * 0.88);
+            var need = slot * (window.devicePixelRatio || 1);
+            var chosen = need <= 640 ? 640 : need <= 800 ? 800 : 1600;
+            var href = '/shimenawa-rope-' + chosen + '.avif';
+            var warm = new Image();
+            warm.src = href;
+            if (warm.decode) warm.decode().catch(function () {});
             root.classList.add('is-intro');
             window.setTimeout(function () {
               if (!root.classList.contains('is-intro')) return;

@@ -111,16 +111,17 @@ textarea {
 .skip {
   position: absolute;
   left: 16px;
-  top: -48px;
+  top: 12px;
   z-index: 80;
   background: var(--ink);
   color: var(--bg);
   padding: 10px 14px;
   border-radius: 999px;
+  transform: translateY(calc(-100% - 14px));
 }
 
 .skip:focus {
-  top: 12px;
+  transform: none;
 }
 
 .wrap {
@@ -3303,6 +3304,11 @@ html.is-intro body {
 html.is-intro.js .hero-lockup {
   transform: scale(0);
   transform-origin: center center;
+  will-change: transform;
+}
+
+html.is-intro.js .hero-rope {
+  will-change: transform;
 }
 
 html.is-intro.js .site-header {
