@@ -369,10 +369,19 @@ main {
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: calc(100svh - var(--header));
   min-height: calc(100dvh - var(--header));
   display: flex;
   flex-direction: column;
+  touch-action: pan-y;
+}
+
+.hero-inner,
+.hero-foot {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-inner {
@@ -392,6 +401,14 @@ main {
   justify-items: center;
   gap: 0;
   margin: 0;
+  width: 100%;
+}
+
+.hero-lockup h1 {
+  margin: 0;
+  width: 100%;
+  font: inherit;
+  line-height: 1;
 }
 
 .hero-draw {
@@ -399,10 +416,159 @@ main {
   width: 100%;
 }
 
+.hero-magnet {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.hero.is-dragging {
+  user-select: none;
+}
+
+.hero.is-dragging .hero-magnet {
+  cursor: grabbing;
+}
+
+.hero-rope {
+  position: relative;
+  width: min(200px, 42vw);
+  margin: 0 auto 4px;
+  padding-bottom: 34px;
+  color: var(--ink);
+}
+
+.rope-cord {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 8%;
+}
+
+.shide {
+  position: absolute;
+  width: 12px;
+  transform-origin: 50% 0;
+  overflow: visible;
+}
+
+.js .rope-cord {
+  animation: rope-idle 8s ease-in-out infinite;
+}
+
+.js .shide {
+  animation: shide-idle 3.6s ease-in-out infinite;
+}
+
+.js .shide:nth-child(3) { animation-delay: -0.5s; }
+.js .shide:nth-child(4) { animation-delay: -1.1s; }
+.js .shide:nth-child(5) { animation-delay: -0.7s; }
+.js .shide:nth-child(6) { animation-delay: -1.6s; }
+
+.hero.is-magnetic .rope-cord,
+.hero.is-magnetic .shide {
+  animation: none;
+}
+
+@keyframes rope-idle {
+  50% { transform: rotate(1.3deg); }
+}
+
+@keyframes shide-idle {
+  50% { transform: rotate(2.4deg); }
+}
+
+.hero-mark {
+  position: relative;
+  width: min(1080px, calc(100vw - 48px));
+  margin-inline: auto;
+}
+
 .hero-wordmark {
   display: block;
-  width: min(1080px, calc(100vw - 48px));
+  width: 100%;
   height: auto;
+}
+
+.hero-letters {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  color: var(--ink);
+}
+
+.hero-mark.is-sliced .hero-letters {
+  visibility: visible;
+}
+
+.hero-mark.is-sliced .hero-wordmark {
+  opacity: 0;
+}
+
+.hero-letter {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  pointer-events: none;
+  -webkit-mask: url("/logo.svg") center / contain no-repeat;
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+
+.hero-flock {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.crane {
+  position: absolute;
+  color: var(--ink);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.5s, opacity 0.85s ease 1.5s;
+}
+
+.crane.is-red {
+  color: var(--red);
+}
+
+.hero.is-pulled .crane {
+  opacity: 0;
+  transform: translate3d(var(--ox), var(--oy), 0) rotate(var(--spin));
+  transition-duration: 0.55s, 0.4s;
+  transition-delay: 0s;
+}
+
+.crane-drift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: crane-float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.crane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.crane-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 60%;
+  animation: crane-flap 1.45s ease-in-out infinite alternate;
+}
+
+.crane-wing-r {
+  transform-origin: 0% 60%;
+  animation-duration: 1.6s;
+}
+
+@keyframes crane-float {
+  50% { transform: translate3d(6px, -8px, 0) rotate(5deg); }
+}
+
+@keyframes crane-flap {
+  to { transform: rotate(-16deg); }
 }
 
 .js .hero-draw {
@@ -466,6 +632,7 @@ main {
 
 .hero-lead {
   display: block;
+  margin: 0;
   font-size: clamp(1.05rem, 2vw, 1.4rem);
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -1688,7 +1855,12 @@ body.search-open {
   .prose a::after,
   .news-title::after,
   .search-overlay,
-  .search-panel {
+  .search-panel,
+  .rope-cord,
+  .shide,
+  .crane,
+  .crane-drift,
+  .crane-wing {
     animation: none !important;
     transition: none !important;
     transform: none !important;

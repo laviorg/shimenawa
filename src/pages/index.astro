@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CardStack from '../components/CardStack.astro';
+import CraneFlock from '../components/CraneFlock.astro';
 import NewsList from '../components/NewsList.astro';
+import RopeMark from '../components/RopeMark.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { featuredArticles, getArticles } from '../lib/articles';
 import { itemListSchema } from '../lib/schema';
@@ -19,17 +21,25 @@ const ticker = [...categories, ...categories];
   preloadLogo
   schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
 >
-  <section class="hero">
+  <section class="hero" data-hero>
+    <CraneFlock />
     <div class="hero-inner">
       <div class="hero-parallax">
-        <h1 class="hero-lockup">
-          <span class="hero-draw">
-            <Wordmark class="hero-wordmark" />
-          </span>
-          <span class="sr-only">Shimenawa</span>
+        <div class="hero-lockup">
+          <h1 aria-label="Shimenawa">
+            <span class="hero-draw">
+              <div class="hero-magnet" data-hero-magnet>
+                <RopeMark />
+                <div class="hero-mark" data-hero-mark>
+                  <Wordmark class="hero-wordmark" />
+                  <div class="hero-letters" data-hero-letters></div>
+                </div>
+              </div>
+            </span>
+          </h1>
           <span class="gold-rule" aria-hidden="true"></span>
-          <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
-        </h1>
+          <p class="hero-lead">Lendas, yokai e talismãs do Japão.</p>
+        </div>
       </div>
     </div>
     <div class="hero-foot">
@@ -90,4 +100,19 @@ const ticker = [...categories, ...categories];
       </p>
     </div>
   </section>
+  <script>
+    const hero = document.querySelector('[data-hero]');
+    if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const loadPlay = () => {
+        const start = () => {
+          // Split so the spring and letter wave stay out of the first paint.
+          void import('../scripts/hero-play.ts');
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+        else setTimeout(start, 300);
+      };
+      if (document.readyState === 'complete') loadPlay();
+      else window.addEventListener('load', loadPlay, { once: true });
+    }
+  </script>
 </BaseLayout>
