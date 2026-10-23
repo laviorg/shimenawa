@@ -172,7 +172,62 @@ window.addEventListener('resize', measureStacksOnce, { passive: true });
 window.addEventListener('scroll', measureStacksOnce, { passive: true, once: true });
 
 const stackCards = [...document.querySelectorAll<HTMLElement>('.stack-card')];
+const projectBand = document.querySelector<HTMLElement>('.band-work');
+const heartSvg = document.querySelector<SVGElement>('.work-heart-svg');
+const firstHead = document.querySelector<HTMLElement>('.band-work .stack-visual');
+const motionQuery = window.matchMedia('(max-width: 768px)');
 let ticking = false;
+
+function pageTop(element: HTMLElement): number {
+  let top = 0;
+  let node: HTMLElement | null = element;
+  while (node) {
+    top += node.offsetTop;
+    node = node.offsetParent instanceof HTMLElement ? node.offsetParent : null;
+  }
+  return top;
+}
+
+function rangeProgress(scroll: number, start: number, end: number): number {
+  const span = end - start;
+  if (span <= 0) return 1;
+  return Math.min(1, Math.max(0, (scroll - start) / span));
+}
+
+function syncProjectMotion() {
+  if (reduce || !projectBand || !heartSvg || !firstHead) return;
+  const scroll = window.scrollY;
+  const viewport = window.innerHeight;
+  const projectTop = pageTop(projectBand);
+  const start = projectTop - projectBand.offsetHeight * 0.08 - viewport * 0.9;
+  const end = pageTop(firstHead) + firstHead.offsetHeight - viewport * 0.9;
+  const scale = 0.2 + 0.8 * rangeProgress(scroll, start, end);
+  heartSvg.style.transform = `scale(${scale.toFixed(4)})`;
+
+  const mobile = motionQuery.matches;
+  for (const card of stackCards) {
+    if (!projectBand.contains(card)) continue;
+    const head = card.querySelector<HTMLElement>('.stack-visual');
+    const body = card.querySelector<HTMLElement>('.stack-copy');
+    if (head) {
+      const top = pageTop(head);
+      const height = head.offsetHeight;
+      const progress = rangeProgress(scroll, top - height * 0.5 - viewport * 0.8, top - viewport * 0.8);
+      const shift = (1 - progress) * 10;
+      head.style.transform = `translate(${shift.toFixed(2)}%, ${shift.toFixed(2)}%)`;
+    }
+    if (body) {
+      const top = pageTop(body);
+      const height = body.offsetHeight;
+      const lead = mobile ? 3 : 2.5;
+      const amount = mobile ? 12 : 20;
+      const edge = mobile ? 0.9 : 0.8;
+      const progress = rangeProgress(scroll, top - height * lead - viewport * edge, top - viewport * edge);
+      const shift = (1 - progress) * amount;
+      body.style.transform = `translate(${shift.toFixed(2)}%, ${shift.toFixed(2)}%)`;
+    }
+  }
+}
 
 function syncHeader() {
   if (!header || reduce) return;
@@ -180,7 +235,7 @@ function syncHeader() {
   const dark = document.querySelector('.band-work');
   if (!(dark instanceof HTMLElement)) return;
   const box = dark.getBoundingClientRect();
-  header.classList.toggle('is-on-dark', box.top < 70 && box.bottom > 36);
+  header.classList.toggle('is-on-dark', box.top < 36 && box.bottom > 100);
 }
 
 function syncCover() {
@@ -203,12 +258,14 @@ function onScroll() {
     ticking = false;
     syncHeader();
     syncCover();
+    syncProjectMotion();
   });
 }
 
 document.addEventListener('scroll', onScroll, { passive: true });
 syncHeader();
 syncCover();
+syncProjectMotion();
 
 document.addEventListener('focusin', () => {
   if (header?.contains(document.activeElement)) header.classList.remove('is-hidden');

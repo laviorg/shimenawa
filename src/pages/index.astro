@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CardStack from '../components/CardStack.astro';
 import NewsList from '../components/NewsList.astro';
+import ProjectHeart from '../components/ProjectHeart.astro';
 import RopeMark from '../components/RopeMark.astro';
 import { featuredArticles, getArticles } from '../lib/articles';
 import { itemListSchema } from '../lib/schema';
@@ -27,14 +28,14 @@ const news = articles.slice(0, 5);
     </h1>
   </section>
 
-  <section class="sheet" id="portal">
+  <section class="sheet sheet-lead" id="portal">
     <div class="band band-lead">
       <p class="label">(Portal)</p>
       <p class="lead-xl" data-reveal>O Japão também se lê numa corda de palha.</p>
     </div>
   </section>
 
-  <section class="sheet">
+  <section class="sheet sheet-copy">
     <div class="band band-copy">
       <p class="label">(Leitura)</p>
       <div class="copy-xl">
@@ -45,21 +46,30 @@ const news = articles.slice(0, 5);
   </section>
 
   <section class="band-work" id="foco">
+    <ProjectHeart />
     <div class="work-inner">
       <p class="label">(Em foco)</p>
       <CardStack articles={featured} showCover />
     </div>
   </section>
 
-  <section class="sheet" id="noticias">
+  <section class="sheet sheet-news" id="noticias">
     <div class="band band-news">
-      <p class="label">(Notícias)</p>
-      <div>
-        <NewsList articles={news} />
-        <p class="news-more" data-reveal>
+      <div class="news-side">
+        <p class="label">(Notícias)</p>
+        <p class="news-more">
           <a class="btn" href="/artigos">Ver todas</a>
         </p>
       </div>
+      <NewsList articles={news} />
+    </div>
+  </section>
+
+  <section class="sheet sheet-cta">
+    <div class="band band-cta">
+      <p class="label">(Sobre)</p>
+      <p class="cta-line">Um portal sobre o que o Japão guarda na entrada de casa.</p>
+      <a class="btn" href="/sobre">Sobre</a>
     </div>
   </section>
   <script>

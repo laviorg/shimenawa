@@ -1,6 +1,5 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { categories, site } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 
@@ -11,18 +10,17 @@ const year = new Date().getFullYear();
     </a>
     <nav class="footer-nav" aria-label="Rodapé">
       <ul>
-        {categories.map((category) => (
-          <li><a href={`/categorias/${category.id}`}>{category.name}</a></li>
-        ))}
-        <li><a href="/artigos">Matérias</a></li>
         <li><a href="/sobre">Sobre</a></li>
-        <li><a href="/contato">Contato</a></li>
-        <li><a href="/politica-de-privacidade">Privacidade</a></li>
-        <li><a href="/rss.xml">RSS</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href="/artigos">Matérias</a></li>
+        <li><a href="/#noticias">Notícias</a></li>
+        <li><a href="/categorias/lendas">Lendas</a></li>
+        <li><a href="/categorias/yokai">Yokai</a></li>
       </ul>
     </nav>
-    <p class="legal">© {year} Shimenawa</p>
+    <p class="footer-legal">
+      <a href="/politica-de-privacidade">Privacidade</a>
+      <span>© {year} Shimenawa</span>
+    </p>
   </div>
   <p class="footer-note">Lendas, yokai e talismãs do Japão, escritos em português.</p>
 </footer>
