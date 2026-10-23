@@ -1,6 +1,7 @@
 ---
 title: "Oni: demônios, Setsubun e o lado de fora"
 description: "O oni é o demônio de chifres do folclore japonês. Veja o Setsubun, Momotarō, a clava de ferro e por que o grito pede que ele saia."
+teaser: "O demônio de chifres que o Setsubun manda embora."
 publishedAt: 2026-10-08
 updatedAt: 2026-10-17
 categories:

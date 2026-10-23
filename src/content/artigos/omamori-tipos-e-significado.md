@@ -1,6 +1,7 @@
 ---
 title: "Omamori: tipos, significado e como usar"
 description: "O que é um omamori, quais tipos existem, por que o saquinho não se abre e como devolver o amuleto ao santuário."
+teaser: "O amuleto do santuário que não se deve abrir."
 publishedAt: 2026-09-22
 updatedAt: 2026-10-11
 categories:

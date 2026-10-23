@@ -1,6 +1,7 @@
 ---
 title: "Tengu: guardiões e orgulho das montanhas"
 description: "Tengu são criaturas das montanhas do Japão. Corvo, nariz longo, leque, yamabushi e a lenda de Yoshitsune no monte Kurama."
+teaser: "O guardião da montanha, entre o corvo e o monge."
 publishedAt: 2026-10-12
 updatedAt: 2026-10-18
 categories:

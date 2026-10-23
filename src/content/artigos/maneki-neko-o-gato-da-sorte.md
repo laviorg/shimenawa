@@ -1,6 +1,7 @@
 ---
 title: "Maneki-neko: o significado do gato da sorte"
 description: "Maneki-neko é o gato que chama sorte. Pata esquerda e direita, cores, a lenda do Gotokuji e o que é tradição ou comércio."
+teaser: "O gato que chama sorte, do templo à loja."
 publishedAt: 2026-10-03
 updatedAt: 2026-10-15
 categories:

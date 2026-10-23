@@ -1,6 +1,7 @@
 ---
 title: "Kitsune: a raposa japonesa, Inari e as nove caudas"
 description: "Kitsune é a raposa do folclore japonês e mensageira de Inari. Zenko, yako, fogo-fátuo, possessão e o santuário de Fushimi."
+teaser: "O espírito que guarda os santuários de Inari."
 publishedAt: 2026-10-22
 updatedAt: 2026-10-22
 categories:

@@ -12,6 +12,7 @@ const artigos = defineCollection({
   schema: z.object({
     title: z.string().min(10),
     description: z.string().min(40).max(180),
+    teaser: z.string().min(24).max(80),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date(),
     categories: z.array(z.enum(categoryIds)).min(1),

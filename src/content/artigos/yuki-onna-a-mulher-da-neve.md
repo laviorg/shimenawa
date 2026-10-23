@@ -1,6 +1,7 @@
 ---
 title: "Yuki-onna: a mulher da neve no folclore japonês"
 description: "Yuki-onna é a mulher da neve. Veja as versões regionais, o conto recolhido por Lafcadio Hearn e o que esse yokai diz sobre o inverno."
+teaser: "A mulher que surge quando a neve fecha a estrada."
 publishedAt: 2026-10-19
 updatedAt: 2026-10-21
 categories:

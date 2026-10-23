@@ -1,6 +1,7 @@
 ---
 title: "Ofuda: o talismã de papel dos santuários"
 description: "Ofuda é o talismã de papel ou madeira do santuário xintoísta. Veja a diferença para o omamori, o kamidana, o Jingū taima e a troca do ano."
+teaser: "O talismã de papel que fica junto aos kami."
 publishedAt: 2026-09-15
 updatedAt: 2026-10-06
 categories:

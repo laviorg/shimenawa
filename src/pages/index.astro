@@ -12,11 +12,6 @@ import { site } from '../lib/site';
 const articles = await getArticles();
 const featured = await featuredArticles();
 const news = articles.filter((article) => article.id !== 'kitsune-a-raposa-do-japao').slice(0, 5);
-const featuredLines: Record<string, string> = {
-  'kitsune-a-raposa-do-japao': 'O espírito que guarda os santuários de Inari.',
-  'o-que-e-shimenawa': 'A corda que dá nome a este site.',
-  'amaterasu-mitologia-xintoista': 'A deusa do sol e a origem do xintoísmo.',
-};
 ---
 
 <BaseLayout
@@ -85,7 +80,7 @@ const featuredLines: Record<string, string> = {
     <ProjectHeart />
     <div class="work-inner">
       <p class="label">(Comece por aqui)</p>
-      <CardStack articles={featured} showCover summaries={featuredLines} />
+      <CardStack articles={featured} showCover />
     </div>
   </section>
 

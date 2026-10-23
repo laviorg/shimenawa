@@ -8,10 +8,9 @@ import { articlePath } from '../lib/site';
 interface Props {
   articles: ArticleEntry[];
   showCover?: boolean;
-  summaries?: Record<string, string>;
 }
 
-const { articles, showCover = false, summaries = {} } = Astro.props;
+const { articles, showCover = false } = Astro.props;
 const scope = articles.map((_, index) => `--c${index}`).join(', ');
 ---
 
@@ -48,7 +47,7 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
                           <a href={href}>{article.data.title}</a>
                         </h2>
                       </div>
-                      <p>{summaries[article.id] ?? article.data.description}</p>
+                      <p>{article.data.teaser}</p>
                     </div>
                     <a class="btn" href={href} aria-label={`Ler: ${article.data.title}`}>
                       Ler

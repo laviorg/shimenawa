@@ -1,6 +1,7 @@
 ---
 title: "Daruma: significado, olhos e a boneca que levanta"
 description: "O daruma vem de Bodhidharma. Saiba como pintar os olhos, o que é o okiagari e por que a boneca é queimada em Takasaki."
+teaser: "A boneca que espera um olho e se levanta ao cair."
 publishedAt: 2026-09-30
 updatedAt: 2026-10-09
 categories:

@@ -1,6 +1,7 @@
 ---
 title: "Torii: o portão que separa o mundo cotidiano"
 description: "O torii marca a entrada do espaço sagrado no Japão. Estilos, a cor vermelha, Fushimi Inari, Itsukushima e a etiqueta ao atravessar."
+teaser: "O portão que separa o cotidiano do sagrado."
 publishedAt: 2026-08-28
 updatedAt: 2026-10-04
 categories:

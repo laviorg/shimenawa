@@ -1,6 +1,7 @@
 ---
 title: "Kappa: o yokai dos rios e a tigela na cabeça"
 description: "O kappa é o yokai das águas do Japão. Entenda a tigela na cabeça, o pepino, a mesura e por que a lenda muda de rio para rio."
+teaser: "O yokai do rio, com uma tigela de água na cabeça."
 publishedAt: 2026-10-16
 updatedAt: 2026-10-20
 categories:

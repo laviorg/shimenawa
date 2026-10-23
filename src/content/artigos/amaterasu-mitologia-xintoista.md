@@ -1,6 +1,7 @@
 ---
 title: "Amaterasu e a mitologia xintoísta"
 description: "Quem é Amaterasu, o mito da caverna, o santuário de Ise e o que o xintoísmo chama de kami. Um guia claro da mitologia e do culto."
+teaser: "A deusa do sol e a origem do xintoísmo."
 publishedAt: 2026-08-12
 updatedAt: 2026-10-01
 categories:

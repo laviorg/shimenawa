@@ -1,6 +1,7 @@
 ---
 title: "O que é shimenawa? A corda sagrada do Japão"
 description: "Shimenawa é a corda de palha que marca o sagrado no Japão. Veja significado, shide, Ano-Novo, Izumo e as rochas Meoto Iwa."
+teaser: "A corda que dá nome a este site."
 publishedAt: 2026-09-04
 updatedAt: 2026-10-02
 categories:
