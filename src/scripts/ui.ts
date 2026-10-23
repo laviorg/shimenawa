@@ -214,7 +214,7 @@ function syncProjectMotion() {
       const height = head.offsetHeight;
       const progress = rangeProgress(scroll, top - height * 0.5 - viewport * 0.8, top - viewport * 0.8);
       const shift = (1 - progress) * 10;
-      head.style.transform = `translate(${shift.toFixed(2)}%, ${shift.toFixed(2)}%)`;
+      head.style.transform = `translateY(${shift.toFixed(2)}%)`;
     }
     if (body) {
       const top = pageTop(body);
@@ -224,18 +224,34 @@ function syncProjectMotion() {
       const edge = mobile ? 0.9 : 0.8;
       const progress = rangeProgress(scroll, top - height * lead - viewport * edge, top - viewport * edge);
       const shift = (1 - progress) * amount;
-      body.style.transform = `translate(${shift.toFixed(2)}%, ${shift.toFixed(2)}%)`;
+      body.style.transform = `translateY(${shift.toFixed(2)}%)`;
     }
   }
 }
 
+let lastScrollY = window.scrollY;
+
 function syncHeader() {
-  if (!header || reduce) return;
-  header.classList.remove('is-hidden', 'is-scrolled');
+  if (!header) return;
+  const y = window.scrollY;
+  const delta = y - lastScrollY;
+  const menuOpen = document.body.classList.contains('menu-open');
+  if (menuOpen || y <= 4) {
+    header.classList.remove('is-hidden');
+    if (y <= 4) header.classList.remove('is-scrolled');
+  } else {
+    header.classList.add('is-scrolled');
+    if (delta > 6) header.classList.add('is-hidden');
+    else if (delta < -6) header.classList.remove('is-hidden');
+  }
+  lastScrollY = y;
   const dark = document.querySelector('.band-work');
-  if (!(dark instanceof HTMLElement)) return;
-  const box = dark.getBoundingClientRect();
-  header.classList.toggle('is-on-dark', box.top < 36 && box.bottom > 100);
+  if (dark instanceof HTMLElement) {
+    const box = dark.getBoundingClientRect();
+    const overDark = box.top < 36 && box.bottom > 100;
+    header.classList.toggle('is-on-dark', overDark && !header.classList.contains('is-scrolled'));
+  }
+  keepCaptionClear();
 }
 
 function syncCover() {
@@ -254,8 +270,12 @@ function syncCover() {
 const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
 const copyBirds = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-bird')] : [];
 const copyTexts = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-text')] : [];
-let copyDocTop = 0;
-let captionDirty = true;
+const CAPTION_MS = 3200;
+let captionStart = 0;
+let captionFrame = 0;
+let captionTimer = 0;
+let captionArmed = false;
+let captionDone = false;
 
 function markCaptionWords(text: HTMLElement): HTMLElement[] {
   const source = text.textContent ?? '';
@@ -284,12 +304,6 @@ function wordRight(text: HTMLElement, word: HTMLElement): number {
   return wordBox.right - textBox.left;
 }
 
-function measureCaption(): void {
-  if (!heroCopy) return;
-  copyDocTop = pageTop(heroCopy);
-  captionDirty = false;
-}
-
 function flyLine(text: HTMLElement, words: HTMLElement[], amount: number): { clip: string; x: number } {
   const count = words.length;
   const scaled = amount >= 1 ? count : Math.max(0, amount) * count;
@@ -313,8 +327,21 @@ function paintLine(text: HTMLElement, bird: HTMLElement, placed: { clip: string;
   bird.style.transform = `translateX(${placed.x.toFixed(1)}px)`;
 }
 
-function syncCaption(): void {
-  if (reduce || !heroCopy || copyBirds.length < 2 || copyTexts.length < 2) return;
+function keepCaptionClear(): void {
+  if (!heroCopy || !header) return;
+  const caption = heroCopy.getBoundingClientRect();
+  const bar = header.getBoundingClientRect();
+  const band = header.offsetHeight;
+  const headerComing = !header.classList.contains('is-hidden');
+  const headerOnScreen = bar.bottom > 1;
+  const inBand = caption.top < band - 1 && caption.bottom > 1;
+  const hitsBar = caption.top < bar.bottom - 1 && caption.bottom > bar.top + 1;
+  heroCopy.classList.toggle('is-clear', (headerComing || headerOnScreen) && (inBand || hitsBar));
+}
+
+header?.addEventListener('transitionend', keepCaptionClear);
+
+function applyCaption(progress: number): void {
   const bird1 = copyBirds[0];
   const bird2 = copyBirds[1];
   const text1 = copyTexts[0];
@@ -322,41 +349,49 @@ function syncCaption(): void {
   const words1 = lineWords[0] ?? [];
   const words2 = lineWords[1] ?? [];
   if (!bird1 || !bird2 || !text1 || !text2 || words1.length === 0 || words2.length === 0) return;
-  if (captionDirty) measureCaption();
-  const viewport = window.innerHeight;
-  const end = Math.max(viewport * 0.62, copyDocTop - viewport * 0.36);
-  const progress = rangeProgress(window.scrollY, 24, end);
   const hidden = 'inset(0 100% 0 0)';
   const full = 'inset(0 0% 0 0)';
+  const line1 = Math.min(1, progress / 0.4);
+  const line2 = progress < 0.48 ? 0 : Math.min(1, (progress - 0.48) / 0.52);
 
-  if (progress <= 0) {
-    paintLine(text1, bird1, flyLine(text1, words1, 1 / words1.length), 1);
-    text2.style.clipPath = '';
-    bird2.style.opacity = '';
-    bird2.style.transform = '';
-    return;
-  }
-
-  if (progress < 0.42) {
-    paintLine(text1, bird1, flyLine(text1, words1, Math.max(progress / 0.42, 1 / words1.length)), 1);
-    text2.style.clipPath = hidden;
-    bird2.style.opacity = '0';
-    bird2.style.transform = 'translateX(0px)';
-    return;
-  }
-
-  if (progress < 0.52) {
+  if (line1 < 1) {
+    paintLine(text1, bird1, flyLine(text1, words1, line1), 1);
+  } else {
     text1.style.clipPath = full;
     bird1.style.opacity = '0';
+  }
+
+  if (progress < 0.48) {
     text2.style.clipPath = hidden;
     bird2.style.opacity = '0';
     bird2.style.transform = 'translateX(0px)';
     return;
   }
 
-  text1.style.clipPath = full;
   bird1.style.opacity = '0';
-  paintLine(text2, bird2, flyLine(text2, words2, (progress - 0.52) / 0.48), 1);
+  paintLine(text2, bird2, flyLine(text2, words2, line2), 1);
+}
+
+function stepCaption(): void {
+  if (!captionArmed || captionDone) return;
+  window.clearTimeout(captionTimer);
+  window.cancelAnimationFrame(captionFrame);
+  const progress = Math.min(1, (performance.now() - captionStart) / CAPTION_MS);
+  applyCaption(progress);
+  if (progress >= 1) {
+    captionDone = true;
+    return;
+  }
+  captionFrame = window.requestAnimationFrame(stepCaption);
+  captionTimer = window.setTimeout(stepCaption, 200);
+}
+
+function startCaption(): void {
+  if (reduce || !heroCopy || copyTexts.length < 2) return;
+  captionArmed = true;
+  captionStart = performance.now();
+  captionDone = false;
+  stepCaption();
 }
 
 function onScroll() {
@@ -367,18 +402,21 @@ function onScroll() {
     syncHeader();
     syncCover();
     syncProjectMotion();
-    syncCaption();
   });
 }
 
 document.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', () => {
-  captionDirty = true;
+  if (captionDone) applyCaption(1);
+  keepCaptionClear();
 }, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  if (!captionDone) stepCaption();
+});
 syncHeader();
 syncCover();
 syncProjectMotion();
-syncCaption();
+startCaption();
 
 document.addEventListener('focusin', () => {
   if (header?.contains(document.activeElement)) header.classList.remove('is-hidden');

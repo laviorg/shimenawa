@@ -66,7 +66,14 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
       )
     }
     {preloadLogo && <link rel="preload" as="image" href="/logo.svg" type="image/svg+xml" fetchpriority="high" />}
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={interLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+      fetchpriority={preloadImage ? 'low' : 'high'}
+    />
     <noscript>
       <link rel="stylesheet" href="/fonts/noto.css" />
     </noscript>
