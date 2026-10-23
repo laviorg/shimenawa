@@ -7,15 +7,16 @@ interface Props {
 }
 
 const { class: className = 'wordmark', inline = false } = Astro.props;
+const classes = className.split(/\s+/).includes('wordmark') ? className : `wordmark ${className}`;
 const svg = source
   .trim()
-  .replace('<svg ', `<svg class="${className}" aria-hidden="true" focusable="false" `);
+  .replace('<svg ', `<svg class="${classes}" aria-hidden="true" focusable="false" `);
 ---
 
 {
   inline ? (
     <Fragment set:html={svg} />
   ) : (
-    <span class={className} aria-hidden="true" />
+    <span class={classes} aria-hidden="true" />
   )
 }

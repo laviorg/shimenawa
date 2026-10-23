@@ -9,6 +9,7 @@ export default defineConfig({
   compressHTML: true,
   build: {
     format: 'file',
+    inlineStylesheets: 'always',
   },
   integrations: [mdx(), sitemap()],
 });

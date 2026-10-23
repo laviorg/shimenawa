@@ -1,4 +1,13 @@
 @font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: "Noto Sans JP";
   font-style: normal;
   font-weight: 500;
@@ -44,6 +53,7 @@ html {
   font-size: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
@@ -131,10 +141,14 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 0 16px 0 10px;
+  background: var(--bg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .site-header.is-scrolled {
   background: rgba(247, 246, 243, 0.86);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js .site-header.is-hidden {
@@ -398,25 +412,13 @@ main {
   animation: hero-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.js .gold-rule,
-.js .hero-lead {
-  animation: hero-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+.js .gold-rule {
+  animation: hero-draw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 @keyframes hero-draw {
-  from { transform: translateY(24px) scale(0.985); }
+  from { transform: translateY(18px); }
   to { transform: none; }
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @supports (animation-timeline: view()) {
@@ -879,11 +881,11 @@ main {
 }
 
 .article-head h1 {
-  margin: 0;
   max-width: 18em;
+  margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
   font-weight: 400;
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
   letter-spacing: -0.02em;
   line-height: 1.08;
 }
@@ -921,7 +923,8 @@ main {
   box-shadow: var(--shadow);
 }
 
-.cover-frame svg {
+.cover-frame svg,
+.cover-frame img {
   display: block;
   width: 100%;
   height: auto;
@@ -977,11 +980,11 @@ main {
 }
 
 .prose {
+  letter-spacing: -0.011em;
+  max-width: 66ch;
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.75;
-  letter-spacing: -0.011em;
-  max-width: 66ch;
 }
 
 .prose > :first-child {
@@ -1462,7 +1465,6 @@ textarea {
 
   .js .hero-draw,
   .js .gold-rule,
-  .js .hero-lead,
   .js .hero-parallax,
   .ticker-track,
   .js .stack-motion,
@@ -1488,7 +1490,6 @@ textarea {
 
   .js .hero-draw,
   .js .gold-rule,
-  .js .hero-lead,
   .js .stack-motion {
     opacity: 1 !important;
   }
@@ -1536,6 +1537,6 @@ textarea {
   }
 
   body {
-    background: white;
+    background: #fff;
   }
 }

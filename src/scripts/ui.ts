@@ -152,9 +152,14 @@ function measureStacks() {
   });
 }
 
-measureStacks();
-if (document.fonts) void document.fonts.ready.then(measureStacks);
-window.addEventListener('resize', measureStacks, { passive: true });
+let stacksMeasured = false;
+function measureStacksOnce() {
+  if (stacksMeasured) return;
+  stacksMeasured = true;
+  measureStacks();
+}
+window.addEventListener('resize', measureStacksOnce, { passive: true });
+window.addEventListener('scroll', measureStacksOnce, { passive: true, once: true });
 
 const stackCards = [...document.querySelectorAll<HTMLElement>('.stack-card')];
 let lastY = window.scrollY;
@@ -163,6 +168,7 @@ let ticking = false;
 function syncHeader() {
   if (!header || reduce) return;
   const y = window.scrollY;
+  header.classList.toggle('is-scrolled', y > 8);
   const menuOpen = document.body.classList.contains('menu-open');
   const focused = header.contains(document.activeElement);
   const hide = !menuOpen && !focused && y > lastY + 6 && y > 96;
