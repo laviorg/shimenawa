@@ -2413,16 +2413,18 @@ body:has(.hero) main {
   transform-origin: center center;
 }
 
-.crane-clip {
-  aspect-ratio: 280 / 168;
-  overflow: hidden;
-}
-
 .crane-sheet {
   display: block;
   width: 100%;
-  height: 400%;
-  animation: crane-frames 260ms steps(4) infinite;
+  aspect-ratio: 207 / 192;
+  background-image: url('/crane-sprite.png');
+  background-image: image-set(
+    url('/crane-sprite.webp') type('image/webp'),
+    url('/crane-sprite.png') type('image/png')
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 200%;
+  animation: crane-frames 260ms steps(2) infinite;
 }
 
 .crane-bob {
@@ -2439,7 +2441,7 @@ body:has(.hero) main {
 }
 
 @keyframes crane-frames {
-  to { transform: translateY(-100%); }
+  to { background-position-y: 200%; }
 }
 
 @keyframes crane-bob {
@@ -2494,9 +2496,9 @@ body:has(.hero) main {
 
 .hero-copy-bird {
   position: absolute;
-  top: -18px;
+  top: -22px;
   left: 0;
-  width: 78px;
+  width: 92px;
   height: auto;
   transform: translateX(50px);
 }
@@ -2516,11 +2518,18 @@ body:has(.hero) main {
 
 .crane-glyph {
   display: inline-block;
-  width: 1.35em;
-  height: 0.78em;
+  width: 1.55em;
+  height: 0.95em;
   margin: 0 0.02em;
-  vertical-align: -0.08em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 28 240 140'%3E%3Cpath fill='%23d2d2d2' stroke='%23111' stroke-width='9' stroke-linejoin='round' d='M158 120C124 132 88 128 66 140C86 150 128 146 164 128Z'/%3E%3Cpath fill='%23fff' stroke='%23111' stroke-width='9' stroke-linejoin='round' d='M102 112C78 104 58 112 50 124C68 132 90 128 106 118Z'/%3E%3Cpath fill='%23fff' stroke='%23111' stroke-width='9' stroke-linejoin='round' d='M92 118C86 86 112 68 150 70C186 66 214 86 208 116C202 146 168 162 132 156C104 150 94 138 92 118Z'/%3E%3Cpath fill='%23d2d2d2' stroke='%23111' stroke-width='9' stroke-linejoin='round' d='M172 100C146 88 100 82 62 98C52 108 58 122 78 124C104 128 142 122 174 112C180 106 178 102 172 100Z'/%3E%3Cpath fill='%23111' d='M78 96C52 88 40 110 58 124C70 118 80 108 78 96Z'/%3E%3Cpath fill='%23111' d='M168 108C186 98 202 82 200 66C216 78 210 104 188 118C180 124 168 118 168 108Z'/%3E%3Cpath fill='%23fff' stroke='%23111' stroke-width='9' stroke-linejoin='round' d='M186 78C182 52 198 36 214 34C230 28 246 42 242 64C248 72 246 98 226 112C206 126 186 104 186 78Z'/%3E%3Cpath fill='%23e31c23' d='M200 64C206 34 240 32 246 62C230 48 214 48 200 64Z'/%3E%3Ccircle cx='226' cy='74' r='3.2' fill='%23111'/%3E%3Cpath fill='%23f0b000' stroke='%23111' stroke-width='6.5' stroke-linejoin='round' d='M236 70L270 79L236 92Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  vertical-align: -0.14em;
+  background-image: url('/crane-glyph.png');
+  background-image: image-set(
+    url('/crane-glyph.webp') type('image/webp'),
+    url('/crane-glyph.png') type('image/png')
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 @media (max-width: 768px) {
