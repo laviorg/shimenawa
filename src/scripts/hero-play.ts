@@ -1,4 +1,4 @@
-import { craneSvg } from '../lib/crane';
+import { craneNode } from '../lib/crane';
 
 const hero = document.querySelector<HTMLElement>('[data-hero]');
 const magnet = hero?.querySelector<HTMLElement>('[data-hero-magnet]') ?? null;
@@ -129,7 +129,7 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
     const width = window.innerWidth;
     while (flockEl.childElementCount + count > 80) flockEl.firstElementChild?.remove();
     for (let index = 0; index < count; index += 1) {
-      const sizeFactor = mobile ? 0.15 + Math.random() * 0.05 : 0.055 + Math.random() * 0.02;
+      const sizeFactor = mobile ? 0.145 + Math.random() * 0.04 : 0.042 + Math.random() * 0.028;
       const size = Math.round(sizeFactor * width);
       const travel = stage * 0.5 - size * 0.5 - Math.random() * stage * 0.15;
       const angle = (Math.PI * 2 * index + Math.random() * Math.PI * 2) / count;
@@ -148,7 +148,13 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
       node.style.setProperty('--dur', `${duration.toFixed(3)}s`);
       node.style.setProperty('--end', endScale.toFixed(3));
       node.style.setProperty('--delay', `${(Math.random() * 0.0125).toFixed(4)}s`);
-      face.append(craneSvg());
+      const bird = craneNode();
+      const phase = `-${(Math.random() * 260).toFixed(0)}ms`;
+      const sheet = bird.querySelector<HTMLElement>('.crane-sheet');
+      const bob = bird.querySelector<HTMLElement>('.crane-bob');
+      if (sheet) sheet.style.animationDelay = phase;
+      if (bob) bob.style.animationDelay = phase;
+      face.append(bird);
       node.append(face);
       node.addEventListener('animationend', (event) => {
         if (event.animationName === 'crane-move') node.remove();
