@@ -8,11 +8,12 @@ Portal em português do Brasil sobre lendas japonesas, yokai, kami, talismãs e 
 - TypeScript
 - Conteúdo em Markdown ou MDX, via Content Collections
 - Sitemap (`@astrojs/sitemap`), RSS e dados estruturados schema.org
+- Busca estática com [Pagefind](https://pagefind.app), indexada no build
 - Fonte Manrope (latin e latin-ext), auto-hospedada
 - Subconjunto de Noto Sans JP só com os caracteres japoneses usados no site
 - Deploy previsto na Vercel, sem banco, sem chave de API e sem servidor de aplicação
 
-Astro entrega HTML pronto. Isso favorece o Google (título, canonical, texto e links já no primeiro byte) e o Core Web Vitals (pouco JavaScript, capas em SVG, uma fonte variável latina).
+Astro entrega HTML pronto. Isso favorece o Google (título, canonical, texto e links já no primeiro byte) e o Core Web Vitals (pouco JavaScript, capas em AVIF e WebP, uma fonte variável latina).
 
 ## Rodar localmente
 
@@ -31,6 +32,8 @@ npm run preview
 ```
 
 `npm run check` faz a checagem de tipos e confere se cada matéria tem pelo menos 1.200 palavras, quatro subtítulos e links relacionados válidos.
+
+`npm run build` roda `astro build` e, em seguida, `pagefind --site dist`. O índice fica em `dist/pagefind/` e viaja com o HTML. O mesmo `dist` serve para a Vercel e para `wrangler pages deploy dist`. A busca só entra no navegador quando alguém abre o campo.
 
 ## Estrutura
 
@@ -57,6 +60,7 @@ As URLs públicas ficam assim:
 | Sobre | `/sobre` |
 | Contato | `/contato` |
 | Privacidade | `/politica-de-privacidade` |
+| Busca | `/busca` (noindex, fora do sitemap) |
 | RSS | `/rss.xml` |
 | Sitemap | `/sitemap-index.xml` |
 
@@ -130,7 +134,7 @@ MDX funciona no mesmo diretório se precisar de um componente. Para texto, Markd
 
 ## Deploy na Vercel
 
-O repositório não usa adaptador de servidor. A Vercel detecta Astro e publica a pasta `dist`.
+O repositório não usa adaptador de servidor. A Vercel detecta Astro e publica a pasta `dist`, já com o índice do Pagefind. O mesmo diretório é o que `wrangler pages deploy dist` envia.
 
 1. Entre em [vercel.com/new](https://vercel.com/new) e importe este repositório.
 2. Framework preset: **Astro**.

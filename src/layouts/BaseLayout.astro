@@ -4,6 +4,7 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchPanel from '../components/SearchPanel.astro';
 import { organizationSchema, websiteSchema } from '../lib/schema';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
   updatedAt?: string;
   schemas?: unknown[];
   noindex?: boolean;
+  searchable?: boolean;
 }
 
 const {
@@ -38,6 +40,7 @@ const {
   updatedAt,
   schemas = [],
   noindex = false,
+  searchable = false,
 } = Astro.props;
 
 const graph = [organizationSchema(), websiteSchema(), ...schemas];
@@ -96,13 +99,14 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body>
+  <body {...(searchable ? {} : { 'data-pagefind-ignore': 'all' })}>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <Header />
     <main id="conteudo">
       <slot />
     </main>
     <Footer />
+    <SearchPanel mode="overlay" />
     <script>
       import '../scripts/ui.ts';
     </script>

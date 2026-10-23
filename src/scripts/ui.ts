@@ -241,6 +241,63 @@ if (coverTemplate) {
   slots.forEach((slot) => coverObserver.observe(slot));
 }
 
+let searchBoot: Promise<void> | null = null;
+
+function bootSearch(): Promise<void> {
+  // Loaded on open so Pagefind stays out of the first paint. A static import would ship it on every page.
+  searchBoot ??= import('./search-ui').then((mod) => {
+    mod.start();
+  });
+  return searchBoot;
+}
+
+function openSearch(): void {
+  setMenu(false);
+  void bootSearch().then(() => {
+    window.dispatchEvent(new Event('search:open'));
+  });
+}
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT')
+  );
+}
+
+document.querySelector('[data-search-open]')?.addEventListener('click', () => {
+  openSearch();
+});
+
+document.addEventListener('keydown', (event) => {
+  const overlayOpen = document.body.classList.contains('search-open');
+  const command = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+  if (event.key === 'Escape' && overlayOpen) {
+    window.dispatchEvent(new Event('search:close'));
+    return;
+  }
+  if (command) {
+    event.preventDefault();
+    if (overlayOpen) {
+      window.dispatchEvent(new Event('search:close'));
+      return;
+    }
+    openSearch();
+    return;
+  }
+  if (event.key === '/' && !overlayOpen && !isTypingTarget(event.target) && !event.altKey) {
+    event.preventDefault();
+    openSearch();
+  }
+});
+
+if (document.querySelector('[data-search="page"]')) {
+  void bootSearch();
+}
+
 const form = document.querySelector<HTMLFormElement>('#contato-form');
 form?.addEventListener('submit', (event) => {
   event.preventDefault();

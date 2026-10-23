@@ -32,6 +32,12 @@ const heroAvif = await getImage({
   widths: heroWidths,
   quality: coverQuality,
 });
+const searchThumb = await getImage({
+  src: cover,
+  format: 'webp',
+  width: 240,
+  quality: coverQuality,
+});
 const { Content, headings } = await render(article);
 const category = primaryCategory(article);
 const related = await relatedArticles(article);
@@ -60,6 +66,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
   imageHeight={630}
   preloadImage={{ srcset: heroAvif.srcSet.attribute, sizes: heroSizes }}
   type="article"
+  searchable
   publishedAt={isoDate(article.data.publishedAt)}
   updatedAt={isoDate(article.data.updatedAt)}
   schemas={[
@@ -76,20 +83,21 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
     faqSchema(article.data.faq),
   ]}
 >
-  <article>
+  <article data-pagefind-body>
     <header class="split article-head">
-      <p class="label">({category.short})</p>
+      <p class="label" data-pagefind-ignore>({category.short})</p>
       <div>
-        <nav class="crumbs" aria-label="Trilha">
+        <nav class="crumbs" aria-label="Trilha" data-pagefind-ignore>
           <ol>
             <li><a href="/">Início</a></li>
             <li><a href={categoryPath(category.id)}>{category.name}</a></li>
             <li aria-current="page">{article.data.title}</li>
           </ol>
         </nav>
-        <h1>{article.data.title}</h1>
+        <h1 data-pagefind-meta="title">{article.data.title}</h1>
+        <span data-pagefind-meta="image[data-thumb]" data-thumb={searchThumb.src} hidden></span>
         <p class="dek" data-reveal style="--d:0">{article.data.description}</p>
-        <p class="meta" data-reveal style="--d:1">
+        <p class="meta" data-reveal style="--d:1" data-pagefind-ignore>
           <a href="/sobre#nicholas">{site.author}</a>
           <span aria-hidden="true">·</span>
           <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
@@ -109,12 +117,12 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
       </div>
     </header>
 
-    <div class="cover-frame">
+    <div class="cover-frame" data-pagefind-ignore>
       <CoverPicture src={cover} alt={article.data.coverAlt} variant="hero" />
     </div>
 
     <div class="split">
-      <nav class="toc" aria-label="Neste artigo">
+      <nav class="toc" aria-label="Neste artigo" data-pagefind-ignore>
         <details id="sumario">
           <summary class="label">(Sumário)</summary>
           <ol>
@@ -124,7 +132,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
           </ol>
         </details>
       </nav>
-      <script is:inline>
+      <script is:inline data-pagefind-ignore>
         if (window.matchMedia('(min-width: 860px)').matches) {
           const sumario = document.getElementById('sumario');
           if (sumario) sumario.open = true;
@@ -141,11 +149,12 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
             </div>
           ))}
         </section>
-        <section class="related" id="materias-relacionadas">
+        <section class="related" id="materias-relacionadas" data-pagefind-ignore>
           <h2>Matérias relacionadas</h2>
           <NewsList articles={related} />
         </section>
       </div>
     </div>
+    <span data-pagefind-meta="category" hidden>{category.name}</span>
   </article>
 </BaseLayout>

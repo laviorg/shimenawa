@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchPanel from '../components/SearchPanel.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout
+  title={`Busca | ${site.name}`}
+  description="Busque lendas, yokai, kami e talismãs no acervo do Shimenawa."
+  path="/busca"
+  noindex
+>
+  <section class="split search-stage">
+    <p class="label">(Busca)</p>
+    <div>
+      <h1 class="page-title">Buscar no portal</h1>
+      <p class="lede">Lendas, yokai, kami e os objetos que protegem uma casa.</p>
+      <SearchPanel mode="page" />
+    </div>
+  </section>
+</BaseLayout>
