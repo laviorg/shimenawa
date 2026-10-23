@@ -6,7 +6,7 @@ updatedAt: 2026-10-01
 categories:
   - mitologia-e-kami
   - lendas
-coverAlt: "Ilustração geométrica de um sol preto com um círculo interno e um anel dourado, símbolo de Amaterasu."
+coverAlt: "Pintura em sumi-e de Amaterasu, com o espelho e o sol atrás de si, saindo da caverna."
 faq:
   - q: "Quem é Amaterasu?"
     a: "Amaterasu Ōmikami é a kami do sol na mitologia japonesa e a divindade central do santuário de Ise. Os relatos do Kojiki e do Nihon Shoki a apresentam como filha de Izanagi e irmã de Tsukuyomi e Susanoo."

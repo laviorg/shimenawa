@@ -1,0 +1,8 @@
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/noto-sans-jp-500.woff2") format("woff2");
+  unicode-range: U+3001-3002, U+300c-300d, U+3041-3096, U+3099-309a, U+30a1-30fe, U+4e03, U+4e09, U+4e5d, U+4e94, U+4ea4, U+4f1d, U+5065, U+5168, U+516b, U+5185, U+5316, U+5384, U+5408, U+5546, U+5584, U+56db, U+56e3, U+5782, U+58f2, U+5916, U+5927, U+5929, U+5973, U+5996, U+5b50, U+5b66, U+5b88-5b89, U+5b9d, U+5bae, U+5c31, U+5c3e, U+5c45, U+5e73, U+5eb7, U+5fa1, U+5fb4, U+602a, U+6210, U+6247, U+624b, U+62db, U+6587, U+65c5, U+672d, U+683c, U+68da, U+696d, U+6a19, U+6c17, U+6cb3, U+6ce8, U+706b, U+7167, U+72d0, U+72d7, U+732b, U+7523, U+75c5, U+7652, U+76bf, U+76db, U+78e8, U+7948, U+795e, U+798f, U+7ae5, U+7b26, U+7d19, U+7d50, U+7e01, U+7e04, U+7e41, U+7fbd, U+884c, U+8aac, U+8b77, U+8c61, U+8d77, U+8ee2, U+901a, U+9023, U+904b, U+9054, U+91ce, U+958b, U+9664, U+96ea, U+9858, U+98fe, U+9b3c, U+9ce5, U+9ebb;
+}

@@ -7,7 +7,7 @@ categories:
   - simbolos
   - cultura
   - mitologia-e-kami
-coverAlt: "Ilustração geométrica de um torii preto com dois pilares e duas traves, com detalhes vermelhos nas pontas."
+coverAlt: "Pintura em sumi-e de um torii vermelho em pé no mar, ao entardecer."
 faq:
   - q: "O que significa o torii?"
     a: "É o portão que marca a passagem do espaço cotidiano para o espaço do santuário. Atravessá-lo é entrar numa área ligada aos kami. Não é um arco decorativo solto da religião."

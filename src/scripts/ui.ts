@@ -218,6 +218,29 @@ tickerButton?.addEventListener('click', () => {
   ticker.classList.toggle('is-paused', !paused);
 });
 
+const coverTemplate = document.querySelector<HTMLTemplateElement>('#stack-covers');
+if (coverTemplate) {
+  const mountCover = (slot: HTMLElement) => {
+    const id = slot.dataset.coverSlot;
+    if (!id || slot.querySelector('picture')) return;
+    const source = coverTemplate.content.querySelector<HTMLElement>(`[data-cover="${CSS.escape(id)}"]`);
+    const picture = source?.querySelector('picture');
+    if (picture) slot.append(picture);
+  };
+  const slots = document.querySelectorAll<HTMLElement>('[data-cover-slot]');
+  const coverObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        mountCover(entry.target as HTMLElement);
+        coverObserver.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '240px' },
+  );
+  slots.forEach((slot) => coverObserver.observe(slot));
+}
+
 const form = document.querySelector<HTMLFormElement>('#contato-form');
 form?.addEventListener('submit', (event) => {
   event.preventDefault();

@@ -7,7 +7,7 @@ categories:
   - talismas-e-amuletos
   - simbolos
   - cultura
-coverAlt: "Ilustração geométrica de uma corda shimenawa preta com três papéis shide, o do centro em vermelho."
+coverAlt: "Pintura em sumi-e de uma corda sagrada shimenawa com papéis shide, amarrada ao tronco de um cedro."
 faq:
   - q: "O que significa shimenawa?"
     a: "Shimenawa é a corda de palha de arroz ou cânhamo que marca um espaço purificado no xintoísmo. Ela indica a presença de kami ou o limite entre o cotidiano e o recinto do santuário."

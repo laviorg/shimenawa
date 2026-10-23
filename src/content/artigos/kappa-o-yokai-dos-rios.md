@@ -6,7 +6,7 @@ updatedAt: 2026-10-20
 categories:
   - yokai
   - lendas
-coverAlt: "Ilustração geométrica de uma cabeça redonda preta com uma tigela dourada, símbolo do kappa."
+coverAlt: "Pintura em sumi-e de um kappa agachado entre os juncos de um rio, com a tigela na cabeça."
 faq:
   - q: "O que é um kappa?"
     a: "É um yokai das águas doces do Japão, associado a rios, lagoas e valas. A imagem mais conhecida tem corpo de criança, casco ou pele esverdeada, bico e uma depressão na cabeça cheia de água, a sara."

@@ -6,7 +6,7 @@ updatedAt: 2026-10-06
 categories:
   - talismas-e-amuletos
   - mitologia-e-kami
-coverAlt: "Ilustração geométrica de um ofuda, tira vertical preta com topo em zigue-zague e um selo vermelho."
+coverAlt: "Pintura em sumi-e de um ofuda com caligrafia no kamidana, o altar doméstico com shimenawa e shide."
 faq:
   - q: "O que é um ofuda?"
     a: "É um talismã de santuário xintoísta, em geral de papel ou madeira, com o nome do santuário ou do kami. Fica na casa, no kamidana ou num ponto fixo. Não é feito para andar no bolso."

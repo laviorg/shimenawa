@@ -6,7 +6,7 @@ updatedAt: 2026-10-09
 categories:
   - cultura
   - talismas-e-amuletos
-coverAlt: "Ilustração geométrica de um daruma redondo preto, com um olho vermelho pintado e outro só contornado."
+coverAlt: "Pintura em sumi-e de um daruma vermelho sobre o tatame, com um pincel de caligrafia ao lado."
 faq:
   - q: "O que é um daruma?"
     a: "É uma boneca japonesa sem pernas, redonda e pesada na base, inspirada em Bodhidharma, o monge que a lenda associa à origem do Zen. Serve para acompanhar um voto: pinta-se um olho no começo e o outro quando o voto se cumpre."

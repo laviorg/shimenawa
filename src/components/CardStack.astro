@@ -1,7 +1,8 @@
 ---
 import type { ArticleEntry } from '../lib/articles';
 import { primaryCategory } from '../lib/articles';
-import { coverSvg } from '../lib/covers';
+import CoverPicture from './CoverPicture.astro';
+import { coverImage } from '../lib/cover-images';
 import { articlePath, formatDotDate, isoDate } from '../lib/site';
 
 interface Props {
@@ -29,8 +30,10 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
               <div class="stack-motion" style={`animation-timeline: --c${index}`}>
                 <div class="stack-face" data-reveal style={`--d:${index % 6}`}>
                   {showCover && (
-                    <div class="stack-visual" aria-hidden="true">
-                      <Fragment set:html={coverSvg(article.id)} />
+                    <div class="stack-visual" data-cover-slot={article.id}>
+                      <noscript>
+                        <CoverPicture src={coverImage(article.id)} alt={article.data.coverAlt} variant="card" />
+                      </noscript>
                     </div>
                   )}
                   <div>
@@ -52,6 +55,15 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
           </>
         );
       })}
+      {showCover && (
+        <template id="stack-covers">
+          {articles.map((article) => (
+            <div data-cover={article.id}>
+              <CoverPicture src={coverImage(article.id)} alt={article.data.coverAlt} variant="card" />
+            </div>
+          ))}
+        </template>
+      )}
     </div>
   )
 }

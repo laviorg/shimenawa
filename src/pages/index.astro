@@ -16,6 +16,7 @@ const ticker = [...categories, ...categories];
   title={site.title}
   description={site.description}
   path="/"
+  preloadLogo
   schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
 >
   <section class="hero">

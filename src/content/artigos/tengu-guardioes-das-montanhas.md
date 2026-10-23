@@ -7,7 +7,7 @@ categories:
   - yokai
   - mitologia-e-kami
   - lendas
-coverAlt: "Ilustração geométrica de um rosto redondo preto com um nariz longo reto e um leque, símbolo do tengu."
+coverAlt: "Pintura em sumi-e de um tengu de nariz longo e asas negras, no cume de uma montanha."
 faq:
   - q: "O que é um tengu?"
     a: "É um ser das montanhas japonesas, associado a orgulho, artes marciais e aos praticantes de shugendō. A imagem antiga tem bico de corvo. A imagem mais conhecida hoje tem rosto vermelho, nariz comprido e roupa de yamabushi."

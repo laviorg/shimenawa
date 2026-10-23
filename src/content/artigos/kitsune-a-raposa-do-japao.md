@@ -7,7 +7,7 @@ categories:
   - yokai
   - mitologia-e-kami
   - lendas
-coverAlt: "Ilustração geométrica de duas orelhas triangulares pretas e uma cauda curva, símbolo da kitsune."
+coverAlt: "Pintura em sumi-e de uma kitsune branca de nove caudas sentada diante de portões torii vermelhos."
 faq:
   - q: "Kitsune é um deus?"
     a: "Não. No santuário de Inari, a raposa é mensageira do kami, não o próprio kami. No folclore, kitsune também nomeia raposas selvagens, algumas perigosas, capazes de mudar de forma. São tradições vizinhas, não uma ficha única."

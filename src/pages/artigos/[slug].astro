@@ -1,9 +1,11 @@
 ---
+import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverPicture from '../../components/CoverPicture.astro';
 import NewsList from '../../components/NewsList.astro';
 import { getArticles, primaryCategory, relatedArticles } from '../../lib/articles';
-import { coverSvg } from '../../lib/covers';
+import { coverImage, coverQuality, heroSizes, heroWidths } from '../../lib/cover-images';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 import {
   articlePath,
@@ -23,6 +25,13 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const cover = coverImage(article.id);
+const heroAvif = await getImage({
+  src: cover,
+  format: 'avif',
+  widths: heroWidths,
+  quality: coverQuality,
+});
 const { Content, headings } = await render(article);
 const category = primaryCategory(article);
 const related = await relatedArticles(article);
@@ -45,7 +54,11 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
   title={`${article.data.title} | ${site.name}`}
   description={article.data.description}
   path={path}
-  image={`/og/${article.id}.png`}
+  image={`/og/${article.id}.jpg`}
+  imageAlt={article.data.coverAlt}
+  imageWidth={1200}
+  imageHeight={630}
+  preloadImage={{ srcset: heroAvif.srcSet.attribute, sizes: heroSizes }}
   type="article"
   publishedAt={isoDate(article.data.publishedAt)}
   updatedAt={isoDate(article.data.updatedAt)}
@@ -58,7 +71,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
       publishedAt: article.data.publishedAt,
       updatedAt: article.data.updatedAt,
       categoryName: category.name,
-      coverPath: `/og/${article.id}.png`,
+      coverPath: `/og/${article.id}.jpg`,
     }),
     faqSchema(article.data.faq),
   ]}
@@ -96,8 +109,8 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
       </div>
     </header>
 
-    <div class="cover-frame" role="img" aria-label={article.data.coverAlt}>
-      <Fragment set:html={coverSvg(article.id)} />
+    <div class="cover-frame">
+      <CoverPicture src={cover} alt={article.data.coverAlt} variant="hero" />
     </div>
 
     <div class="split">

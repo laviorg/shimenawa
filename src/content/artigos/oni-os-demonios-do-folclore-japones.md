@@ -7,7 +7,7 @@ categories:
   - lendas
   - yokai
   - cultura
-coverAlt: "Ilustração geométrica de uma cabeça preta com dois chifres e olhos quadrados, ao lado de uma clava com ponta vermelha."
+coverAlt: "Pintura em sumi-e de um oni vermelho com chifres, dentes à mostra e um kanabo na mão."
 faq:
   - q: "O que é um oni?"
     a: "É um ser do folclore japonês, em geral de chifres, pele vermelha ou azul, dentes à mostra e uma clava de ferro. Representa o de fora: o perigo, a doença, o bandido da montanha, o impulso que a casa expulsa."

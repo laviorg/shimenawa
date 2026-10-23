@@ -6,7 +6,7 @@ updatedAt: 2026-10-21
 categories:
   - lendas
   - yokai
-coverAlt: "Ilustração geométrica de uma figura alta e estreita em preto, com linhas horizontais que sugerem vento e neve."
+coverAlt: "Pintura em sumi-e da yuki-onna, mulher de cabelos longos e quimono branco, numa nevasca."
 faq:
   - q: "Quem é a yuki-onna?"
     a: "É um yokai do inverno japonês, descrito em geral como uma mulher muito pálida que aparece em nevascas. Em algumas versões mata o viajante com o frio. Em outras poupa, casa ou impõe um segredo."

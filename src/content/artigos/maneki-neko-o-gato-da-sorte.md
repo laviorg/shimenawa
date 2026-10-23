@@ -7,7 +7,7 @@ categories:
   - cultura
   - talismas-e-amuletos
   - simbolos
-coverAlt: "Ilustração geométrica de um gato preto com orelhas triangulares, uma pata erguida e um sino dourado."
+coverAlt: "Pintura em sumi-e de um maneki-neko branco com coleira vermelha, a pata erguida sobre o balcão de uma loja."
 faq:
   - q: "O que significa maneki-neko?"
     a: "Maneki-neko é o gato que convida. Maneki vem do verbo chamar com a mão, e neko é gato. A pata erguida repete o gesto japonês de chamar, com a palma para fora, não o adeus ocidental."

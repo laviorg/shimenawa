@@ -11,6 +11,11 @@ interface Props {
   description: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  preloadImage?: { srcset: string; sizes: string };
+  preloadLogo?: boolean;
   type?: 'website' | 'article';
   publishedAt?: string;
   updatedAt?: string;
@@ -23,6 +28,11 @@ const {
   description,
   path = Astro.url.pathname,
   image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  preloadImage,
+  preloadLogo = false,
   type = 'website',
   publishedAt,
   updatedAt,
@@ -40,13 +50,42 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset={preloadImage.srcset}
+          imagesizes={preloadImage.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
+    {preloadLogo && <link rel="preload" as="image" href="/logo.svg" type="image/svg+xml" fetchpriority="high" />}
     <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+    <noscript>
+      <link rel="stylesheet" href="/fonts/noto.css" />
+    </noscript>
+    <script is:inline>
+      addEventListener('load', function () {
+        setTimeout(function () {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = '/fonts/noto.css';
+          document.head.append(link);
+        }, 1000);
+      });
+    </script>
     <link rel="alternate" type="application/rss+xml" title="Shimenawa" href="/rss.xml" />
     <Seo
       title={title}
       description={description}
       path={path}
       image={image}
+      imageAlt={imageAlt}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
       type={type}
       publishedAt={publishedAt}
       updatedAt={updatedAt}

@@ -6,7 +6,7 @@ updatedAt: 2026-10-11
 categories:
   - talismas-e-amuletos
   - cultura
-coverAlt: "Ilustração geométrica de um omamori preto com alça e um selo circular vermelho no centro."
+coverAlt: "Pintura em sumi-e de amuletos omamori bordados, pendurados num expositor de madeira."
 faq:
   - q: "O que é um omamori?"
     a: "É um amuleto pessoal vendido em santuários xintoístas e templos budistas do Japão. Em geral vem num saquinho de brocado e pede proteção para um aspecto da vida, como estudo, viagem, saúde ou trabalho."

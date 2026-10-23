@@ -63,7 +63,14 @@ export function articleSchema(input: {
     '@id': `${url}#article`,
     headline: input.title,
     description: input.description,
-    image: [absoluteUrl(input.coverPath)],
+    image: [
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(input.coverPath),
+        width: 1200,
+        height: 630,
+      },
+    ],
     datePublished: isoDate(input.publishedAt),
     dateModified: isoDate(input.updatedAt),
     inLanguage: site.locale,

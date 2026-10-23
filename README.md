@@ -37,11 +37,11 @@ npm run preview
 ```
 src/content/artigos/     matérias (.md ou .mdx)
 src/content.config.ts    schema da coleção
-src/lib/covers.ts        capas em SVG, uma por slug
+src/assets/covers/       ilustrações JPG das matérias, uma por slug
 src/lib/site.ts          nome, categorias, datas
 src/pages/               rotas (home, matérias, categorias, sobre, contato, privacidade, RSS)
 src/styles/global.css    visual
-public/og/               imagens PNG 1200px para Open Graph
+public/og/               Open Graph: JPG 1200×630 por matéria e PNG padrão do site
 public/fonts/            subconjunto japonês
 public/robots.txt
 ```
@@ -114,13 +114,13 @@ A primeira categoria da lista é a principal: entra na trilha, no selo da lista 
 
 A seção de perguntas frequentes e a lista de relacionadas são montadas pelo layout a partir do frontmatter. Não as repita como `##` no corpo, senão o sumário duplica.
 
-4. Adicione a capa em `src/lib/covers.ts`, com a mesma chave do slug. O desenho é um SVG de 1200×675, fundo branco, formas pretas, vermelho `#E60012` e dourado `#D6B569` só em detalhe. Rode:
+4. Coloque a capa em `src/assets/covers/meu-slug.jpg`, com o mesmo nome do arquivo da matéria. A ilustração precisa ter pelo menos 1200px de largura (as atuais são 2000×1116). O `coverAlt` descreve a pintura, em português. Rode:
 
 ```bash
 npm run assets
 ```
 
-Isso gera `public/og/meu-slug.png`, usado no Open Graph. Sem essa chave, o build da página quebra de propósito.
+Isso gera `public/og/meu-slug.jpg` em 1200×630, recortado do centro, usado no Open Graph e no schema Article. Sem o JPG, o build da página quebra de propósito. O hero e o cartão usam `<Picture>` (AVIF e WebP).
 
 5. Se a matéria trouxer kanji ou kana que ainda não estão em `public/fonts/noto-sans-jp-500.woff2`, o caractere pode aparecer em branco para quem não tem fonte japonesa no sistema. O jeito de atualizar o subconjunto está no fim deste arquivo.
 
@@ -194,7 +194,7 @@ As páginas de contato e de privacidade usam `contato@shimenawa.com`. Crie essa 
 
 ## Atualizar a fonte japonesa
 
-O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji que o site usa, para não baixar a família inteira. Se uma matéria nova introduzir um kanji inédito, gere outro subconjunto com a API do Google Fonts (o texto da URL é a lista de caracteres) e substitua o arquivo e o `unicode-range` em `src/styles/global.css`. Enquanto isso, quem já tem uma fonte japonesa no sistema continua lendo; quem não tem pode ver um retângulo no caractere que faltou.
+O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji que o site usa, para não baixar a família inteira. A folha `public/fonts/noto.css` entra depois do carregamento da página, para o arquivo não disputar banda com a imagem principal. Sem JavaScript, a mesma folha entra por `<noscript>`. Se uma matéria nova introduzir um kanji inédito, gere outro subconjunto com a API do Google Fonts (o texto da URL é a lista de caracteres) e substitua o arquivo e o `unicode-range` em `public/fonts/noto.css`. Enquanto isso, quem já tem uma fonte japonesa no sistema continua lendo; quem não tem pode ver um retângulo no caractere que faltou.
 
 ## O que já está publicado
 
