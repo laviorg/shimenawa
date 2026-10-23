@@ -1,6 +1,4 @@
 ---
-import photoJpg from '../assets/brand/logo-photo.jpg';
-import photoWebp from '../assets/brand/logo-photo.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { site } from '../lib/site';
@@ -13,26 +11,7 @@ const crumbs = [
 ];
 ---
 
-<BaseLayout
-  title={`${title} | ${site.name}`}
-  description={description}
-  path="/sobre"
-  image="/og/sobre.jpg"
-  schemas={[breadcrumbSchema(crumbs)]}
->
-  <figure class="about-mark">
-    <picture>
-      <source srcset={photoWebp.src} type="image/webp" />
-      <img
-        src={photoJpg.src}
-        width={photoJpg.width}
-        height={photoJpg.height}
-        alt="Wordmark Shimenawa em serifa preta, fotografado sobre papel."
-        decoding="async"
-        fetchpriority="high"
-      />
-    </picture>
-  </figure>
+<BaseLayout title={`${title} | ${site.name}`} description={description} path="/sobre" schemas={[breadcrumbSchema(crumbs)]}>
   <section class="split">
     <p class="label">(Sobre)</p>
     <div>

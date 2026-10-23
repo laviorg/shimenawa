@@ -17,6 +17,7 @@ interface Props {
   updatedAt?: string;
   schemas?: unknown[];
   noindex?: boolean;
+  preloadImage?: string;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   updatedAt,
   schemas = [],
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
 const graph = [organizationSchema(), websiteSchema(), ...schemas];
@@ -42,6 +44,7 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />}
     <link rel="alternate" type="application/rss+xml" title="Shimenawa" href="/rss.xml" />
     <Seo
       title={title}
