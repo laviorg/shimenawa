@@ -2490,14 +2490,14 @@ body:has(.hero) main {
   --bird: 32px;
   --bird-gap: 8px;
   position: relative;
-  justify-self: end;
+  justify-self: start;
   align-self: end;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   width: max-content;
   max-width: calc(100% - 32px);
-  margin: 0 16px 20px;
+  margin: 0 16px 20px 20px;
   padding: 6px 2px;
   overflow: hidden;
   font-size: 16px;
@@ -2533,43 +2533,30 @@ body:has(.hero) main {
   height: auto;
 }
 
-.js .hero-copy-block:nth-child(2) {
+.js .hero-copy-block {
   gap: 0;
   padding-right: calc(var(--bird) + var(--bird-gap) + 2px);
 }
 
-.js .hero-copy-block:nth-child(2) .hero-copy-text {
+.js .hero-copy-text {
   clip-path: inset(0 100% 0 0);
 }
 
-.js .hero-copy-block:nth-child(2) .hero-copy-bird {
+.js .hero-copy-bird {
   position: absolute;
   left: 0;
   bottom: 0;
-  opacity: 0;
-  transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.3, 1);
+  width: var(--bird);
 }
 
-.crane-glyph {
-  display: inline-block;
-  width: 1.55em;
-  height: 0.95em;
-  margin: 0 0.02em;
-  vertical-align: -0.14em;
-  background-image: url('/crane-glyph.png');
-  background-image: image-set(
-    url('/crane-glyph.webp') type('image/webp'),
-    url('/crane-glyph.png') type('image/png')
-  );
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
+.js .hero-copy-block:nth-child(2) .hero-copy-bird {
+  opacity: 0;
 }
 
 @media (min-width: 800px) {
   .hero-copy {
     --bird: 44px;
-    margin: 0 28px 32px;
+    margin: 0 28px 32px 40px;
     max-width: calc(100% - 56px);
   }
 

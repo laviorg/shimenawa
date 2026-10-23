@@ -17,11 +17,9 @@ function setMenu(open: boolean) {
     requestAnimationFrame(() => {
       document.body.classList.add('menu-open');
       menu.querySelector<HTMLElement>('a')?.focus();
-      shuffleMenuLabels();
     });
     return;
   }
-  restoreMenuLabels();
   document.body.classList.remove('menu-open');
   menu.addEventListener('transitionend', hideMenu, { once: true });
   window.setTimeout(hideMenu, 700);
@@ -253,76 +251,6 @@ function syncCover() {
   }
 }
 
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
-}
-
-function quadInOut(amount: number): number {
-  const doubled = amount * 2;
-  if (doubled < 1) return 0.5 * doubled * doubled;
-  const shifted = doubled - 1;
-  return -0.5 * (shifted * (shifted - 2) - 1);
-}
-
-const glyph = '<i class="crane-glyph" aria-hidden="true"></i>';
-let shuffleSerial = 0;
-
-function escapeChar(char: string): string {
-  if (char === '&') return '&amp;';
-  if (char === '<') return '&lt;';
-  if (char === '>') return '&gt;';
-  return char;
-}
-
-function shuffleText(element: HTMLElement, duration: number, delayResolve: number): void {
-  const source = element.dataset.shuffleSource ?? element.textContent ?? '';
-  element.dataset.shuffleSource = source;
-  const serial = ++shuffleSerial;
-  element.dataset.shuffleSerial = String(serial);
-  const chars = [...source];
-  const started = performance.now();
-  const frameGap = 1000 / 16;
-  let last = 0;
-  const step = (now: number): void => {
-    if (element.dataset.shuffleSerial !== String(serial)) return;
-    if (now - last < frameGap && now - started < duration * 1000) {
-      requestAnimationFrame(step);
-      return;
-    }
-    last = now;
-    const elapsed = (now - started) / 1000;
-    if (elapsed >= duration) {
-      element.textContent = source;
-      return;
-    }
-    const resolved = quadInOut(clamp01((elapsed / duration - delayResolve) / Math.max(0.001, 1 - delayResolve)));
-    const keep = Math.round(resolved * chars.length);
-    let html = '';
-    chars.forEach((char, index) => {
-      if (char === ' ') html += ' ';
-      else if (index >= keep) html += glyph;
-      else html += escapeChar(char);
-    });
-    element.innerHTML = html;
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-function restoreMenuLabels(): void {
-  document.querySelectorAll<HTMLElement>('[data-menu-shuffle]').forEach((label) => {
-    label.dataset.shuffleSerial = '';
-    if (label.dataset.shuffleSource) label.textContent = label.dataset.shuffleSource;
-  });
-}
-
-function shuffleMenuLabels(): void {
-  if (reduce || window.matchMedia('(max-width: 768px)').matches) return;
-  document.querySelectorAll<HTMLElement>('[data-menu-shuffle]').forEach((label) => {
-    shuffleText(label, 1.2, 0.2);
-  });
-}
-
 const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
 const copyBirds = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-bird')] : [];
 const copyTexts = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-text')] : [];
@@ -348,8 +276,7 @@ function markCaptionWords(text: HTMLElement): HTMLElement[] {
   return words;
 }
 
-const line2Text = copyTexts[1];
-const line2Words = !reduce && line2Text ? markCaptionWords(line2Text) : [];
+const lineWords = copyTexts.map((text) => (!reduce && text ? markCaptionWords(text) : []));
 
 function wordRight(text: HTMLElement, word: HTMLElement): number {
   const textBox = text.getBoundingClientRect();
@@ -363,40 +290,73 @@ function measureCaption(): void {
   captionDirty = false;
 }
 
+function flyLine(text: HTMLElement, words: HTMLElement[], amount: number): { clip: string; x: number } {
+  const count = words.length;
+  const scaled = amount >= 1 ? count : Math.max(0, amount) * count;
+  const shown = amount <= 0 ? 0 : Math.min(count, Math.ceil(scaled - 1e-9));
+  const edge = (index: number): number => {
+    if (index <= 0) return 0;
+    const word = words[index - 1];
+    return word ? wordRight(text, word) : 0;
+  };
+  const revealEdge = edge(shown);
+  const textWidth = text.getBoundingClientRect().width || 1;
+  const reveal = revealEdge <= 0 ? 0 : Math.min(textWidth, revealEdge + 0.5);
+  const hidden = Math.max(0, textWidth - reveal);
+  const craneX = revealEdge + 6;
+  return { clip: `inset(0 ${((hidden / textWidth) * 100).toFixed(2)}% 0 0)`, x: craneX };
+}
+
+function paintLine(text: HTMLElement, bird: HTMLElement, placed: { clip: string; x: number }, opacity: number): void {
+  text.style.clipPath = placed.clip;
+  bird.style.opacity = String(opacity);
+  bird.style.transform = `translateX(${placed.x.toFixed(1)}px)`;
+}
+
 function syncCaption(): void {
   if (reduce || !heroCopy || copyBirds.length < 2 || copyTexts.length < 2) return;
+  const bird1 = copyBirds[0];
   const bird2 = copyBirds[1];
+  const text1 = copyTexts[0];
   const text2 = copyTexts[1];
-  if (!bird2 || !text2 || line2Words.length === 0) return;
+  const words1 = lineWords[0] ?? [];
+  const words2 = lineWords[1] ?? [];
+  if (!bird1 || !bird2 || !text1 || !text2 || words1.length === 0 || words2.length === 0) return;
   if (captionDirty) measureCaption();
   const viewport = window.innerHeight;
-  const end = Math.max(viewport * 0.35, copyDocTop - viewport * 0.34);
-  const progress = rangeProgress(window.scrollY, 0, end);
+  const end = Math.max(viewport * 0.62, copyDocTop - viewport * 0.36);
+  const progress = rangeProgress(window.scrollY, 24, end);
+  const hidden = 'inset(0 100% 0 0)';
+  const full = 'inset(0 0% 0 0)';
 
   if (progress <= 0) {
+    paintLine(text1, bird1, flyLine(text1, words1, 1 / words1.length), 1);
+    text2.style.clipPath = '';
     bird2.style.opacity = '';
     bird2.style.transform = '';
-    text2.style.clipPath = '';
     return;
   }
 
-  const count = line2Words.length;
-  const scaled = progress >= 1 ? count : progress * count;
-  const arrived = Math.min(count, Math.floor(scaled + 1e-6));
-  const edge = (index: number): number => {
-    if (index <= 0) return 0;
-    const word = line2Words[index - 1];
-    return word ? wordRight(text2, word) : 0;
-  };
-  const from = edge(arrived);
-  const textWidth = text2.getBoundingClientRect().width || 1;
-  const reveal = from <= 0 ? 0 : Math.min(textWidth, from + 0.5);
-  const hidden = Math.max(0, textWidth - reveal);
-  const craneX = from + 8;
-  text2.style.clipPath = `inset(0 ${((hidden / textWidth) * 100).toFixed(2)}% 0 0)`;
-  bird2.style.opacity = arrived > 0 ? '1' : '0';
-  const transform = `translateX(${craneX.toFixed(1)}px)`;
-  if (bird2.style.transform !== transform) bird2.style.transform = transform;
+  if (progress < 0.42) {
+    paintLine(text1, bird1, flyLine(text1, words1, Math.max(progress / 0.42, 1 / words1.length)), 1);
+    text2.style.clipPath = hidden;
+    bird2.style.opacity = '0';
+    bird2.style.transform = 'translateX(0px)';
+    return;
+  }
+
+  if (progress < 0.52) {
+    text1.style.clipPath = full;
+    bird1.style.opacity = '0';
+    text2.style.clipPath = hidden;
+    bird2.style.opacity = '0';
+    bird2.style.transform = 'translateX(0px)';
+    return;
+  }
+
+  text1.style.clipPath = full;
+  bird1.style.opacity = '0';
+  paintLine(text2, bird2, flyLine(text2, words2, (progress - 0.52) / 0.48), 1);
 }
 
 function onScroll() {
@@ -419,20 +379,6 @@ syncHeader();
 syncCover();
 syncProjectMotion();
 syncCaption();
-
-if (!reduce) {
-  const shuffleNodes = document.querySelectorAll<HTMLElement>('[data-text-shuffle]');
-  if (shuffleNodes.length > 0) {
-    const shuffleObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
-        shuffleObserver.unobserve(entry.target);
-        shuffleText(entry.target, 1.2, 0);
-      }
-    });
-    shuffleNodes.forEach((node) => shuffleObserver.observe(node));
-  }
-}
 
 document.addEventListener('focusin', () => {
   if (header?.contains(document.activeElement)) header.classList.remove('is-hidden');
