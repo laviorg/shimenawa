@@ -1,0 +1,14 @@
+---
+import source from '../assets/brand/wordmark.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'wordmark' } = Astro.props;
+const svg = source
+  .trim()
+  .replace('<svg ', `<svg class="${className}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={svg} />

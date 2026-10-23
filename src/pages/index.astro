@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
-import Mark from '../components/Mark.astro';
-import { featuredArticles, getArticles } from '../lib/articles';
-import { primaryCategory } from '../lib/articles';
+import Wordmark from '../components/Wordmark.astro';
+import { featuredArticles, getArticles, primaryCategory } from '../lib/articles';
 import { coverSvg } from '../lib/covers';
 import { itemListSchema } from '../lib/schema';
 import { articlePath, categories, formatDotDate, isoDate, site } from '../lib/site';
@@ -20,14 +19,12 @@ const featured = await featuredArticles();
 >
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-lockup">
-        <Mark />
-        <h1>
-          <span class="hero-brand">Shimenawa</span>
-          <span class="gold-rule" aria-hidden="true"></span>
-          <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
-        </h1>
-      </div>
+      <h1 class="hero-lockup">
+        <Wordmark class="hero-wordmark" />
+        <span class="sr-only">Shimenawa</span>
+        <span class="gold-rule" aria-hidden="true"></span>
+        <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
+      </h1>
     </div>
     <div class="hero-foot">
       <span>(Portal)</span>

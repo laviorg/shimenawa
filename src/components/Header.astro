@@ -1,5 +1,5 @@
 ---
-import Mark from './Mark.astro';
+import Wordmark from './Wordmark.astro';
 import { categories } from '../lib/site';
 
 const path = Astro.url.pathname;
@@ -25,8 +25,7 @@ const pill = categories.filter((category) =>
       </span>
     </button>
     <a class="brand" href="/" aria-label="Shimenawa, página inicial">
-      <Mark />
-      <span>Shimenawa</span>
+      <Wordmark />
     </a>
   </div>
 

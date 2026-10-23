@@ -17,9 +17,9 @@ export function organizationSchema() {
     description: site.description,
     logo: {
       '@type': 'ImageObject',
-      url: absoluteUrl('/logo-512.png'),
-      width: 512,
-      height: 512,
+      url: absoluteUrl('/logo.png'),
+      width: 1200,
+      height: 180,
     },
   };
 }
