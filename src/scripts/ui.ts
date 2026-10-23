@@ -257,10 +257,6 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-function segment(progress: number, start: number, end: number): number {
-  return clamp01((progress - start) / (end - start));
-}
-
 function quadInOut(amount: number): number {
   const doubled = amount * 2;
   if (doubled < 1) return 0.5 * doubled * doubled;
@@ -330,79 +326,77 @@ function shuffleMenuLabels(): void {
 const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
 const copyBirds = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-bird')] : [];
 const copyTexts = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-text')] : [];
-const missionLead = document.querySelector<HTMLElement>('.lead-xl');
-const captionQuery = window.matchMedia('(max-width: 768px)');
 let copyDocTop = 0;
-let leadDocTop = 0;
 let captionDirty = true;
 
+function markCaptionWords(text: HTMLElement): HTMLElement[] {
+  const source = text.textContent ?? '';
+  const parts = source.split(/(\s+)/).filter((part) => part.length > 0);
+  const words: HTMLElement[] = [];
+  text.replaceChildren();
+  for (const part of parts) {
+    if (/^\s+$/.test(part)) {
+      text.append(part);
+      continue;
+    }
+    const span = document.createElement('span');
+    span.className = 'hero-copy-word';
+    span.textContent = part;
+    text.append(span);
+    words.push(span);
+  }
+  return words;
+}
+
+const line2Text = copyTexts[1];
+const line2Words = !reduce && line2Text ? markCaptionWords(line2Text) : [];
+
+function wordRight(text: HTMLElement, word: HTMLElement): number {
+  const textBox = text.getBoundingClientRect();
+  const wordBox = word.getBoundingClientRect();
+  return wordBox.right - textBox.left;
+}
+
 function measureCaption(): void {
-  if (!heroCopy || !missionLead) return;
-  heroCopy.classList.remove('is-pinned');
-  heroCopy.style.top = '';
+  if (!heroCopy) return;
   copyDocTop = pageTop(heroCopy);
-  leadDocTop = pageTop(missionLead);
   captionDirty = false;
 }
 
 function syncCaption(): void {
-  if (reduce || !heroCopy || !missionLead || copyBirds.length < 2 || copyTexts.length < 2) return;
+  if (reduce || !heroCopy || copyBirds.length < 2 || copyTexts.length < 2) return;
+  const bird2 = copyBirds[1];
+  const text2 = copyTexts[1];
+  if (!bird2 || !text2 || line2Words.length === 0) return;
   if (captionDirty) measureCaption();
   const viewport = window.innerHeight;
-  const mobile = captionQuery.matches;
-  const start = copyDocTop - viewport * 0.5;
-  const end = leadDocTop - viewport * (mobile ? 0.5 : 0.43);
-  const progress = rangeProgress(window.scrollY, start, end);
-  const bird1 = copyBirds[0];
-  const bird2 = copyBirds[1];
-  const text1 = copyTexts[0];
-  const text2 = copyTexts[1];
-  if (!bird1 || !bird2 || !text1 || !text2) return;
-  const block1 = text1.parentElement;
-  const block2 = text2.parentElement;
-  if (!(block1 instanceof HTMLElement) || !(block2 instanceof HTMLElement)) return;
+  const end = Math.max(viewport * 0.35, copyDocTop - viewport * 0.34);
+  const progress = rangeProgress(window.scrollY, 0, end);
 
   if (progress <= 0) {
-    heroCopy.classList.remove('is-pinned');
-    heroCopy.style.top = '';
-    heroCopy.style.transform = '';
-    bird1.style.opacity = '';
-    bird1.style.transform = '';
     bird2.style.opacity = '';
     bird2.style.transform = '';
-    text1.style.clipPath = '';
     text2.style.clipPath = '';
     return;
   }
 
-  heroCopy.classList.add('is-pinned');
-  const extra = progress >= 1 ? window.scrollY - end : 0;
-  const pinTop = viewport * 0.5;
-  heroCopy.style.top = `${(pinTop - extra).toFixed(1)}px`;
-  const baseX = 0;
-  const endX = mobile ? 0 : -480;
-  const endScale = mobile ? 1.25 : 2.5;
-  const x = baseX + (endX - baseX) * progress;
-  const scale = 1 + (endScale - 1) * progress;
-  heroCopy.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
-
-  const fly1 = segment(progress, 0, 0.42);
-  const fade1 = segment(progress, 0.34, 0.48);
-  const show2 = segment(progress, 0.4, 0.55);
-  const fly2 = segment(progress, 0.46, 0.86);
-  const extra2 = segment(progress, 0.86, 1);
-  const birdWidth = bird1.offsetWidth || 50;
-  const along = (amount: number, travel: number): number => 50 + (amount * travel * birdWidth) / 100;
-  const travel1 = block1.offsetWidth + 70;
-  const travel2 = block2.offsetWidth + 260;
-  const missionWidth = missionLead.offsetWidth || 884;
-  const bonus = ((missionWidth / 2.5) * birdWidth * extra2) / 100;
-  bird1.style.opacity = String(1 - fade1);
-  bird1.style.transform = `translateX(${along(fly1, travel1).toFixed(1)}px) scale(${(1 - fade1).toFixed(3)})`;
-  text1.style.clipPath = `inset(0 ${(73 * (1 - fly1)).toFixed(2)}% 0 0)`;
-  bird2.style.opacity = String(show2);
-  bird2.style.transform = `translateX(${(along(fly2, travel2) + bonus).toFixed(1)}px) scale(${show2.toFixed(3)})`;
-  text2.style.clipPath = `inset(0 ${(100 * (1 - fly2)).toFixed(2)}% 0 0)`;
+  const count = line2Words.length;
+  const scaled = progress >= 1 ? count : progress * count;
+  const arrived = Math.min(count, Math.floor(scaled + 1e-6));
+  const edge = (index: number): number => {
+    if (index <= 0) return 0;
+    const word = line2Words[index - 1];
+    return word ? wordRight(text2, word) : 0;
+  };
+  const from = edge(arrived);
+  const textWidth = text2.getBoundingClientRect().width || 1;
+  const reveal = from <= 0 ? 0 : Math.min(textWidth, from + 0.5);
+  const hidden = Math.max(0, textWidth - reveal);
+  const craneX = from + 8;
+  text2.style.clipPath = `inset(0 ${((hidden / textWidth) * 100).toFixed(2)}% 0 0)`;
+  bird2.style.opacity = arrived > 0 ? '1' : '0';
+  const transform = `translateX(${craneX.toFixed(1)}px)`;
+  if (bird2.style.transform !== transform) bird2.style.transform = transform;
 }
 
 function onScroll() {

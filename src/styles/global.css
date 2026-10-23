@@ -1969,9 +1969,20 @@ body.search-open {
     clip-path: none !important;
   }
 
+  .hero-copy-block {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 8px;
+    padding-right: 0 !important;
+  }
+
   .hero-copy-bird {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
     opacity: 1 !important;
-    transform: translateX(50px) scale(1) !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .js .hero-draw,
@@ -2335,7 +2346,9 @@ body:has(.hero) main {
   min-height: 100dvh;
   margin: 0;
   display: grid;
-  place-items: center;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
   background: var(--bg);
   border-radius: 24px;
   overflow: hidden;
@@ -2474,44 +2487,55 @@ body:has(.hero) main {
 }
 
 .hero-copy {
-  position: absolute;
-  right: 0;
-  bottom: 40px;
-  z-index: 4;
-  margin: 0;
-  transform: none;
-  transform-origin: left center;
+  --bird: 32px;
+  --bird-gap: 8px;
+  position: relative;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0 16px 20px;
+  padding: 6px 2px;
+  overflow: hidden;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.8;
+  line-height: 1;
   pointer-events: none;
   color: #111;
 }
 
-.hero-copy.is-pinned {
-  position: fixed;
-  right: 0;
-  bottom: auto;
-  left: auto;
-}
-
 .hero-copy-block {
   position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--bird-gap);
   width: max-content;
+  max-width: 100%;
+  min-height: calc(var(--bird) * 192 / 207);
+  margin: 0;
+}
+
+.hero-copy-text {
+  display: block;
+  white-space: nowrap;
+  line-height: 1;
+  padding-bottom: 0.08em;
 }
 
 .hero-copy-bird {
-  position: absolute;
-  top: -22px;
-  left: 0;
-  width: 92px;
+  position: relative;
+  flex: none;
+  width: var(--bird);
   height: auto;
-  transform: translateX(50px);
 }
 
-.js .hero-copy-block:nth-child(1) .hero-copy-text {
-  clip-path: inset(0 73% 0 0);
+.js .hero-copy-block:nth-child(2) {
+  gap: 0;
+  padding-right: calc(var(--bird) + var(--bird-gap) + 2px);
 }
 
 .js .hero-copy-block:nth-child(2) .hero-copy-text {
@@ -2519,8 +2543,11 @@ body:has(.hero) main {
 }
 
 .js .hero-copy-block:nth-child(2) .hero-copy-bird {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   opacity: 0;
-  transform: translateX(50px) scale(0);
+  transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 .crane-glyph {
@@ -2539,21 +2566,13 @@ body:has(.hero) main {
   background-size: contain;
 }
 
-@media (max-width: 768px) {
-  .hero-copy {
-    left: 2rem;
-    right: auto;
-    bottom: 11vh;
-  }
-}
-
-@media (min-width: 769px) {
-  .hero-copy {
-    right: 1.5rem;
-  }
-}
-
 @media (min-width: 800px) {
+  .hero-copy {
+    --bird: 44px;
+    margin: 0 28px 32px;
+    max-width: calc(100% - 56px);
+  }
+
   .hero-magnet {
     padding: 40px 48px;
   }
@@ -2887,9 +2906,20 @@ body:has(.hero) main {
     clip-path: none !important;
   }
 
+  .hero-copy-block {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 8px;
+    padding-right: 0 !important;
+  }
+
   .hero-copy-bird {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
     opacity: 1 !important;
-    transform: translateX(50px) scale(1) !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
