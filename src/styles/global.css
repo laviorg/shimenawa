@@ -172,6 +172,12 @@ svg.wordmark {
   mask: none;
 }
 
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -188,12 +194,17 @@ svg.wordmark {
   height: 34px;
   border: 0;
   border-radius: 50%;
-  background: var(--white);
+  background: transparent;
   color: var(--ink);
   display: grid;
   place-items: center;
   cursor: pointer;
   position: relative;
+  box-shadow: none;
+}
+
+.icon-btn {
+  background: var(--white);
   box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
 }
 
@@ -550,6 +561,8 @@ main {
   --head: #246b38;
   --beak: #e09a28;
   position: absolute;
+  left: var(--x);
+  top: var(--y);
   aspect-ratio: 72 / 40;
   height: auto;
   transition: transform 1.15s var(--ease) 1.5s, opacity 0.85s ease 1.5s;
@@ -589,13 +602,16 @@ main {
   transform: scaleX(-1);
 }
 
-.duck.is-side {
-  top: 20%;
-}
+@media (min-width: 1200px) {
+  .duck.is-left {
+    left: var(--wide-x);
+    top: var(--wide-y);
+  }
 
-@media (min-width: 1440px) {
-  .duck.is-side {
-    top: 46%;
+  .duck.is-right {
+    left: auto;
+    right: var(--wide-x);
+    top: var(--wide-y);
   }
 }
 
@@ -746,7 +762,7 @@ main {
   font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   font-weight: 700;
   letter-spacing: 0.02em;
-  line-height: 1.75;
+  line-height: 1.85;
 }
 
 .display p {
@@ -931,22 +947,24 @@ main {
 }
 
 .stack-visual {
-  height: 220px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border-radius: 20px;
   overflow: hidden;
   background: var(--white);
-  padding: 20px;
+  padding: 0;
 }
 
 .stack-visual picture {
   display: block;
+  width: 100%;
   height: 100%;
 }
 
 .stack-visual img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
   transform-origin: center;
   transition: transform 0.7s var(--ease);
@@ -958,8 +976,7 @@ main {
 
 @media (min-width: 800px) {
   .stack-visual {
-    height: 360px;
-    padding: 28px 40px;
+    aspect-ratio: 2.05 / 1;
   }
 }
 
@@ -1740,9 +1757,13 @@ body.search-open {
   gap: 10px;
   min-height: 52px;
   padding: 4px 6px 4px 16px;
-  background: var(--white);
+  background: var(--bg);
   border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(35, 24, 21, 0.06);
+  box-shadow: none;
+}
+
+.search-page .search-field {
+  background: var(--white);
 }
 
 .search-glyph {
@@ -1758,8 +1779,8 @@ body.search-open {
   padding: 0;
   background: transparent;
   font-size: 16px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .search-input::placeholder {
@@ -1792,11 +1813,10 @@ body.search-open {
 .search-status {
   min-height: 1.25em;
   margin: 12px 10px 2px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(35, 24, 21, 0.5);
+  letter-spacing: 0;
+  color: rgba(17, 17, 17, 0.55);
 }
 
 .search-results {
@@ -1838,18 +1858,17 @@ body.search-open {
 }
 
 .search-cat {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--red);
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
 .search-title {
-  font-size: 1.02rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 .search-excerpt {
