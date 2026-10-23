@@ -338,12 +338,30 @@ main {
 .hero-wordmark {
   display: block;
   width: min(1080px, calc(100vw - 48px));
+  height: auto;
 }
 
-.hero-wordmark img {
-  display: block;
-  width: 100%;
-  height: auto;
+.about-mark {
+  width: var(--wrap);
+  margin: 36px auto 0;
+}
+
+.about-wordmark {
+  width: min(920px, 100%);
+}
+
+.about-mark + .split {
+  padding-top: 28px;
+}
+
+@media (min-width: 860px) {
+  .about-mark {
+    margin-top: 64px;
+  }
+
+  .about-mark + .split {
+    padding-top: 40px;
+  }
 }
 
 .gold-rule {

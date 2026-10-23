@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { site } from '../lib/site';
 
@@ -12,6 +13,10 @@ const crumbs = [
 ---
 
 <BaseLayout title={`${title} | ${site.name}`} description={description} path="/sobre" schemas={[breadcrumbSchema(crumbs)]}>
+  <p class="about-mark">
+    <Wordmark class="wordmark about-wordmark" />
+    <span class="sr-only">Shimenawa</span>
+  </p>
   <section class="split">
     <p class="label">(Sobre)</p>
     <div>

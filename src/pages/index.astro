@@ -1,8 +1,7 @@
 ---
-import photoJpg from '../assets/brand/logo-photo.jpg';
-import photoWebp from '../assets/brand/logo-photo.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { featuredArticles, getArticles, primaryCategory } from '../lib/articles';
 import { coverSvg } from '../lib/covers';
 import { itemListSchema } from '../lib/schema';
@@ -16,23 +15,13 @@ const featured = await featuredArticles();
   title={site.title}
   description={site.description}
   path="/"
-  preloadImage={photoWebp.src}
   schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
 >
   <section class="hero">
     <div class="hero-inner">
       <h1 class="hero-lockup">
-        <picture class="hero-wordmark">
-          <source srcset={photoWebp.src} type="image/webp" />
-          <img
-            src={photoJpg.src}
-            width={photoJpg.width}
-            height={photoJpg.height}
-            alt="Shimenawa"
-            decoding="async"
-            fetchpriority="high"
-          />
-        </picture>
+        <Wordmark class="hero-wordmark" inline />
+        <span class="sr-only">Shimenawa</span>
         <span class="gold-rule" aria-hidden="true"></span>
         <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
       </h1>
