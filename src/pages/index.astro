@@ -18,6 +18,7 @@ const news = articles.slice(0, 5);
   title={site.title}
   description={site.description}
   path="/"
+  opening
   preloadImage={{
     srcset: '/shimenawa-rope-1600.avif 1600w, /shimenawa-rope-800.avif 800w, /shimenawa-rope-640.avif 640w',
     sizes: '(min-width: 800px) 640px, min(340px, 88vw)',
@@ -88,17 +89,25 @@ const news = articles.slice(0, 5);
     </div>
   </section>
   <script>
+    import { startIntro } from '../scripts/intro.ts';
+
     const hero = document.querySelector('[data-hero]');
+    const root = document.documentElement;
+    startIntro();
     if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const loadPlay = () => {
-        const start = () => {
-          void import('../scripts/hero-play.ts');
-        };
-        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-        else setTimeout(start, 300);
+        void import('../scripts/hero-play.ts');
       };
-      if (document.readyState === 'complete') loadPlay();
-      else window.addEventListener('load', loadPlay, { once: true });
+      if (root.classList.contains('is-intro')) {
+        root.addEventListener('intro:done', loadPlay, { once: true });
+      } else {
+        const start = () => {
+          if ('requestIdleCallback' in window) requestIdleCallback(loadPlay, { timeout: 1500 });
+          else window.setTimeout(loadPlay, 300);
+        };
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
+      }
     }
   </script>
 </BaseLayout>

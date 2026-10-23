@@ -3295,6 +3295,26 @@ html {
   }
 }
 
+html.is-intro,
+html.is-intro body {
+  overflow: hidden;
+}
+
+html.is-intro.js .hero-lockup {
+  transform: scale(0);
+  transform-origin: center center;
+}
+
+html.is-intro.js .site-header {
+  transform: translate3d(0, -100%, 0);
+  transition: none;
+  pointer-events: none;
+}
+
+html.is-intro.js .hero-copy {
+  opacity: 0;
+}
+
 @media print {
   .site-header,
   .menu,

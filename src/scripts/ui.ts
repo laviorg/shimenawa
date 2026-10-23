@@ -413,10 +413,19 @@ window.addEventListener('resize', () => {
 document.addEventListener('visibilitychange', () => {
   if (!captionDone) stepCaption();
 });
+function beginCaption(): void {
+  const root = document.documentElement;
+  if (root.classList.contains('is-intro')) {
+    root.addEventListener('intro:done', () => startCaption(), { once: true });
+    return;
+  }
+  startCaption();
+}
+
 syncHeader();
 syncCover();
 syncProjectMotion();
-startCaption();
+beginCaption();
 
 document.addEventListener('focusin', () => {
   if (header?.contains(document.activeElement)) header.classList.remove('is-hidden');

@@ -23,6 +23,7 @@ interface Props {
   schemas?: unknown[];
   noindex?: boolean;
   searchable?: boolean;
+  opening?: boolean;
 }
 
 const {
@@ -41,6 +42,7 @@ const {
   schemas = [],
   noindex = false,
   searchable = false,
+  opening = false,
 } = Astro.props;
 
 const graph = [organizationSchema(), websiteSchema(), ...schemas];
@@ -105,6 +107,46 @@ const graph = [organizationSchema(), websiteSchema(), ...schemas];
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {
+      opening && (
+        <script is:inline>
+          (function () {
+            var root = document.documentElement;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            try {
+              if (sessionStorage.getItem('shimenawa-intro') === '1') return;
+              sessionStorage.setItem('shimenawa-intro', '1');
+            } catch (error) {
+              /* Storage can be blocked; the opening still plays once. */
+            }
+            root.classList.add('is-intro');
+            window.setTimeout(function () {
+              if (!root.classList.contains('is-intro')) return;
+              var bar = document.querySelector('.site-header');
+              var mark = document.querySelector('.hero-lockup');
+              if (mark) {
+                mark.style.opacity = '';
+                mark.style.transform = '';
+              }
+              if (bar) {
+                bar.style.transition = 'none';
+                bar.style.transform = 'none';
+              }
+              root.classList.remove('is-intro', 'is-intro-reveal');
+              if (bar) {
+                window.requestAnimationFrame(function () {
+                  bar.style.transition = '';
+                  bar.style.transform = '';
+                });
+              }
+              if (root.dataset.introDone === '1') return;
+              root.dataset.introDone = '1';
+              root.dispatchEvent(new Event('intro:done'));
+            }, 6000);
+          })();
+        </script>
+      )
+    }
   </head>
   <body {...(searchable ? {} : { 'data-pagefind-ignore': 'all' })}>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
