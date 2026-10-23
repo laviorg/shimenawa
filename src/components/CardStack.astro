@@ -36,19 +36,21 @@ const scope = articles.map((_, index) => `--c${index}`).join(', ');
                       </noscript>
                     </div>
                   )}
-                  <div>
-                    <p class="eyebrow">
-                      {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
-                    </p>
-                    <h2>
-                      <a href={href}>{article.data.title}</a>
-                    </h2>
-                    <p>{article.data.description}</p>
+                  <div class="stack-copy">
+                    <div class="stack-text">
+                      <p class="eyebrow">
+                        {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
+                      </p>
+                      <h2>
+                        <a href={href}>{article.data.title}</a>
+                      </h2>
+                      <p>{article.data.description}</p>
+                    </div>
+                    <a class="btn" href={href}>
+                      Ler
+                      <span class="sr-only">: {article.data.title}</span>
+                    </a>
                   </div>
-                  <a class="btn" href={href}>
-                    Ler
-                    <span class="sr-only">: {article.data.title}</span>
-                  </a>
                 </div>
               </div>
             </article>

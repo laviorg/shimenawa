@@ -19,7 +19,7 @@ export const heroWidths = [640, 768, 1200, 1600, 2000];
 export const heroSizes =
   '(min-width: 1260px) 1180px, (min-width: 800px) calc(100vw - 80px), calc(100vw - 40px)';
 export const cardWidths = [480, 640, 768];
-export const cardSizes = '(min-width: 800px) 168px, calc(100vw - 84px)';
+export const cardSizes = '(min-width: 800px) 720px, calc(100vw - 40px)';
 export const coverQuality = 50;
 
 export function coverImage(slug: string): ImageMetadata {

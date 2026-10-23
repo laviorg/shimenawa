@@ -27,6 +27,10 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
   let vy = 0;
   let tx = 0;
   let ty = 0;
+  let rot = 0;
+  let vrot = 0;
+  let trot = 0;
+  let clickSign = 1;
   let raf = 0;
   let onscreen = true;
   let tabOn = document.visibilityState !== 'hidden';
@@ -38,6 +42,7 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
   let originX = 0;
   let originY = 0;
   let touch = false;
+  let tiltTimer = 0;
 
   function buildLetters(): void {
     if (built || !letterRoot) return;
@@ -71,6 +76,10 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     const next = rubber(dx, dy, cap);
     tx = next.x;
     ty = next.y;
+    const sign = dx === 0 ? clickSign : dx > 0 ? 1 : -1;
+    const max = cap > 30 ? 9 : 3;
+    const amount = cap > 30 && Math.abs(dx) < 10 ? 1 : Math.min(1, Math.abs(dx) / 48);
+    trot = sign * max * amount;
     wake();
   }
 
@@ -84,14 +93,15 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
   }
 
   function poseLetters(): void {
-    const pull = Math.min(1, Math.hypot(x, y) / 60);
+    const pull = Math.min(1, Math.hypot(x, y) / 48);
     const mid = (letters.length - 1) / 2;
     letters.forEach((el, index) => {
       const fromMid = index - mid;
-      const rot = fromMid * x * 0.085 + Math.sin(index * 0.9 + x * 0.07) * 6.5 * pull;
-      const oy = Math.sin(index * 1.15 + y * 0.06) * 7 * pull;
-      const ox = fromMid * x * 0.04;
-      el.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      const wave = Math.sin(index * 0.85 + x * 0.05);
+      const letterRot = fromMid * x * 0.14 + wave * 12 * pull;
+      const oy = wave * 11 * pull + fromMid * y * 0.035;
+      const ox = fromMid * x * 0.055;
+      el.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) rotate(${letterRot.toFixed(2)}deg)`;
     });
   }
 
@@ -112,19 +122,24 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     raf = 0;
     vx = (vx + (tx - x) * 0.2) * 0.75;
     vy = (vy + (ty - y) * 0.2) * 0.75;
+    vrot = (vrot + (trot - rot) * 0.2) * 0.75;
     x += vx;
     y += vy;
-    const energy = Math.hypot(tx, ty, x, y, vx, vy);
+    rot += vrot;
+    const energy = Math.hypot(tx, ty, x, y, vx, vy, rot, vrot, trot);
     if (!dragging && !hovering && energy < 0.35) {
       x = 0;
       y = 0;
       vx = 0;
       vy = 0;
+      rot = 0;
+      vrot = 0;
+      trot = 0;
       sliced = false;
       clearPose();
       return;
     }
-    magnet.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    magnet.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
     hero.classList.add('is-magnetic');
     poseRope(now);
     if (sliced) {
@@ -145,8 +160,13 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     dragging = true;
     sliced = true;
     hovering = false;
+    const rect = magnet.getBoundingClientRect();
+    const localX = event.clientX - (rect.left + rect.width / 2 - x);
+    clickSign = localX >= 0 ? 1 : -1;
+    trot = clickSign * 9;
     buildLetters();
-    hero.classList.add('is-pulled', 'is-dragging');
+    window.clearTimeout(tiltTimer);
+    hero.classList.add('is-dragging');
     try {
       magnet.setPointerCapture(event.pointerId);
     } catch {
@@ -157,6 +177,8 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
 
   function finish(): void {
     window.clearTimeout(pressTimer);
+    window.clearTimeout(tiltTimer);
+    const click = Math.hypot(tx, ty) < 14 && Math.hypot(x, y) < 24;
     mode = 'idle';
     dragging = false;
     hovering = false;
@@ -164,6 +186,15 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     hero.classList.remove('is-pulled', 'is-dragging');
     tx = 0;
     ty = 0;
+    trot = click ? clickSign * 9 : 0;
+    if (click) {
+      tiltTimer = window.setTimeout(() => {
+        if (!dragging) {
+          trot = 0;
+          wake();
+        }
+      }, 220);
+    }
     wake();
   }
 
@@ -200,6 +231,8 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
       }
       if (mode === 'drag') {
         if (touch) event.preventDefault();
+        const moved = Math.hypot(event.clientX - originX, event.clientY - originY);
+        if (moved > 8) hero.classList.add('is-pulled');
         aim(event.clientX, event.clientY, 60);
         return;
       }
@@ -215,6 +248,7 @@ function startHero(hero: HTMLElement, magnet: HTMLElement, mark: HTMLElement, ro
     if (mode !== 'drag') {
       tx = 0;
       ty = 0;
+      trot = 0;
       wake();
     }
   });

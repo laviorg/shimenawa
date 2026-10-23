@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CardStack from '../components/CardStack.astro';
-import CraneFlock from '../components/CraneFlock.astro';
+import DuckFlock from '../components/DuckFlock.astro';
 import NewsList from '../components/NewsList.astro';
 import RopeMark from '../components/RopeMark.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -11,7 +11,6 @@ import { categories, site } from '../lib/site';
 
 const articles = await getArticles();
 const featured = await featuredArticles();
-const ticker = [...categories, ...categories];
 ---
 
 <BaseLayout
@@ -22,7 +21,7 @@ const ticker = [...categories, ...categories];
   schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
 >
   <section class="hero" data-hero>
-    <CraneFlock />
+    <DuckFlock />
     <div class="hero-inner">
       <div class="hero-parallax">
         <div class="hero-lockup">
@@ -37,25 +36,17 @@ const ticker = [...categories, ...categories];
               </div>
             </span>
           </h1>
-          <span class="gold-rule" aria-hidden="true"></span>
-          <p class="hero-lead">Lendas, yokai e talismãs do Japão.</p>
         </div>
       </div>
     </div>
-    <div class="hero-foot">
-      <span>(Portal)</span>
-      <span>Japão, em português</span>
+    <div class="hero-caption">
+      <p class="hero-foot">
+        <span>(Portal)</span>
+        <span>Japão, em português</span>
+      </p>
+      <p class="hero-lead">Lendas, yokai e talismãs do Japão.</p>
     </div>
   </section>
-
-  <div class="ticker">
-    <div class="ticker-viewport" aria-hidden="true">
-      <div class="ticker-track">
-        {ticker.map((category) => <span>{category.name}</span>)}
-      </div>
-    </div>
-    <button class="ticker-btn" type="button" aria-pressed="false">Pausar</button>
-  </div>
 
   <section class="split">
     <p class="label">(Portal)</p>
@@ -68,8 +59,7 @@ const ticker = [...categories, ...categories];
 
   <section class="split">
     <p class="label">(Caminhos)</p>
-    <div style="position:relative;">
-      <div class="ring" aria-hidden="true"></div>
+    <div>
       <nav class="paths" aria-label="Categorias">
         {
           categories.map((category, index) => (
@@ -87,7 +77,6 @@ const ticker = [...categories, ...categories];
   <section class="split stage">
     <p class="label">(Em foco)</p>
     <CardStack articles={featured} showCover>
-      <div slot="decor" class="shape" data-reveal aria-hidden="true"></div>
     </CardStack>
   </section>
 
