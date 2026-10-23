@@ -1,0 +1,131 @@
+import {
+  absoluteUrl,
+  articlePath,
+  categoryPath,
+  isoDate,
+  site,
+  type CategoryId,
+} from './site';
+
+export function organizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    description: site.description,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/logo-512.png'),
+      width: 512,
+      height: 512,
+    },
+  };
+}
+
+export function websiteSchema() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    inLanguage: site.locale,
+    publisher: { '@id': `${site.url}/#organization` },
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function articleSchema(input: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: Date;
+  updatedAt: Date;
+  categoryName: string;
+  coverPath: string;
+}) {
+  const url = absoluteUrl(articlePath(input.slug));
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: input.title,
+    description: input.description,
+    image: [absoluteUrl(input.coverPath)],
+    datePublished: isoDate(input.publishedAt),
+    dateModified: isoDate(input.updatedAt),
+    inLanguage: site.locale,
+    articleSection: input.categoryName,
+    mainEntityOfPage: url,
+    author: {
+      '@type': 'Person',
+      name: site.author,
+      url: absoluteUrl('/sobre'),
+    },
+    publisher: { '@id': `${site.url}/#organization` },
+  };
+}
+
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+}
+
+export function collectionSchema(input: {
+  name: string;
+  description: string;
+  id: CategoryId;
+  articles: { title: string; slug: string }[];
+}) {
+  return {
+    '@type': 'CollectionPage',
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(categoryPath(input.id)),
+    inLanguage: site.locale,
+    isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: input.articles.map((article, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: article.title,
+        url: absoluteUrl(articlePath(article.slug)),
+      })),
+    },
+  };
+}
+
+export function itemListSchema(articles: { title: string; slug: string }[]) {
+  return {
+    '@type': 'ItemList',
+    name: 'Matérias do Shimenawa',
+    itemListElement: articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.title,
+      url: absoluteUrl(articlePath(article.slug)),
+    })),
+  };
+}

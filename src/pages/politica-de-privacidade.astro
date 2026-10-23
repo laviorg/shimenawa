@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { site } from '../lib/site';
+
+const title = 'Política de privacidade';
+const description = 'Como o Shimenawa trata dados pessoais, cookies e, no futuro, anúncios. Texto pensado na LGPD e em programas de publicidade.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Política de privacidade', path: '/politica-de-privacidade' },
+];
+---
+
+<BaseLayout
+  title={`${title} | ${site.name}`}
+  description={description}
+  path="/politica-de-privacidade"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <section class="split">
+    <p class="label">(Privacidade)</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Privacidade</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Privacidade</h1>
+      <div class="prose" style="margin-top:28px;">
+        <p>
+          Esta política explica o que o Shimenawa faz com dados de quem lê o site. O portal é editado por {site.author} e pode ser acessado em {site.url}. O contato é {site.email}.
+        </p>
+        <p>Última atualização: 2026.10.23.</p>
+
+        <h2>Quem é o responsável</h2>
+        <p>
+          O responsável pelo tratamento dos dados descritos aqui é o editor do Shimenawa. Não há cadastro de leitores, conta de usuário nem área logada.
+        </p>
+
+        <h2>O que o site coleta</h2>
+        <p>
+          As páginas são estáticas. Ao visitá-las, o servidor de hospedagem pode registrar, por um período limitado, dados técnicos de acesso: endereço IP, data e hora, página pedida, navegador e sistema. Esses registros servem para segurança, diagnóstico de erro e estatística agregada de audiência.
+        </p>
+        <p>
+          Se você escrever pelo formulário de contato, a mensagem sai do seu próprio aplicativo de e-mail para {site.email}. O site não armazena o texto do formulário. O e-mail que você enviar fica na caixa da redação pelo tempo necessário para responder e, se for o caso, documentar uma correção.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          O Shimenawa, por si, não exige cookie para ler as matérias. O hospedeiro pode usar cookies estritamente técnicos para entregar a página e protegê-la contra abuso.
+        </p>
+        <p>
+          Se no futuro o portal exibir medição de audiência ou publicidade, cookies adicionais podem ser instalados por esses serviços. Esta página será atualizada antes disso, com a lista do que passa a valer e a forma de recusar o que não for essencial.
+        </p>
+
+        <h2>Publicidade</h2>
+        <p>
+          O site pode, mais adiante, participar de programas de anúncios, entre eles o Google AdSense. Nesse caso, terceiros, incluindo o Google, podem usar cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. O cookie de publicidade permite que o Google e seus parceiros veiculem anúncios para as pessoas com base na visita.
+        </p>
+        <p>
+          Quando a publicidade estiver ativa, o leitor poderá gerir anúncios personalizados nas configurações de anúncios do Google e recusar cookies de terceiros no próprio navegador. Anúncios, se existirem, serão identificados como publicidade. Não vendemos listas de leitores.
+        </p>
+
+        <h2>Base legal e a LGPD</h2>
+        <p>
+          O tratamento de registros técnicos de acesso se apoia no legítimo interesse de manter o site seguro e funcionando, e no cumprimento de obrigação legal quando a lei exigir guarda de logs. O tratamento do e-mail enviado à redação se apoia no procedimento preliminar de atendimento ao seu pedido e, quando couber, no consentimento implícito em nos escrever.
+        </p>
+        <p>
+          Nos termos da Lei nº 13.709/2018, você pode pedir confirmação de tratamento, acesso, correção, anonimização, portabilidade quando aplicável, eliminação dos dados desnecessários e informação sobre com quem eles foram compartilhados. Também pode revogar um consentimento e apresentar reclamação à Autoridade Nacional de Proteção de Dados.
+        </p>
+
+        <h2>Crianças e adolescentes</h2>
+        <p>
+          O Shimenawa é um portal de leitura cultural. Não é dirigido a crianças menores de 12 anos e não pede dados de menores. Se um responsável entender que um dado de criança chegou até nós, pedimos que escreva para {site.email} para que ele seja apagado.
+        </p>
+
+        <h2>Links e serviços de fora</h2>
+        <p>
+          Algumas matérias citam santuários, livros e instituições. Ao sair do Shimenawa, passa a valer a política do site de destino. Não controlamos esses ambientes.
+        </p>
+
+        <h2>Por quanto tempo</h2>
+        <p>
+          Logs de hospedagem seguem o prazo do provedor e o que a lei brasileira exigir. E-mails de contato ficam enquanto a conversa for útil e, depois, podem ser apagados. Não mantemos base de marketing.
+        </p>
+
+        <h2>Alterações</h2>
+        <p>
+          Se a forma de tratar dados mudar — por exemplo, com a entrada de anúncios ou de uma ferramenta de audiência — esta política muda junto, com a data no alto da página.
+        </p>
+
+        <h2>Como falar sobre privacidade</h2>
+        <p>
+          Pedidos relacionados a dados pessoais podem ser enviados para <a href={`mailto:${site.email}`}>{site.email}</a> ou pela página de <a href="/contato">contato</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

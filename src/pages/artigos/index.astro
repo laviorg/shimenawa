@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsList from '../../components/NewsList.astro';
+import { getArticles } from '../../lib/articles';
+import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
+import { site } from '../../lib/site';
+
+const articles = await getArticles();
+const title = 'Matérias | Shimenawa';
+const description = 'Todas as matérias do Shimenawa sobre lendas, yokai, kami, talismãs e símbolos do Japão.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Matérias', path: '/artigos' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id }))),
+  ]}
+>
+  <section class="split">
+    <p class="label">(Notícias)</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Matérias</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Matérias</h1>
+      <p class="lede">
+        Textos de {site.author} sobre o que o Japão conta, protege e repete. A data segue o calendário do portal.
+      </p>
+    </div>
+  </section>
+  <section class="split" style="padding-top:0;">
+    <p class="label">(Arquivo)</p>
+    <NewsList articles={articles} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsList from '../../components/NewsList.astro';
+import { articlesInCategory } from '../../lib/articles';
+import { breadcrumbSchema, collectionSchema } from '../../lib/schema';
+import { categories, categoryPath, site, type CategoryId } from '../../lib/site';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { categoria: category.id },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const articles = await articlesInCategory(category.id as CategoryId);
+const path = categoryPath(category.id);
+const title = `${category.name} | ${site.name}`;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: category.name, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={category.description}
+  path={path}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    collectionSchema({
+      name: category.name,
+      description: category.description,
+      id: category.id,
+      articles: articles.map((article) => ({ title: article.data.title, slug: article.id })),
+    }),
+  ]}
+>
+  <section class="split">
+    <p class="label">({category.short})</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">{category.name}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow" lang="ja">{category.ja} · {category.romaji}</p>
+      <h1 class="page-title">{category.name}</h1>
+      <p class="lede">{category.lede}</p>
+    </div>
+  </section>
+  <section class="split" style="padding-top:0;">
+    <p class="label">(Matérias)</p>
+    <NewsList articles={articles} />
+  </section>
+</BaseLayout>

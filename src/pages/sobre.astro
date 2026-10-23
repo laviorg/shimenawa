@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { site } from '../lib/site';
+
+const title = 'Sobre o Shimenawa';
+const description = 'O que é o Shimenawa, quem assina as matérias e como o portal trata lendas, yokai e a prática dos santuários.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Sobre', path: '/sobre' },
+];
+---
+
+<BaseLayout title={`${title} | ${site.name}`} description={description} path="/sobre" schemas={[breadcrumbSchema(crumbs)]}>
+  <section class="split">
+    <p class="label">(Sobre)</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Sobre</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Sobre</h1>
+      <div class="prose" style="margin-top:28px;">
+        <p>
+          Shimenawa é um portal em português do Brasil sobre lendas japonesas, yokai, kami, talismãs e os sinais que organizam um santuário. O nome vem da corda de palha que marca um limite: daqui para dentro, o espaço pede outro cuidado.
+        </p>
+        <h2 id="nicholas">Quem assina</h2>
+        <p>
+          As matérias são assinadas por Nicholas Nishimura, editor do portal. O texto procura o termo japonês, o kanji, o romaji e o contexto em que a história é contada hoje — no santuário, no templo, na casa, na loja e no calendário.
+        </p>
+        <h2>Como a gente escreve</h2>
+        <p>
+          Folclore, texto literário e prática religiosa não são a mesma coisa. O conto de Lafcadio Hearn sobre a mulher da neve não substitui as versões orais. Uma estátua de raposa no santuário de Inari não é “o deus raposa”. Um omamori comprado na loja de um jinja não é o mesmo objeto que um gato de plástico na prateleira de um aeroporto.
+        </p>
+        <p>
+          Quando uma tradição tem mais de uma versão, a matéria diz isso. Quando um costume é recente ou comercial, a matéria também diz. Xintoísmo e budismo aparecem como religiões vivas, não como figurino de museu.
+        </p>
+        <h2>O que você encontra</h2>
+        <p>
+          As seções cobrem <a href="/categorias/lendas">lendas</a>, <a href="/categorias/yokai">yokai</a>, <a href="/categorias/talismas-e-amuletos">talismãs e amuletos</a>, <a href="/categorias/mitologia-e-kami">mitologia e kami</a>, <a href="/categorias/simbolos">símbolos</a> e <a href="/categorias/cultura">cultura</a>. Cada matéria traz perguntas frequentes e caminhos para textos vizinhos.
+        </p>
+        <p>
+          Para falar com a redação, use a página de <a href="/contato">contato</a>. O uso de dados está na <a href="/politica-de-privacidade">política de privacidade</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsList from '../components/NewsList.astro';
+import Mark from '../components/Mark.astro';
+import { featuredArticles, getArticles } from '../lib/articles';
+import { primaryCategory } from '../lib/articles';
+import { coverSvg } from '../lib/covers';
+import { itemListSchema } from '../lib/schema';
+import { articlePath, categories, formatDotDate, isoDate, site } from '../lib/site';
+
+const articles = await getArticles();
+const featured = await featuredArticles();
+---
+
+<BaseLayout
+  title={site.title}
+  description={site.description}
+  path="/"
+  schemas={[itemListSchema(articles.map((article) => ({ title: article.data.title, slug: article.id })))]}
+>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-lockup">
+        <Mark />
+        <h1>
+          <span class="hero-brand">Shimenawa</span>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <span class="hero-lead">Lendas, yokai e talismãs do Japão.</span>
+        </h1>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>(Portal)</span>
+      <span>Japão, em português</span>
+    </div>
+  </section>
+
+  <section class="split" data-reveal>
+    <p class="label">(Portal)</p>
+    <div class="display">
+      <p>O Japão também se lê numa corda de palha.</p>
+      <p>Numa raposa de pedra. Num amuleto que não se abre.</p>
+      <p>Shimenawa explica, em português, os yokai, os kami e os objetos que protegem uma casa.</p>
+    </div>
+  </section>
+
+  <section class="split" data-reveal>
+    <p class="label">(Caminhos)</p>
+    <div style="position:relative;">
+      <div class="ring" aria-hidden="true"></div>
+      <nav class="paths" aria-label="Categorias">
+        {
+          categories.map((category) => (
+            <a class="path" href={`/categorias/${category.id}`}>
+              <span class="path-ja" lang="ja">{category.ja}</span>
+              <span class="path-name">{category.name}</span>
+              <span class="path-go" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="split stage">
+    <p class="label">(Em foco)</p>
+    <div class="stack">
+      <div class="shape" data-reveal aria-hidden="true"></div>
+      {
+        featured.map((article, index) => {
+          const category = primaryCategory(article);
+          return (
+            <article class="stack-card" style={`--i:${index}`}>
+              <div class="stack-visual" aria-hidden="true">
+                <Fragment set:html={coverSvg(article.id)} />
+              </div>
+              <div>
+                <p class="eyebrow">
+                  {category.short} · <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
+                </p>
+                <h2><a href={articlePath(article.id)}>{article.data.title}</a></h2>
+                <p>{article.data.description}</p>
+              </div>
+              <a class="btn" href={articlePath(article.id)}>
+                Ler
+                <span class="sr-only">: {article.data.title}</span>
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="split" data-reveal>
+    <p class="label">(Notícias)</p>
+    <div>
+      <NewsList articles={articles} />
+      <p style="margin-top:28px;">
+        <a class="btn" href="/artigos">Todas as matérias</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

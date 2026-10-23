@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout
+  title={`Página não encontrada | ${site.name}`}
+  description="Esse caminho não existe no Shimenawa. Volte ao início ou percorra as seções."
+  noindex={true}
+>
+  <section class="split">
+    <p class="label">(404)</p>
+    <div>
+      <h1 class="page-title">Esse caminho não existe.</h1>
+      <p class="lede">A página saiu do mapa. O portal continua no mesmo lugar.</p>
+      <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn" href="/">Início</a>
+        <a class="btn" href="/artigos">Matérias</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

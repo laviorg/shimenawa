@@ -1,0 +1,138 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsList from '../../components/NewsList.astro';
+import { getArticles, primaryCategory, relatedArticles } from '../../lib/articles';
+import { coverSvg } from '../../lib/covers';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+import {
+  articlePath,
+  categoryPath,
+  formatDotDate,
+  isoDate,
+  readingMinutes,
+  site,
+} from '../../lib/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const category = primaryCategory(article);
+const related = await relatedArticles(article);
+const minutes = readingMinutes(article.body ?? '');
+const path = articlePath(article.id);
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: category.name, path: categoryPath(category.id) },
+  { name: article.data.title, path },
+];
+const toc = [
+  ...headings.filter((heading) => heading.depth === 2),
+  { depth: 2, slug: 'perguntas-frequentes', text: 'Perguntas frequentes' },
+  { depth: 2, slug: 'materias-relacionadas', text: 'Matérias relacionadas' },
+];
+const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.publishedAt);
+---
+
+<BaseLayout
+  title={`${article.data.title} | ${site.name}`}
+  description={article.data.description}
+  path={path}
+  image={`/og/${article.id}.png`}
+  type="article"
+  publishedAt={isoDate(article.data.publishedAt)}
+  updatedAt={isoDate(article.data.updatedAt)}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    articleSchema({
+      title: article.data.title,
+      description: article.data.description,
+      slug: article.id,
+      publishedAt: article.data.publishedAt,
+      updatedAt: article.data.updatedAt,
+      categoryName: category.name,
+      coverPath: `/og/${article.id}.png`,
+    }),
+    faqSchema(article.data.faq),
+  ]}
+>
+  <article>
+    <header class="split article-head">
+      <p class="label">({category.short})</p>
+      <div>
+        <nav class="crumbs" aria-label="Trilha">
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href={categoryPath(category.id)}>{category.name}</a></li>
+            <li aria-current="page">{article.data.title}</li>
+          </ol>
+        </nav>
+        <h1>{article.data.title}</h1>
+        <p class="dek">{article.data.description}</p>
+        <p class="meta">
+          <a href="/sobre#nicholas">{site.author}</a>
+          <span aria-hidden="true">·</span>
+          <time datetime={isoDate(article.data.publishedAt)}>{formatDotDate(article.data.publishedAt)}</time>
+          {
+            showUpdated && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Atualizado <time datetime={isoDate(article.data.updatedAt)}>{formatDotDate(article.data.updatedAt)}</time>
+                </span>
+              </>
+            )
+          }
+          <span aria-hidden="true">·</span>
+          <span>{minutes} min de leitura</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="cover-frame" role="img" aria-label={article.data.coverAlt}>
+      <Fragment set:html={coverSvg(article.id)} />
+    </div>
+
+    <div class="split">
+      <nav class="toc" aria-label="Neste artigo">
+        <details id="sumario">
+          <summary class="label">(Sumário)</summary>
+          <ol>
+            {toc.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+      <script is:inline>
+        if (window.matchMedia('(min-width: 860px)').matches) {
+          const sumario = document.getElementById('sumario');
+          if (sumario) sumario.open = true;
+        }
+      </script>
+      <div class="prose">
+        <Content />
+        <section class="faq" id="perguntas-frequentes">
+          <h2>Perguntas frequentes</h2>
+          {article.data.faq.map((item) => (
+            <div class="faq-item">
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))}
+        </section>
+        <section class="related" id="materias-relacionadas">
+          <h2>Matérias relacionadas</h2>
+          <NewsList articles={related} />
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

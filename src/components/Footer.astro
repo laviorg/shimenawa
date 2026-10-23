@@ -1,0 +1,37 @@
+---
+import Mark from './Mark.astro';
+import { categories, site } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="footer-brand" href="/">
+        <Mark />
+        <span>Shimenawa</span>
+      </a>
+      <p class="footer-note">Lendas, yokai e talismãs do Japão, escritos em português.</p>
+    </div>
+    <div>
+      <p class="label">(Explorar)</p>
+      <ul>
+        {categories.map((category) => (
+          <li><a href={`/categorias/${category.id}`}>{category.name}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="label">(Casa)</p>
+      <ul>
+        <li><a href="/artigos">Matérias</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">© {year} Shimenawa</p>
+</footer>

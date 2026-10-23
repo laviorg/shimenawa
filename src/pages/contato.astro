@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { site } from '../lib/site';
+
+const title = 'Contato';
+const description = 'Fale com a redação do Shimenawa. Correções, parcerias e perguntas vão para contato@shimenawa.com.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Contato', path: '/contato' },
+];
+
+const contactSchema = {
+  '@type': 'ContactPage',
+  name: 'Contato',
+  url: 'https://shimenawa.com/contato',
+  inLanguage: 'pt-BR',
+  mainEntity: {
+    '@type': 'Organization',
+    name: site.name,
+    email: site.email,
+    url: site.url,
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} | ${site.name}`}
+  description={description}
+  path="/contato"
+  schemas={[breadcrumbSchema(crumbs), contactSchema]}
+>
+  <section class="split">
+    <p class="label">(Contato)</p>
+    <div>
+      <nav class="crumbs" aria-label="Trilha">
+        <ol>
+          <li><a href="/">Início</a></li>
+          <li aria-current="page">Contato</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Contato</h1>
+      <p class="lede">
+        Correção, fonte, parceria ou uma história que faltou. Escreva para a redação.
+      </p>
+      <div class="prose" style="margin-top:28px;">
+        <p>
+          E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p class="note">
+          O formulário abre o seu aplicativo de e-mail com a mensagem preenchida. Nada fica guardado no site.
+        </p>
+      </div>
+      <form
+        id="contato-form"
+        class="form"
+        style="margin-top:22px;"
+        action={`mailto:${site.email}`}
+        method="post"
+        enctype="text/plain"
+      >
+        <label class="field">
+          <span>Nome</span>
+          <input name="nome" type="text" autocomplete="name" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="160" />
+        </label>
+        <label class="field">
+          <span>Mensagem</span>
+          <textarea name="mensagem" required maxlength="4000"></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+        <p id="form-status" class="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
