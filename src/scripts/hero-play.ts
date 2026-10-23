@@ -1,3 +1,5 @@
+import { craneSvg } from '../lib/crane';
+
 const hero = document.querySelector<HTMLElement>('[data-hero]');
 const magnet = hero?.querySelector<HTMLElement>('[data-hero-magnet]') ?? null;
 const rope = hero?.querySelector<HTMLElement>('[data-hero-rope]') ?? null;
@@ -32,39 +34,6 @@ function elasticOut(t: number): number {
   const amplitude = 1;
   const shift = (period / (2 * Math.PI)) * Math.asin(1 / amplitude);
   return amplitude * 2 ** (-10 * t) * Math.sin(((t - shift) * (2 * Math.PI)) / period) + 1;
-}
-
-function svgEl(name: string, attrs: Record<string, string>): SVGElement {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-  return node;
-}
-
-function duckGraphic(hen: boolean, wing: 0 | 1): SVGSVGElement {
-  const svg = svgEl('svg', { viewBox: '0 0 72 40', fill: 'none' }) as SVGSVGElement;
-  const body = hen ? '#b7a48c' : '#c4b49a';
-  const breast = hen ? '#7a5534' : '#8a4030';
-  const wingFill = hen ? '#a89884' : '#a3988c';
-  const spec = hen ? '#3e5348' : '#2c4a6e';
-  const head = hen ? '#6d4a2e' : '#246b38';
-  const beak = hen ? '#d9922e' : '#e09a28';
-  const wingPath =
-    wing === 0
-      ? 'M20 21c8-4 20-4 30 2-3 5-16 8-28 5-2-2-3-5-2-7Z'
-      : 'M18 18c10-9 24-8 34-1-2 4-14 6-26 3-4-1-7-2-8-2Z';
-  const parts: Array<[string, string, Record<string, string>]> = [
-    ['path', '', { fill: '#161616', d: 'M14 22 L1 14 L8 28 Z' }],
-    ['path', '', { fill: body, stroke: '#161616', 'stroke-width': '1.4', 'stroke-linejoin': 'round', d: 'M14 22 L2 15 L7 27 Z' }],
-    ['path', '', { fill: body, stroke: '#161616', 'stroke-width': '1.4', 'stroke-linejoin': 'round', d: 'M12 23c1-9 14-12 28-10 10 1.4 20 3 24 8 3 7-4 14-16 15C32 37 14 33 12 23Z' }],
-    ['path', '', { fill: breast, d: 'M46 16c7-1 14 3 15 9 1 6-5 11-13 10-3-5-4-13-2-19Z' }],
-    ['path', '', { fill: wingFill, stroke: '#161616', 'stroke-width': '1.2', 'stroke-linejoin': 'round', d: wingPath }],
-    ['path', '', { fill: spec, d: 'M34 21.5h16l-2 4H33Z' }],
-    ['path', '', { fill: head, stroke: '#161616', 'stroke-width': '1.4', d: 'M52 8.2a8 8 0 1 1 .1 16 8 8 0 0 1-.1-16Z' }],
-    ['path', '', { fill: beak, stroke: '#161616', 'stroke-width': '1.2', 'stroke-linejoin': 'round', d: 'M63 14.6 L72 17.4 L63 20.2 Z' }],
-    ['circle', '', { cx: '57.2', cy: '14.4', r: '1.15', fill: '#111' }],
-  ];
-  for (const [name, , attrs] of parts) svg.append(svgEl(name, attrs));
-  return svg;
 }
 
 function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLElement, flockEl: HTMLElement): void {
@@ -160,7 +129,7 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
     const width = window.innerWidth;
     while (flockEl.childElementCount + count > 80) flockEl.firstElementChild?.remove();
     for (let index = 0; index < count; index += 1) {
-      const sizeFactor = mobile ? 0.07 + Math.random() * 0.04 : 0.04 + Math.random() * 0.018;
+      const sizeFactor = mobile ? 0.15 + Math.random() * 0.05 : 0.055 + Math.random() * 0.02;
       const size = Math.round(sizeFactor * width);
       const travel = stage * 0.5 - size * 0.5 - Math.random() * stage * 0.15;
       const angle = (Math.PI * 2 * index + Math.random() * Math.PI * 2) / count;
@@ -169,19 +138,20 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
       const duration = 1.25 + Math.random() * 0.5;
       const endScale = Math.random() * 0.125;
       const node = document.createElement('span');
-      node.className = 'burst-duck';
-      const heading = (Math.atan2(dy, dx) * 180) / Math.PI;
+      node.className = 'burst-crane';
+      const face = document.createElement('span');
+      face.className = 'crane-face';
+      face.style.setProperty('--face', dx < 0 ? '-1' : '1');
       node.style.setProperty('--dx', `${dx.toFixed(1)}px`);
       node.style.setProperty('--dy', `${dy.toFixed(1)}px`);
       node.style.setProperty('--size', `${size}px`);
       node.style.setProperty('--dur', `${duration.toFixed(3)}s`);
       node.style.setProperty('--end', endScale.toFixed(3));
       node.style.setProperty('--delay', `${(Math.random() * 0.0125).toFixed(4)}s`);
-      node.style.setProperty('--rot', `${heading.toFixed(2)}deg`);
-      const wing: 0 | 1 = index % 2 === 0 ? 0 : 1;
-      node.append(duckGraphic(index % 3 === 1, wing));
+      face.append(craneSvg());
+      node.append(face);
       node.addEventListener('animationend', (event) => {
-        if (event.animationName === 'duck-move') node.remove();
+        if (event.animationName === 'crane-move') node.remove();
       });
       flockEl.append(node);
     }
@@ -346,14 +316,20 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
     event.preventDefault();
   });
 
+  const markOff = (): void => {
+    heroEl.classList.toggle('is-off', !onscreen || !tabOn);
+  };
+
   const observer = new IntersectionObserver(([entry]) => {
     onscreen = entry?.isIntersecting ?? false;
+    markOff();
     if (onscreen) wake();
   });
   observer.observe(heroEl);
 
   document.addEventListener('visibilitychange', () => {
     tabOn = document.visibilityState !== 'hidden';
+    markOff();
     if (tabOn) wake();
   });
 

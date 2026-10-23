@@ -63,25 +63,25 @@ const pill = [
 <div class="menu" id="site-menu" hidden data-pagefind-ignore>
   <nav class="menu-grid" aria-label="Menu">
     <div class="menu-col">
-      <a class="menu-xl" href="/">Início</a>
-      <a class="menu-md" href="/#portal">O portal</a>
-      <a class="menu-md" href="/artigos">Matérias</a>
-      <a class="menu-xl menu-break" href="/sobre">Sobre</a>
-      <a class="menu-md" href="/contato">Contato</a>
-      <a class="menu-md" href="/politica-de-privacidade">Privacidade</a>
+      <a class="menu-xl" href="/"><span data-menu-shuffle>Início</span></a>
+      <a class="menu-md" href="/#portal"><span data-menu-shuffle>O portal</span></a>
+      <a class="menu-md" href="/artigos"><span data-menu-shuffle>Matérias</span></a>
+      <a class="menu-xl menu-break" href="/sobre"><span data-menu-shuffle>Sobre</span></a>
+      <a class="menu-md" href="/contato"><span data-menu-shuffle>Contato</span></a>
+      <a class="menu-md" href="/politica-de-privacidade"><span data-menu-shuffle>Privacidade</span></a>
     </div>
     <div class="menu-col">
-      <a class="menu-xl" href="/artigos">Categorias</a>
+      <a class="menu-xl" href="/artigos"><span data-menu-shuffle>Categorias</span></a>
       {
         categories.map((category) => (
           <a class="menu-md" href={`/categorias/${category.id}`}>
-            {category.name}
+            <span data-menu-shuffle>{category.name}</span>
           </a>
         ))
       }
     </div>
     <div class="menu-col">
-      <a class="menu-xl" href="/artigos">Notícias</a>
+      <a class="menu-xl" href="/artigos"><span data-menu-shuffle>Notícias</span></a>
       {
         latest.map((article) => (
           <a class="menu-sm" href={articlePath(article.id)}>
@@ -89,7 +89,7 @@ const pill = [
           </a>
         ))
       }
-      <a class="menu-md menu-break" href="/rss.xml">RSS</a>
+      <a class="menu-md menu-break" href="/rss.xml"><span data-menu-shuffle>RSS</span></a>
     </div>
   </nav>
 </div>

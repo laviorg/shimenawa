@@ -17,9 +17,11 @@ function setMenu(open: boolean) {
     requestAnimationFrame(() => {
       document.body.classList.add('menu-open');
       menu.querySelector<HTMLElement>('a')?.focus();
+      shuffleMenuLabels();
     });
     return;
   }
+  restoreMenuLabels();
   document.body.classList.remove('menu-open');
   menu.addEventListener('transitionend', hideMenu, { once: true });
   window.setTimeout(hideMenu, 700);
@@ -251,6 +253,158 @@ function syncCover() {
   }
 }
 
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
+function segment(progress: number, start: number, end: number): number {
+  return clamp01((progress - start) / (end - start));
+}
+
+function quadInOut(amount: number): number {
+  const doubled = amount * 2;
+  if (doubled < 1) return 0.5 * doubled * doubled;
+  const shifted = doubled - 1;
+  return -0.5 * (shifted * (shifted - 2) - 1);
+}
+
+const glyph = '<i class="crane-glyph" aria-hidden="true"></i>';
+let shuffleSerial = 0;
+
+function escapeChar(char: string): string {
+  if (char === '&') return '&amp;';
+  if (char === '<') return '&lt;';
+  if (char === '>') return '&gt;';
+  return char;
+}
+
+function shuffleText(element: HTMLElement, duration: number, delayResolve: number): void {
+  const source = element.dataset.shuffleSource ?? element.textContent ?? '';
+  element.dataset.shuffleSource = source;
+  const serial = ++shuffleSerial;
+  element.dataset.shuffleSerial = String(serial);
+  const chars = [...source];
+  const started = performance.now();
+  const frameGap = 1000 / 16;
+  let last = 0;
+  const step = (now: number): void => {
+    if (element.dataset.shuffleSerial !== String(serial)) return;
+    if (now - last < frameGap && now - started < duration * 1000) {
+      requestAnimationFrame(step);
+      return;
+    }
+    last = now;
+    const elapsed = (now - started) / 1000;
+    if (elapsed >= duration) {
+      element.textContent = source;
+      return;
+    }
+    const resolved = quadInOut(clamp01((elapsed / duration - delayResolve) / Math.max(0.001, 1 - delayResolve)));
+    const keep = Math.round(resolved * chars.length);
+    let html = '';
+    chars.forEach((char, index) => {
+      if (char === ' ') html += ' ';
+      else if (index >= keep) html += glyph;
+      else html += escapeChar(char);
+    });
+    element.innerHTML = html;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function restoreMenuLabels(): void {
+  document.querySelectorAll<HTMLElement>('[data-menu-shuffle]').forEach((label) => {
+    label.dataset.shuffleSerial = '';
+    if (label.dataset.shuffleSource) label.textContent = label.dataset.shuffleSource;
+  });
+}
+
+function shuffleMenuLabels(): void {
+  if (reduce || window.matchMedia('(max-width: 768px)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-menu-shuffle]').forEach((label) => {
+    shuffleText(label, 1.2, 0.2);
+  });
+}
+
+const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
+const copyBirds = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-bird')] : [];
+const copyTexts = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-text')] : [];
+const missionLead = document.querySelector<HTMLElement>('.lead-xl');
+const captionQuery = window.matchMedia('(max-width: 768px)');
+let copyDocTop = 0;
+let leadDocTop = 0;
+let captionDirty = true;
+
+function measureCaption(): void {
+  if (!heroCopy || !missionLead) return;
+  heroCopy.classList.remove('is-pinned');
+  heroCopy.style.top = '';
+  copyDocTop = pageTop(heroCopy);
+  leadDocTop = pageTop(missionLead);
+  captionDirty = false;
+}
+
+function syncCaption(): void {
+  if (reduce || !heroCopy || !missionLead || copyBirds.length < 2 || copyTexts.length < 2) return;
+  if (captionDirty) measureCaption();
+  const viewport = window.innerHeight;
+  const mobile = captionQuery.matches;
+  const start = copyDocTop - viewport * 0.5;
+  const end = leadDocTop - viewport * (mobile ? 0.5 : 0.43);
+  const progress = rangeProgress(window.scrollY, start, end);
+  const bird1 = copyBirds[0];
+  const bird2 = copyBirds[1];
+  const text1 = copyTexts[0];
+  const text2 = copyTexts[1];
+  if (!bird1 || !bird2 || !text1 || !text2) return;
+  const block1 = text1.parentElement;
+  const block2 = text2.parentElement;
+  if (!(block1 instanceof HTMLElement) || !(block2 instanceof HTMLElement)) return;
+
+  if (progress <= 0) {
+    heroCopy.classList.remove('is-pinned');
+    heroCopy.style.top = '';
+    heroCopy.style.transform = '';
+    bird1.style.opacity = '';
+    bird1.style.transform = '';
+    bird2.style.opacity = '';
+    bird2.style.transform = '';
+    text1.style.clipPath = '';
+    text2.style.clipPath = '';
+    return;
+  }
+
+  heroCopy.classList.add('is-pinned');
+  const extra = progress >= 1 ? window.scrollY - end : 0;
+  const pinTop = viewport * 0.5;
+  heroCopy.style.top = `${(pinTop - extra).toFixed(1)}px`;
+  const baseX = 0;
+  const endX = mobile ? 0 : -480;
+  const endScale = mobile ? 1.25 : 2.5;
+  const x = baseX + (endX - baseX) * progress;
+  const scale = 1 + (endScale - 1) * progress;
+  heroCopy.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+
+  const fly1 = segment(progress, 0, 0.42);
+  const fade1 = segment(progress, 0.34, 0.48);
+  const show2 = segment(progress, 0.4, 0.55);
+  const fly2 = segment(progress, 0.46, 0.86);
+  const extra2 = segment(progress, 0.86, 1);
+  const birdWidth = bird1.offsetWidth || 50;
+  const along = (amount: number, travel: number): number => 50 + (amount * travel * birdWidth) / 100;
+  const travel1 = block1.offsetWidth + 70;
+  const travel2 = block2.offsetWidth + 260;
+  const missionWidth = missionLead.offsetWidth || 884;
+  const bonus = ((missionWidth / 2.5) * birdWidth * extra2) / 100;
+  bird1.style.opacity = String(1 - fade1);
+  bird1.style.transform = `translateX(${along(fly1, travel1).toFixed(1)}px) scale(${(1 - fade1).toFixed(3)})`;
+  text1.style.clipPath = `inset(0 ${(73 * (1 - fly1)).toFixed(2)}% 0 0)`;
+  bird2.style.opacity = String(show2);
+  bird2.style.transform = `translateX(${(along(fly2, travel2) + bonus).toFixed(1)}px) scale(${show2.toFixed(3)})`;
+  text2.style.clipPath = `inset(0 ${(100 * (1 - fly2)).toFixed(2)}% 0 0)`;
+}
+
 function onScroll() {
   if (ticking) return;
   ticking = true;
@@ -259,13 +413,32 @@ function onScroll() {
     syncHeader();
     syncCover();
     syncProjectMotion();
+    syncCaption();
   });
 }
 
 document.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => {
+  captionDirty = true;
+}, { passive: true });
 syncHeader();
 syncCover();
 syncProjectMotion();
+syncCaption();
+
+if (!reduce) {
+  const shuffleNodes = document.querySelectorAll<HTMLElement>('[data-text-shuffle]');
+  if (shuffleNodes.length > 0) {
+    const shuffleObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        shuffleObserver.unobserve(entry.target);
+        shuffleText(entry.target, 1.2, 0);
+      }
+    });
+    shuffleNodes.forEach((node) => shuffleObserver.observe(node));
+  }
+}
 
 document.addEventListener('focusin', () => {
   if (header?.contains(document.activeElement)) header.classList.remove('is-hidden');
