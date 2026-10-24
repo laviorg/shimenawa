@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - simbolos
   - templos-e-santuarios
-coverAlt: "Marca provisória em papel, com o título Komainu e um fio dourado."
+coverAlt: "Pintura em sumi-e de dois komainu de pedra diante de um torii na mata."
 faq:
   - q: "Komainu é um cão de guarda?"
     a: "O nome, no texto de Shiro Ito, é de fato “cão coreano”. O verbete curto abre com “Korean dogs”. Ito escreve que o bicho parece fera, não o cão de casa, e que a boca aberta é um leão. Só a boca fechada, a que tem chifre, é o cão-leão. O verbete curto não imprime o chifre nem essa divisão."

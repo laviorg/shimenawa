@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Tonkatsu e um fio dourado."
+coverAlt: "Pintura em sumi-e de um prato de tonkatsu com repolho em fio, limão e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha?"
     a: "A ficha da Kikkoman é para duas pessoas: dois lombos de porco para milanesa, 250 gramas no total, sal uma quarta de colher de chá, pimenta um pouco, uma colher de sopa de farinha, panko uma xícara e meia (60 gramas), duas folhas de repolho, óleo quanto baste e o molho nomeado em quantidade adequada. O ovo e as quatro colheres de farinha são o líquido do grupo A."

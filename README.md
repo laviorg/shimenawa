@@ -259,4 +259,4 @@ Quarenta e oito matérias, assinadas por Nicholas Nishimura. As mais novas ficam
 - `/artigos/komainu`
 - `/artigos/tonkatsu`
 
-As capas de quarenta e três matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco mais novas, Raijin e Fujin, Itsukushima, Hokkaido, komainu e tonkatsu, usam marca provisória em papel até a pintura em sumi-e.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

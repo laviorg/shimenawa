@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
-coverAlt: "Marca provisória em papel, com o título Raijin e Fujin e um fio dourado."
+coverAlt: "Pintura em sumi-e de Raijin com um aro de tambores e de Fujin com um saco de vento."
 faq:
   - q: "Raijin e Fujin são o mesmo kami?"
     a: "Não, nestas páginas. Raijin é o verbete do trovão, assinado por Suzuki Kentarō. O vento está em três outros textos: Shinatsuhiko, de Nakayama Kaoru; Kazenokami, também de Suzuki, que imprime fūjin como outro nome; e o Fūjin sai, de Namiki Kazuko, que é o festival da corte. Nenhum dos quatro é uma legenda de estátua em par."

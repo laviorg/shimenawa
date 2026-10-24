@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória em papel, com o título Itsukushima e um fio dourado."
+coverAlt: "Pintura em sumi-e do torii vermelho de Itsukushima sobre a água, com pinheiros e montanhas na névoa."
 faq:
   - q: "Quem está consagrado em Itsukushima?"
     a: "A página de história do santuário nomeia três deusas: Ichikishimahime-no-mikoto, Tagorihime-no-mikoto e Tagitsuhime-no-mikoto. Nasceram quando Amaterasu e Susanoo fizeram um juramento na Planície Celeste, com uma joia e uma espada. A página não nomeia Benzaiten."

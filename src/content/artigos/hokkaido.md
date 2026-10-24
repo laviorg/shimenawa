@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória em papel, com o título Hokkaido e um fio dourado."
+coverAlt: "Pintura em sumi-e de montanhas nevadas, pinheiros e um torii vermelho na neve."
 faq:
   - q: "Quanto tempo leva de Tóquio?"
     a: "A página da ilha imprime cerca de 90 minutos para o voo direto de Tóquio ao aeroporto de New Chitose, e cerca de oito horas de trem: shinkansen até Shin-Hakodate-Hokuto e o limitado Hokuto até Sapporo. A página de Sapporo não repete os 90 minutos. Imprime 4 horas até Shin-Hakodate-Hokuto, 3,5 horas no Hokuto, e 35 minutos de trem expresso da estação depois do voo. Esta matéria não soma esses relógios num terceiro número."
