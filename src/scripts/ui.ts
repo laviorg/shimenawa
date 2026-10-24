@@ -99,7 +99,7 @@ if (nodes.length > 0) {
 
 const pill = document.querySelector<HTMLElement>('.pill');
 const thumb = pill?.querySelector<HTMLElement>('.pill-thumb');
-const pillLinks = pill ? [...pill.querySelectorAll<HTMLAnchorElement>('a')] : [];
+const pillLinks = pill ? [...pill.querySelectorAll<HTMLAnchorElement>(':scope > a')] : [];
 const wide = window.matchMedia('(min-width: 1080px)');
 const currentPill = pill?.querySelector<HTMLElement>('a[aria-current="page"]') ?? null;
 
@@ -131,7 +131,7 @@ if (pill && thumb && pillLinks.length > 0 && !reduce) {
   window.addEventListener('resize', syncPill, { passive: true });
   pill.addEventListener('pointerover', (event) => {
     const link = (event.target as Element | null)?.closest?.('a');
-    if (!(link instanceof HTMLElement) || !pill.contains(link)) return;
+    if (!(link instanceof HTMLElement) || link.parentElement !== pill) return;
     pill.classList.add('is-live');
     lightPill(link);
   });
@@ -141,7 +141,7 @@ if (pill && thumb && pillLinks.length > 0 && !reduce) {
   });
   pill.addEventListener('focusin', (event) => {
     const link = (event.target as Element | null)?.closest?.('a');
-    if (!(link instanceof HTMLElement)) return;
+    if (!(link instanceof HTMLElement) || link.parentElement !== pill) return;
     pill.classList.add('is-live');
     lightPill(link);
   });
@@ -150,6 +150,39 @@ if (pill && thumb && pillLinks.length > 0 && !reduce) {
     pill.classList.toggle('is-live', Boolean(currentPill) && wide.matches);
   });
 }
+
+const explorarBtn = document.querySelector<HTMLButtonElement>('#explorar-btn');
+const explorarMenu = document.querySelector<HTMLElement>('#explorar-menu');
+
+function setExplorar(open: boolean) {
+  if (!explorarBtn || !explorarMenu) return;
+  explorarBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  explorarMenu.hidden = !open;
+}
+
+explorarBtn?.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const open = explorarBtn.getAttribute('aria-expanded') === 'true';
+  setExplorar(!open);
+});
+
+explorarMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setExplorar(false));
+});
+
+document.addEventListener('click', (event) => {
+  if (!explorarMenu || explorarMenu.hidden) return;
+  const target = event.target;
+  if (!(target instanceof Node)) return;
+  if (explorarBtn?.contains(target) || explorarMenu.contains(target)) return;
+  setExplorar(false);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !explorarMenu || explorarMenu.hidden) return;
+  setExplorar(false);
+  explorarBtn?.focus();
+});
 
 function measureStacks() {
   if (!viewTimeline) return;

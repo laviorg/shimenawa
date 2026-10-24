@@ -149,7 +149,8 @@ export function categoryIndexSchema() {
   return {
     '@type': 'CollectionPage',
     name: 'Categorias',
-    description: 'As seções do Shimenawa: lendas, yokai, kami, amuletos, símbolos e cultura.',
+    description:
+      'As seções do Shimenawa: lendas, yokai, kami, santuários, festivais, destinos, costumes, história e receitas.',
     url: absoluteUrl('/categorias'),
     inLanguage: site.locale,
     isPartOf: { '@id': `${site.url}/#website` },

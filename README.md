@@ -1,6 +1,6 @@
 # Shimenawa
 
-Portal em português do Brasil sobre lendas japonesas, yokai, kami, talismãs e símbolos. O site é estático, pensado para ranquear buscas em português e para ir ao ar em [shimenawa.com](https://shimenawa.com).
+Portal em português do Brasil sobre o Japão: lendas, yokai, kami, santuários, festivais, destinos, costumes, história e receitas. O site é estático, pensado para ranquear buscas em português e para ir ao ar em [shimenawa.com](https://shimenawa.com).
 
 ## Stack
 
@@ -56,7 +56,7 @@ As URLs públicas ficam assim:
 | Início | `/` |
 | Matérias | `/artigos` |
 | Matéria | `/artigos/o-que-e-shimenawa` |
-| Categorias | `/categorias/yokai`, `/categorias/lendas`, `/categorias/talismas-e-amuletos`, `/categorias/mitologia-e-kami`, `/categorias/simbolos`, `/categorias/cultura` |
+| Categorias | `/categorias/yokai`, `/categorias/lendas`, `/categorias/talismas-e-amuletos`, `/categorias/mitologia-e-kami`, `/categorias/simbolos`, `/categorias/cultura`, `/categorias/templos-e-santuarios`, `/categorias/destinos`, `/categorias/festivais`, `/categorias/cultura-e-costumes`, `/categorias/historia`, `/categorias/receitas` |
 | Sobre | `/sobre` |
 | Contato | `/contato` |
 | Privacidade | `/politica-de-privacidade` |
@@ -103,6 +103,12 @@ Categorias aceitas, nesta grafia:
 - `mitologia-e-kami`
 - `simbolos`
 - `cultura`
+- `templos-e-santuarios`
+- `destinos`
+- `festivais`
+- `cultura-e-costumes`
+- `historia`
+- `receitas`
 
 A primeira categoria da lista é a principal: entra na trilha, no selo da lista e no `articleSection`. As demais fazem a matéria aparecer também nessas seções.
 
@@ -202,7 +208,7 @@ O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji q
 
 ## O que já está publicado
 
-Doze matérias, todas acima de 1.200 palavras, assinadas por Nicholas Nishimura:
+Dezoito matérias, assinadas por Nicholas Nishimura. As seis mais novas ficam entre 1.700 e 2.300 palavras:
 
 - `/artigos/o-que-e-shimenawa`
 - `/artigos/omamori-tipos-e-significado`
@@ -216,3 +222,11 @@ Doze matérias, todas acima de 1.200 palavras, assinadas por Nicholas Nishimura:
 - `/artigos/amaterasu-mitologia-xintoista`
 - `/artigos/torii-o-portao-sagrado`
 - `/artigos/oni-os-demonios-do-folclore-japones`
+- `/artigos/inari`
+- `/artigos/fushimi-inari-taisha`
+- `/artigos/tokio`
+- `/artigos/onsen`
+- `/artigos/ema`
+- `/artigos/onigiri`
+
+As capas dessas seis últimas são marcas provisórias (título sobre fundo de papel). A ilustração e o Open Graph correspondente ainda serão trocados.

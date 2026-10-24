@@ -1,9 +1,9 @@
 export const site = {
   name: 'Shimenawa',
   url: 'https://shimenawa.com',
-  title: 'Shimenawa | Lendas, yokai e talismãs do Japão',
+  title: 'Shimenawa | O Japão em português',
   description:
-    'Portal em português sobre lendas japonesas, yokai, xintoísmo, kami, omamori, ofuda e os símbolos do Japão.',
+    'Portal em português sobre o Japão: lendas, yokai, kami, santuários, festivais, destinos, costumes e receitas.',
   author: 'Nicholas Nishimura',
   email: 'contato@shimenawa.com',
   locale: 'pt-BR',
@@ -17,6 +17,22 @@ export const categoryIds = [
   'mitologia-e-kami',
   'simbolos',
   'cultura',
+  'templos-e-santuarios',
+  'destinos',
+  'festivais',
+  'cultura-e-costumes',
+  'historia',
+  'receitas',
+] as const;
+
+/** Seções novas do portal. No menu ficam juntas em Explorar; as anteriores continuam à vista. */
+export const explorarIds = [
+  'templos-e-santuarios',
+  'destinos',
+  'festivais',
+  'cultura-e-costumes',
+  'historia',
+  'receitas',
 ] as const;
 
 export type CategoryId = (typeof categoryIds)[number];
@@ -123,6 +139,96 @@ export const categories: Category[] = [
       'Comece pelo <a href="/artigos/daruma-significado-e-tradicao">daruma</a>, a boneca que espera um olho.',
     ],
   },
+  {
+    id: 'templos-e-santuarios',
+    name: 'Templos e Santuários',
+    short: 'Santuários',
+    ja: '寺社',
+    romaji: 'jisha',
+    description:
+      'Jinja e tera como lugares visitáveis: o que a montanha, o portão e o salão pedem de quem sobe os degraus.',
+    lede:
+      'Santuário e templo não são o mesmo chão. O jinja é a casa do kami. O tera guarda um budismo que, no Japão, aprendeu a dividir a rua com ele. Esta seção trata o recinto como lugar, com endereço, montanha, salão e a etiqueta de quem entra.',
+    follow: [
+      'A foto do portão vermelho não esgota o terreno. O que importa é o que o lugar diz de si: quem está consagrado ali, o que foi reconstruído e por onde a visita passa.',
+      'A matéria de entrada é <a href="/artigos/fushimi-inari-taisha">Fushimi Inari Taisha</a>, a montanha de Inari em Quioto.',
+    ],
+  },
+  {
+    id: 'destinos',
+    name: 'Destinos',
+    short: 'Destinos',
+    ja: '旅',
+    romaji: 'tabi',
+    description:
+      'Cidades e regiões do Japão lidas pelo que se visita a pé: santuário, templo, bairro e a refeição de quem está de passagem.',
+    lede:
+      'Destino, neste portal, não é um ranking de cartão-postal. É o modo de chegar a uma cidade sem tratar o mapa como lista de troféus. O bairro muda de tempo a cada estação. O santuário no meio da avenida continua sendo santuário.',
+    follow: [
+      'A matéria diz o que o lugar afirma de si e o que a visita pede. Não inventa fila, preço de hotel nem “imperdível”.',
+      'Comece por <a href="/artigos/tokio">Tóquio</a>, lida entre o santuário de Meiji, o templo de Asakusa e a rua.',
+    ],
+  },
+  {
+    id: 'festivais',
+    name: 'Festivais',
+    short: 'Festivais',
+    ja: '祭り',
+    romaji: 'matsuri',
+    description:
+      'Matsuri e viradas do calendário: a festa de bairro, o dia em que o kami sai e o que a rua carrega nesse dia.',
+    lede:
+      'Festival, aqui, é o dia em que um lugar se mostra inteiro. O mikoshi atravessa o bairro. A barraca vende o que só existe naquela semana. A data não é enfeite: ela diz quem carrega o kami e quem fica na calçada.',
+    follow: [
+      'Cada matsuri tem dono. O de um santuário não se copia no do templo ao lado, mesmo quando os dois dividem a mesma avenida.',
+      'O calendário já aparece em outras seções: a soja do Setsubun está com o <a href="/artigos/oni-os-demonios-do-folclore-japones">oni</a>, e a corda de Ano-Novo está na <a href="/artigos/o-que-e-shimenawa">shimenawa</a>. As festas de lugar entram nesta seção quando tiverem matéria própria.',
+    ],
+  },
+  {
+    id: 'cultura-e-costumes',
+    name: 'Cultura e costumes',
+    short: 'Costumes',
+    ja: '習慣',
+    romaji: 'shūkan',
+    description:
+      'O Japão do gesto cotidiano: o banho, a mesa, a visita e o que se faz com o corpo quando o lugar tem regra.',
+    lede:
+      'Costume é o que se repete sem precisar de lenda para existir. Lavar-se antes da água quente. Tirar o sapato no degrau certo. Comer o arroz com a mão quando o arroz foi feito para isso. Esta seção guarda esses gestos, com a variação que cada casa publica na porta.',
+    follow: [
+      'A regra de um banho não é a regra do país inteiro. Quando a placa muda, a matéria diz que muda.',
+      'O texto que abre a seção é o <a href="/artigos/onsen">onsen</a>: como entrar na fonte termal sem tratar o tanque como piscina.',
+    ],
+  },
+  {
+    id: 'historia',
+    name: 'História',
+    short: 'História',
+    ja: '歴史',
+    romaji: 'rekishi',
+    description:
+      'O recorte histórico que explica um lugar, um culto ou um costume, sem transformar o século numa linha de manual.',
+    lede:
+      'História, neste portal, não é a cronologia inteira do arquipélago. É o pedaço de tempo sem o qual uma matéria mente: por que um salão foi reconstruído, por que uma capital mudou de cidade, por que um kami ganhou um cargo no século IX.',
+    follow: [
+      'Quando a data vem de um santuário, de um templo ou de um livro, a matéria diz de quem é a data. O que não tem fonte fica de fora.',
+      'Enquanto esta seção abre o próprio arquivo, o século VIII já está em <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a> e o período Edo atravessa os yokai, a começar pela <a href="/artigos/kitsune-a-raposa-do-japao">kitsune</a>.',
+    ],
+  },
+  {
+    id: 'receitas',
+    name: 'Receitas',
+    short: 'Receitas',
+    ja: '料理',
+    romaji: 'ryōri',
+    description:
+      'Pratos japoneses com origem, ingredientes e modo de fazer. Tempos e medidas só quando uma fonte culinária os publica.',
+    lede:
+      'Receita, aqui, não é lista solta de ingredientes. É o prato com a história que cabe nele, o que entra na panela e o gesto da mão. Quando uma casa, um ministério ou uma cozinha publicada dá tempo e medida, a matéria usa esses números e diz de onde vieram.',
+    follow: [
+      'O que não tem fonte não vira “dez minutos” nem caloria. Adaptação no Brasil aparece quando o grão, o peixe ou o molho daqui muda o resultado.',
+      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão.',
+    ],
+  },
 ];
 
 export const categoryMap: Record<CategoryId, Category> = Object.fromEntries(
@@ -134,6 +240,10 @@ export const featuredSlugs = [
   'o-que-e-shimenawa',
   'amaterasu-mitologia-xintoista',
 ] as const;
+
+export function isExplorarCategory(id: CategoryId): boolean {
+  return (explorarIds as readonly string[]).includes(id);
+}
 
 export function categoryPath(id: CategoryId): string {
   return `/categorias/${id}`;

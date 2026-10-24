@@ -1,10 +1,13 @@
 ---
 import Wordmark from './Wordmark.astro';
 import { getArticles } from '../lib/articles';
-import { articlePath, categories } from '../lib/site';
+import { articlePath, categories, categoryPath, isExplorarCategory } from '../lib/site';
 
 const path = Astro.url.pathname;
 const latest = (await getArticles()).slice(0, 4);
+const atuais = categories.filter((category) => !isExplorarCategory(category.id));
+const explorar = categories.filter((category) => isExplorarCategory(category.id));
+const explorarAberto = explorar.some((category) => path === categoryPath(category.id));
 const pill = [
   { href: '/sobre', label: 'SOBRE' },
   { href: '/artigos', label: 'MATÉRIAS' },
@@ -42,6 +45,28 @@ const pill = [
         </a>
       ))
     }
+    <div class="pill-drop">
+      <button
+        class="pill-toggle"
+        type="button"
+        id="explorar-btn"
+        aria-expanded="false"
+        aria-haspopup="true"
+        aria-controls="explorar-menu"
+        data-current={explorarAberto ? 'true' : undefined}
+      >
+        EXPLORAR
+      </button>
+      <div class="pill-menu" id="explorar-menu" hidden>
+        {
+          explorar.map((category) => (
+            <a href={categoryPath(category.id)} aria-current={path === categoryPath(category.id) ? 'page' : undefined}>
+              {category.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </nav>
 
   <div class="header-tools">
@@ -73,8 +98,16 @@ const pill = [
     <div class="menu-col">
       <a class="menu-xl" href="/categorias"><span>Categorias</span></a>
       {
-        categories.map((category) => (
-          <a class="menu-md" href={`/categorias/${category.id}`}>
+        atuais.map((category) => (
+          <a class="menu-md" href={categoryPath(category.id)}>
+            <span>{category.name}</span>
+          </a>
+        ))
+      }
+      <p class="menu-label">Explorar</p>
+      {
+        explorar.map((category) => (
+          <a class="menu-md" href={categoryPath(category.id)}>
             <span>{category.name}</span>
           </a>
         ))
