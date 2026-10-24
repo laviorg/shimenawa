@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória da matéria Osaka, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do castelo de Osaka sobre a cidade, com uma ponte cheia de gente e o canal."
 faq:
   - q: "Quanto tempo a JNTO dá de Tóquio a Osaka?"
     a: "De Tóquio, o Tokaido-Sanyo Shinkansen até Shin-Osaka leva aproximadamente duas horas e meia. De Shin-Osaka, a página manda baldear para a linha local da JR até a estação de Osaka. Não publica um minuto mais curto."

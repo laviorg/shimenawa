@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
   - receitas
-coverAlt: "Marca provisória da matéria chá e matcha, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma tigela de matcha e um chasen, com vapor sobre o chá."
 faq:
   - q: "O que a Urasenke chama de chadō?"
     a: "Na página de introdução, chadō, também chanoyu e, em inglês, a cerimônia do chá japonesa, é uma disciplina espiritual e estética de refinamento de si, um caminho. O centro é o anfitrião e o convidado partilhando uma tigela de matcha, num tempo que não se repete."

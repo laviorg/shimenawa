@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria okonomiyaki, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de um okonomiyaki na chapa, com a espátula ao lado e vapor subindo."
 faq:
   - q: "De onde o ministério diz que vem o okonomiyaki?"
     a: "As duas fichas, a inglesa e a japonesa, dizem que as raízes remontariam ao período Azuchi-Momoyama, quando Sen no Rikyu teria servido o funoyaki numa reunião de chá. É um “diz-se”. O prato como especialidade de Osaka conhecida no país inteiro é situado no fim dos anos 1950 e nos anos 1960."

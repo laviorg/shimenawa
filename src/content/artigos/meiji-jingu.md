@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória da matéria Meiji Jingū, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de um torii vermelho entre árvores altas, num caminho de floresta."
 faq:
   - q: "Quem está consagrado no Meiji Jingū?"
     a: "A página dos kami do santuário diz que são as almas do imperador Meiji e da imperatriz Shōken. Meiji, 1852–1912, é apresentado como o 122º imperador, no trono desde 1867. Shōken, nessa página, é 1850–1914. A página da floresta imprime 1849–1914 para ela."

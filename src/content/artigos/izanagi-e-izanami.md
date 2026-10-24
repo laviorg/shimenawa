@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - historia
-coverAlt: "Marca provisória da matéria Izanagi e Izanami, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de duas figuras numa ponte entre nuvens, com uma lança que agita o mar."
 faq:
   - q: "Quem são Izanagi e Izanami?"
     a: "Na Encyclopedia of Shinto, são o casal da sétima geração da era dos kami, o primeiro a quem os compilados dão atos concretos. Juntos formam ilhas e outros kami. O verbete de Izanagi é de Kadoya Atsushi. O de Izanami, de Kadoya e Yumiyama Tatsuya."

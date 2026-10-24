@@ -239,4 +239,4 @@ Vinte e oito matérias, assinadas por Nicholas Nishimura. As mais novas ficam en
 - `/artigos/cha-matcha`
 - `/artigos/okonomiyaki`
 
-As capas das matérias anteriores são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. Izanagi e Izanami, Meiji Jingū, Osaka, chá e matcha, e okonomiyaki ainda usam marca provisória de papel, com o título sobre fundo creme, nos mesmos dois tamanhos, à espera da ilustração.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
