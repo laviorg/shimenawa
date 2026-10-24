@@ -121,7 +121,7 @@ export const categories: Category[] = [
       'Um portão vermelho, uma corda de palha, um papel em zigue-zague. São marcas de fronteira. Não decoram à toa: dizem que dali em diante o chão pede outro passo. Esta seção explica a forma, a variação regional e a etiqueta de quem visita.',
     follow: [
       'A forma muda: madeira crua ou vermelhão, corda fina ou corda que pesa toneladas. A função continua sendo a fronteira.',
-      'O nome do portal está em <a href="/artigos/o-que-e-shimenawa">o que é shimenawa</a>. O par à porta está no <a href="/artigos/komainu">komainu</a>. O marco de Ano-Novo está no <a href="/artigos/kadomatsu">kadomatsu</a>.',
+      'O nome do portal está em <a href="/artigos/o-que-e-shimenawa">o que é shimenawa</a>. O par à porta está no <a href="/artigos/komainu">komainu</a>. O marco de Ano-Novo está no <a href="/artigos/kadomatsu">kadomatsu</a>. O carimbo de balcão está no <a href="/artigos/inkan">inkan</a>.',
     ],
   },
   {
@@ -181,7 +181,7 @@ export const categories: Category[] = [
       'Festival, aqui, é o dia em que um lugar se mostra inteiro. O mikoshi atravessa o bairro. A barraca vende o que só existe naquela semana. A data não é enfeite: ela diz quem carrega o kami e quem fica na calçada.',
     follow: [
       'Cada matsuri tem dono. O de um santuário não se copia no do templo ao lado, mesmo quando os dois dividem a mesma avenida.',
-      'A visão geral da palavra está em <a href="/artigos/matsuri">matsuri</a>. A soja do Setsubun tem matéria própria, em <a href="/artigos/setsubun">Setsubun</a>. O demônio dessa noite continua no <a href="/artigos/oni-os-demonios-do-folclore-japones">oni</a>. A corda de Ano-Novo está na <a href="/artigos/o-que-e-shimenawa">shimenawa</a>. O marco de pinho e bambu está no <a href="/artigos/kadomatsu">kadomatsu</a>. A sétima noite está no <a href="/artigos/tanabata">Tanabata</a>. A flor está em <a href="/artigos/sakura-e-hanami">sakura e hanami</a>.',
+      'A visão geral da palavra está em <a href="/artigos/matsuri">matsuri</a>. A soja do Setsubun tem matéria própria, em <a href="/artigos/setsubun">Setsubun</a>. O demônio dessa noite continua no <a href="/artigos/oni-os-demonios-do-folclore-japones">oni</a>. A corda de Ano-Novo está na <a href="/artigos/o-que-e-shimenawa">shimenawa</a>. O marco de pinho e bambu está no <a href="/artigos/kadomatsu">kadomatsu</a>. A sétima noite está no <a href="/artigos/tanabata">Tanabata</a>. A flor está em <a href="/artigos/sakura-e-hanami">sakura e hanami</a>. O período de agosto está no <a href="/artigos/obon">Obon</a>.',
     ],
   },
   {
@@ -196,7 +196,7 @@ export const categories: Category[] = [
       'Costume é o que se repete sem precisar de lenda para existir. Lavar-se antes da água quente. Tirar o sapato no degrau certo. Comer o arroz com a mão quando o arroz foi feito para isso. Esta seção guarda esses gestos, com a variação que cada casa publica na porta.',
     follow: [
       'A regra de um banho não é a regra do país inteiro. Quando a placa muda, a matéria diz que muda.',
-      'O texto que abre a seção é o <a href="/artigos/onsen">onsen</a>: como entrar na fonte termal sem tratar o tanque como piscina. A tigela de pó está em <a href="/artigos/cha-matcha">chá e matcha</a>. A véspera da primavera está no <a href="/artigos/setsubun">Setsubun</a>. O papel no bambu está no <a href="/artigos/tanabata">Tanabata</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>.',
+      'O texto que abre a seção é o <a href="/artigos/onsen">onsen</a>: como entrar na fonte termal sem tratar o tanque como piscina. A tigela de pó está em <a href="/artigos/cha-matcha">chá e matcha</a>. A véspera da primavera está no <a href="/artigos/setsubun">Setsubun</a>. O papel no bambu está no <a href="/artigos/tanabata">Tanabata</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>. O pano de embrulho está no <a href="/artigos/furoshiki">furoshiki</a>.',
     ],
   },
   {
@@ -226,7 +226,7 @@ export const categories: Category[] = [
       'Receita, aqui, não é lista solta de ingredientes. É o prato com a história que cabe nele, o que entra na panela e o gesto da mão. Quando uma casa, um ministério ou uma cozinha publicada dá tempo e medida, a matéria usa esses números e diz de onde vieram.',
     follow: [
       'O que não tem fonte não vira “dez minutos” nem caloria. Adaptação no Brasil aparece quando o grão, o peixe ou o molho daqui muda o resultado.',
-      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>. A chapa de Osaka é o <a href="/artigos/okonomiyaki">okonomiyaki</a>. A bolinha de polvo está no <a href="/artigos/takoyaki">takoyaki</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>. A tigela de carne está no <a href="/artigos/gyudon">gyūdon</a>. O lombo empanado está no <a href="/artigos/tonkatsu">tonkatsu</a>. O espeto da ficha está no <a href="/artigos/yakitori">yakitori</a>.',
+      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>. A chapa de Osaka é o <a href="/artigos/okonomiyaki">okonomiyaki</a>. A bolinha de polvo está no <a href="/artigos/takoyaki">takoyaki</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>. A tigela de carne está no <a href="/artigos/gyudon">gyūdon</a>. O lombo empanado está no <a href="/artigos/tonkatsu">tonkatsu</a>. O espeto da ficha está no <a href="/artigos/yakitori">yakitori</a>. O curry da ficha está no <a href="/artigos/kare-raisu">kare raisu</a>. O dumpling da ficha está no <a href="/artigos/gyoza">gyoza</a>.',
     ],
   },
 ];
