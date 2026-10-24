@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
-coverAlt: "Marca provisória em papel, com o título Emma-ō e um fio dourado."
+coverAlt: "Pintura em sumi-e de Enma sentado num trono, de robe escura com faixas vermelhas, entre nuvens de tinta."
 faq:
   - q: "Enma-ō e Enmaten são o mesmo rolo?"
     a: "Não. O rolo de Nara chama o juiz de Enra-ō e, entre parênteses, de Enma-ō, e faz parte de um conjunto de dez reis. O rolo de Quioto chama a figura de Enmaten, um dos doze devas, e a legenda diz que ali ela guarda o sul. As medidas, o século e o museu também são outros."

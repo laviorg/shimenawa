@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Yakitori e um fio dourado."
+coverAlt: "Pintura em sumi-e de espetos numa grelha de carvão, com tigela de molho e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha?"
     a: "A ficha da Kikkoman é para duas pessoas: uma coxa de frango, 280 gramas, um negi, sal um pouco, óleo um pouco, e o molho com shoyu e mirin da marca, uma colher e meia de sopa de cada, mais uma colher de sopa de açúcar. A nota diz que os ingredientes são para 5 a 6 espetos. A nutrição é por pessoa. A ficha não reparte os 280 gramas."

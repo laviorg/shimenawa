@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória em papel, com o título Nikko Toshogu e um fio dourado."
+coverAlt: "Pintura em sumi-e do portão vermelho de Nikkō, com telhado em camadas, cedros e lanternas de pedra."
 faq:
   - q: "A que horas o recinto fecha?"
     a: "A página de horário do santuário imprime 9h às 17h de 1 de abril a 31 de outubro, e 9h às 16h de 1 de novembro a 31 de março. A recepção acaba 30 minutos antes do fechamento, nas duas épocas. O guia de áudio tem outro relógio, impresso à parte: até as 16h de abril a outubro, e até as 15h de novembro a março."

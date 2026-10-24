@@ -264,4 +264,4 @@ Cinquenta e três matérias, assinadas por Nicholas Nishimura. As mais novas fic
 - `/artigos/kadomatsu`
 - `/artigos/yakitori`
 
-As capas até o tonkatsu são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. As cinco mais novas, Emma-ō, Nikkō Tōshō-gū, Okinawa, kadomatsu e yakitori, ainda usam marca provisória em papel: fundo creme, fio dourado e a linha “marca provisória”. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

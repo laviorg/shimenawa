@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - simbolos
   - festivais
-coverAlt: "Marca provisória em papel, com o título Kadomatsu e um fio dourado."
+coverAlt: "Pintura em sumi-e de um kadomatsu com três bambus, pinheiro e ameixeira, à porta com shimenawa."
 faq:
   - q: "Os três bambus têm alturas diferentes?"
     a: "Na entrevista de Ogawa Naoyuki, sim: o kadomatsu é em geral três hastes de bambu de comprimentos diferentes, rodeadas de pinheiro. Na página da Associação de Santuários de Tóquio, a forma comum é três bambus rodeados de pinheiro e atados com corda grossa, sem a frase das alturas. Shintani Takanori fala do corte de ramos de pinheiro, não dos três bambus."

@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória em papel, com o título Okinawa e um fio dourado."
+coverAlt: "Pintura em sumi-e de uma costa com pinheiros, palmeiras e um torii vermelho sobre a rocha, diante do mar."
 faq:
   - q: "Quando a página diz que o castelo fica pronto?"
     a: "A página da prefeitura diz que o incêndio foi em 2019 e que a visita acompanha a reconstrução até a conclusão em 2026. A página de Naha, no trecho do castelo, diz que a reconstrução está marcada para 2025 e que dá para ver e ouvir a obra. As duas frases ficam. Esta matéria não escolhe um ano."
