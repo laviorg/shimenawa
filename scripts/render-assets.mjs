@@ -61,15 +61,22 @@ function placed(mark, x, y, scale, fill) {
 const wordmark = readMark('../src/assets/brand/wordmark.svg');
 const monogram = readMark('../src/assets/brand/monogram-s.svg');
 
+const ogWidth = 1200;
+const ogCanvas = 630;
 const ogScale = 1020 / wordmark.width;
 const ogHeight = wordmark.height * ogScale;
-const ogY = (675 - ogHeight) / 2 - 18;
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-  <rect width="1200" height="675" fill="${CREAM}"/>
+const ogY = (ogCanvas - ogHeight) / 2 - 16;
+const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${ogWidth}" height="${ogCanvas}" viewBox="0 0 ${ogWidth} ${ogCanvas}">
+  <rect width="${ogWidth}" height="${ogCanvas}" fill="${CREAM}"/>
   ${placed(wordmark, 90, ogY, ogScale, INK)}
-  <rect x="570" y="${ogY + ogHeight + 26}" width="60" height="3" fill="${GOLD}"/>
+  <rect x="570" y="${ogY + ogHeight + 22}" width="60" height="3" fill="${GOLD}"/>
 </svg>`;
-writeFileSync(new URL('default.png', ogDir), png(og, 1200));
+const ogPng = png(og, ogWidth);
+const ogMeta = await sharp(ogPng).metadata();
+if (ogMeta.width !== 1200 || ogMeta.height !== 630) {
+  throw new Error(`OG padrão saiu ${ogMeta.width}x${ogMeta.height}, esperado 1200x630.`);
+}
+writeFileSync(new URL('default.png', ogDir), ogPng);
 
 const logoWidth = 1200;
 const logoHeight = 180;
@@ -89,6 +96,15 @@ const squareSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${square}" hei
 </svg>`;
 writeFileSync(new URL('../public/logo-512.png', import.meta.url), png(squareSvg, square));
 
+const mark192 = 192;
+const mark192Scale = (mark192 * 0.9) / wordmark.width;
+const mark192H = wordmark.height * mark192Scale;
+const mark192Svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${mark192}" height="${mark192}" viewBox="0 0 ${mark192} ${mark192}">
+  <rect width="${mark192}" height="${mark192}" fill="${CREAM}"/>
+  ${placed(wordmark, (mark192 - wordmark.width * mark192Scale) / 2, (mark192 - mark192H) / 2, mark192Scale, INK)}
+</svg>`;
+writeFileSync(new URL('../public/logo-192.png', import.meta.url), png(mark192Svg, mark192));
+
 const touch = 180;
 const touchScale = touch / monogram.width;
 const touchSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${touch}" height="${touch}" viewBox="0 0 ${touch} ${touch}">
@@ -97,12 +113,44 @@ const touchSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${touch}" heigh
 </svg>`;
 writeFileSync(new URL('../public/apple-touch-icon.png', import.meta.url), png(touchSvg, touch));
 
-const icon = 32;
-const iconScale = icon / monogram.width;
-const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${icon}" height="${icon}" viewBox="0 0 ${icon} ${icon}">
-  <rect width="${icon}" height="${icon}" fill="${CREAM}"/>
-  ${placed(monogram, 0, 0, iconScale, INK)}
-</svg>`;
-writeFileSync(new URL('../public/favicon.ico', import.meta.url), png(iconSvg, icon));
+function icoFromPngs(pngs) {
+  const count = pngs.length;
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(count, 4);
+  const directory = Buffer.alloc(16 * count);
+  let offset = 6 + 16 * count;
+  const parts = [header, directory];
+  pngs.forEach((image, index) => {
+    const entry = index * 16;
+    directory.writeUInt8(image.size >= 256 ? 0 : image.size, entry);
+    directory.writeUInt8(image.size >= 256 ? 0 : image.size, entry + 1);
+    directory.writeUInt8(0, entry + 2);
+    directory.writeUInt8(0, entry + 3);
+    directory.writeUInt16LE(1, entry + 4);
+    directory.writeUInt16LE(32, entry + 6);
+    directory.writeUInt32LE(image.buffer.length, entry + 8);
+    directory.writeUInt32LE(offset, entry + 12);
+    offset += image.buffer.length;
+    parts.push(image.buffer);
+  });
+  return Buffer.concat(parts);
+}
+
+const iconSizes = [16, 32, 48];
+const iconPngs = iconSizes.map((size) => {
+  const scale = size / monogram.width;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <rect width="${size}" height="${size}" fill="${CREAM}"/>
+    ${placed(monogram, 0, 0, scale, INK)}
+  </svg>`;
+  return { size, buffer: Buffer.from(png(svg, size)) };
+});
+const ico = icoFromPngs(iconPngs);
+if (ico.readUInt16LE(0) !== 0 || ico.readUInt16LE(2) !== 1) {
+  throw new Error('favicon.ico não saiu no formato ICO.');
+}
+writeFileSync(new URL('../public/favicon.ico', import.meta.url), ico);
 
 console.log(`capas: ${coverFiles.length}`);

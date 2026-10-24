@@ -50,6 +50,7 @@ const crumbs = [
 ];
 const toc = [
   ...headings.filter((heading) => heading.depth === 2),
+  { depth: 2, slug: 'fontes', text: 'Fontes' },
   { depth: 2, slug: 'perguntas-frequentes', text: 'Perguntas frequentes' },
   { depth: 2, slug: 'materias-relacionadas', text: 'Matérias relacionadas' },
 ];
@@ -79,6 +80,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
       updatedAt: article.data.updatedAt,
       categoryName: category.name,
       coverPath: `/og/${article.id}.jpg`,
+      sources: article.data.sources,
     }),
     faqSchema(article.data.faq),
   ]}
@@ -109,7 +111,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
               <>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Atualizado <time datetime={isoDate(article.data.updatedAt)}>{formatDotDate(article.data.updatedAt)}</time>
+                  Atualizado em <time datetime={isoDate(article.data.updatedAt)}>{formatDotDate(article.data.updatedAt)}</time>
                 </span>
               </>
             )
@@ -143,6 +145,18 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
       </script>
       <div class="prose">
         <Content />
+        <section id="fontes">
+          <h2>Fontes</h2>
+          <ul>
+            {article.data.sources.map((source) => (
+              <li>
+                <a href={source.url}>{source.work}</a>
+                {`, ${source.author}`}
+                {source.year ? `, ${source.year}` : ''}.
+              </li>
+            ))}
+          </ul>
+        </section>
         <section class="faq" id="perguntas-frequentes">
           <h2>Perguntas frequentes</h2>
           {article.data.faq.map((item) => (

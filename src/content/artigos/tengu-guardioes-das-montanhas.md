@@ -3,7 +3,7 @@ title: "Tengu: guardiões e orgulho das montanhas"
 description: "Tengu são criaturas das montanhas do Japão. Corvo, nariz longo, leque, yamabushi e a lenda de Yoshitsune no monte Kurama."
 teaser: "O guardião da montanha, entre o corvo e o monge."
 publishedAt: 2026-10-12
-updatedAt: 2026-10-18
+updatedAt: 2026-10-24
 categories:
   - yokai
   - mitologia-e-kami
@@ -22,6 +22,15 @@ related:
   - kitsune-a-raposa-do-japao
   - oni-os-demonios-do-folclore-japones
   - amaterasu-mitologia-xintoista
+sources:
+  - work: "Gazu Hyakki Yagyō"
+    author: "Toriyama Sekien"
+    year: 1776
+    url: "https://www.ndl.go.jp/en/imagebank/column/sekienyokai"
+    person: true
+  - work: "Kurama-dera"
+    author: "Kurama-dera"
+    url: "https://www.kuramadera.or.jp/"
 draft: false
 ---
 
@@ -45,7 +54,7 @@ Hanakata tengu, o tengu de nariz alto, e karasu-tengu, o de bico, podem aparecer
 
 ## Yamabushi, leque e montanha
 
-O traje do daitengu copia o do yamabushi, o asceta do shugendō, prática que mistura montanha, esoterismo budista e elementos do xintoísmo. Gorro pequeno, pompons, vestes que permitem subir. O tengu vestido assim não é um yamabushi de verdade. É a imagem do poder da montanha usando a roupa de quem se dedica a ela.
+O traje do daitengu copia o do yamabushi, o asceta do shugendō, prática que mistura montanha, esoterismo budista e elementos do [xintoísmo](/artigos/amaterasu-mitologia-xintoista). Gorro pequeno, pompons, vestes que permitem subir. O tengu vestido assim não é um yamabushi de verdade. É a imagem do poder da montanha usando a roupa de quem se dedica a ela.
 
 O objeto que completa a mão é o hauchiwa, o leque de penas. Com ele, dizem os contos, o tengu levanta vento, encolhe ou estica o próprio nariz em algumas piadas de palco, e conduz ilusões. O leque é insígnia. Sem ele, a máscara ainda se reconhece. Com ele, a figura está armada.
 
@@ -71,7 +80,7 @@ Tomar a história como crônica do século XII é o erro. Tomá-la como nada, ta
 
 Templos budistas tiveram uma relação longa e tensa com os tengu. Textos medievais culpam bandos de tengu por incêndios, por quedas de vocação, por monges que se perdem no orgulho da própria santidade. O tengu, nessa chave, é o castigo de quem estudou para se exibir. Ao mesmo tempo, figuras de tengu passam a guardar portões, a proteger recintos, a receber culto local em certos montes. O que era praga vira sentinela.
 
-Essa passagem não é um decreto com data. É uma tendência que se vê comparando séculos de imagem. O processo lembra o que acontece com outros seres perigosos: quando a comunidade não consegue expulsá-los da paisagem, ela lhes dá um posto. O [oni](/artigos/oni-os-demonios-do-folclore-japones) também acaba entalhado na viga, assustando males piores. O tengu acaba no caminho do templo, assustando quem sobe sem medida.
+Essa passagem não é um decreto com data. É uma tendência que se vê comparando séculos de imagem. O processo lembra o que acontece com outros seres perigosos: quando a comunidade não consegue expulsá-los da paisagem, ela lhes dá um posto. O oni também acaba entalhado na viga, assustando males piores. O [kappa](/artigos/kappa-o-yokai-dos-rios) fica com o rio. A [yuki-onna](/artigos/yuki-onna-a-mulher-da-neve) fica com a neve. O tengu acaba no caminho do templo, assustando quem sobe sem medida.
 
 Hoje, máscaras de tengu saem em procissões, viram escultura de onsen e enfeitam fachadas de restaurante de montanha. O nariz vende. A venda não apaga o posto antigo. Quem sobe Kurama ainda atravessa um bosque que a lenda ocupou antes do souvenir. O souvenir é o que se leva. O bosque continua sendo o argumento.
 
@@ -88,9 +97,3 @@ Quem pratica artes marciais e ouve a história de Yoshitsune pode usá-la como m
 Um guia rápido demais diria: tengu, goblin japonês de nariz grande. A palavra goblin importa um recorte europeu e devolve um brinquedo. O tengu não é um duende de jardim. É um modo de a montanha responder ao orgulho, um papel de teatro, um mestre lendário, um bico de corvo e um leque. Qualquer frase que escolha só um desses itens mente por omissão curta.
 
 Na hora de desenhar, a escolha pode ser consciente. Nariz e leque citam o nō e o festival. Bico cita a fase corvo. Os dois juntos citam a hierarquia da gravura. Nenhum deles precisa de nove poderes inventados para um jogo, embora jogos existam e tenham as suas regras. O que o leitor de folclore pede é só que a regra do jogo não seja apresentada como etnografia.
-
-## Nomes, lugares e fontes
-
-O kanji 天狗 documenta a viagem da palavra desde o cão celeste chinês até o ser japonês. A distinção entre karasu-tengu e daitengu está nas gravuras e nos estudos de yokai do período Edo em diante. Kurama-dera, ao norte de Quioto, é o lugar onde a lenda de Sōjōbō e Yoshitsune se visita a pé. A expressão cotidiana que compara o vaidoso ao tengu continua compreensível sem nota de rodapé.
-
-O nariz é longo para ser visto de longe. A lição também. Quem sobe achando que a montanha cabe no bolso encontra, no mínimo, a mesma árvore duas vezes. Na conta antiga, isso já era o tengu passando.

@@ -3,7 +3,7 @@ title: "Kappa: o yokai dos rios e a tigela na cabeça"
 description: "O kappa é o yokai das águas do Japão. Entenda a tigela na cabeça, o pepino, a mesura e por que a lenda muda de rio para rio."
 teaser: "O yokai do rio, com uma tigela de água na cabeça."
 publishedAt: 2026-10-16
-updatedAt: 2026-10-20
+updatedAt: 2026-10-24
 categories:
   - yokai
   - lendas
@@ -21,10 +21,21 @@ related:
   - oni-os-demonios-do-folclore-japones
   - yuki-onna-a-mulher-da-neve
   - tengu-guardioes-das-montanhas
+sources:
+  - work: "Tōno Monogatari"
+    author: "Yanagita Kunio"
+    year: 1910
+    url: "https://www.aozora.gr.jp/cards/001566/card52504.html"
+    person: true
+  - work: "Gazu Hyakki Yagyō"
+    author: "Toriyama Sekien"
+    year: 1776
+    url: "https://www.ndl.go.jp/en/imagebank/column/sekienyokai"
+    person: true
 draft: false
 ---
 
-O kappa mora na água doce e na conversa de quem cresceu perto dela. É baixo, esverdeado ou amarelado nas estampas modernas, com algo de tartaruga no casco e de criança no tamanho. No alto da cabeça há uma tigela, ou antes uma depressão, cheia de água. Se essa água entorna, o ser enfraquece. Se o rio está sem cuidado, o kappa puxa gente para o fundo. Entre o aviso às crianças e a placa cômica na margem, cabe um yokai inteiro.
+O kappa mora na água doce e na conversa de quem cresceu perto dela. É baixo, esverdeado ou amarelado nas estampas modernas, com algo de tartaruga no casco e de criança no tamanho. No alto da cabeça há uma tigela, ou antes uma depressão, cheia de água. Se essa água entorna, o ser enfraquece. Se o rio está sem cuidado, o kappa puxa gente para o fundo. Entre o aviso às crianças e a placa cômica na margem, cabe um [yokai](/categorias/yokai) inteiro.
 
 <figure class="term">
   <p class="kanji" lang="ja">河童</p>
@@ -32,7 +43,7 @@ O kappa mora na água doce e na conversa de quem cresceu perto dela. É baixo, e
   <figcaption>Ser das águas. O kanji junta rio e criança. Outros nomes locais são tão importantes quanto este.</figcaption>
 </figure>
 
-Kappa é o nome que viajou. Em muitas províncias o mesmo tipo de história usa kawatarō, komahiki, ou palavras que não saíram daquela margem. Tratar “o kappa” como um personagem único, com uma biografia, é um hábito de enciclopédia. O folclore funciona por família de relatos. Esta matéria segue a família, e aponta onde ela encontra o [oni](/artigos/oni-os-demonios-do-folclore-japones), a [yuki-onna](/artigos/yuki-onna-a-mulher-da-neve) e o [tengu](/artigos/tengu-guardioes-das-montanhas): todos ocupam uma paisagem e ensinam um limite.
+Kappa é o nome que viajou. Em muitas províncias o mesmo tipo de história usa kawatarō, komahiki, ou palavras que não saíram daquela margem. Tratar “o kappa” como um personagem único, com uma biografia, é um hábito de enciclopédia. O folclore funciona por família de relatos. Esta matéria segue a família, e aponta onde ela encontra o [oni](/artigos/oni-os-demonios-do-folclore-japones), a [yuki-onna](/artigos/yuki-onna-a-mulher-da-neve), o [tengu](/artigos/tengu-guardioes-das-montanhas) e a [kitsune](/artigos/kitsune-a-raposa-do-japao): todos ocupam uma paisagem e ensinam um limite.
 
 ## O corpo que a estampa fixou
 
@@ -68,7 +79,7 @@ O mesmo vale para o shirikodama, a esfera mítica que alguns contos colocam dent
 
 ## Região, nome e caráter
 
-Há kappas quase domésticos, que ajudam a família se alimentados, e kappas que não negociam. Há lugares em que o ser é tratado com festa, placa e boneco, porque a cidade decidiu viver de um conto que antes servia para afastar do rio. Tōno, em Iwate, ficou conhecida pelos registros de folclore coletados no início do século XX, inclusive relatos de kappa. Outras cidades, de Kyūshū a Tōhoku, têm as suas estátuas e os seus avisos.
+Há kappas quase domésticos, que ajudam a família se alimentados, e kappas que não negociam. Há lugares em que o ser é tratado com festa, placa e boneco, porque a cidade decidiu viver de um conto que antes servia para afastar do rio. Tōno, em Iwate, ficou conhecida pelos registros que Yanagita Kunio publicou em 1910. Os relatos 55 a 59 falam do ser da água sob o nome 川童, não como a ficha única do kappa moderno. Outras cidades, de Kyūshū a Tōhoku, têm as suas estátuas e os seus avisos.
 
 O caráter muda com a água. Um rio bravo produz um conto mais duro. Um canal urbano, já domado, produz o kappa de vitrine. Nenhum dos dois é o “original” puro. Os dois são usos.
 
@@ -85,9 +96,3 @@ Todos podem ser cômicos numa gravura e graves num velório. A gravura de Edo go
 Não há rito obrigatório para quem lê sobre kappa longe do Japão. Há um jeito de não achatar o conto. Se a margem é de um rio real, o aviso continua valendo sem yokai: água doce mata por descuidos banais. Se a estátua é de um parque japonês, ela é patrimônio local, não brinquedo de escalar. Se a história vai para um livro ou um jogo, o mínimo é não apresentar como “a lenda oficial” um mascote de manual.
 
 E se alguém, por afeto pelo folclore, quiser deixar um pepino imaginário na leitura, que deixe também o nome da região de onde o conto veio. Kappa sem rio é só um desenho verde. Com rio, é uma maneira de a água ter rosto.
-
-## Nomes, lugares e fontes
-
-Os kanji 河童 e a sara aparecem nas explicações correntes do folclore e nas estátuas públicas. Os nomes locais estão nas coletâneas de cada província. Os registros de Tōno, reunidos por Kunio Yanagita no começo do século XX, são uma porta de entrada famosa, não a única. O kappa-maki é um fato de cozinha contemporânea que conserva a palavra.
-
-Entre a tigela cheia e a tigela entornada, o conto inteiro se decide. Água na cabeça, força. Reverência, perda. Pepino, trégua. Rio, respeito. O resto é variação, e a variação é o próprio mapa.

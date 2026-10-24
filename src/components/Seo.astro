@@ -1,5 +1,5 @@
 ---
-import { absoluteUrl, jsonLd, site } from '../lib/site';
+import { absoluteUrl, canonicalPath, jsonLd, site } from '../lib/site';
 
 interface Props {
   title: string;
@@ -14,6 +14,7 @@ interface Props {
   updatedAt?: string;
   schemas?: unknown[];
   noindex?: boolean;
+  canonical?: boolean;
 }
 
 const {
@@ -23,15 +24,16 @@ const {
   image = '/og/default.png',
   imageAlt,
   imageWidth = 1200,
-  imageHeight = 675,
+  imageHeight = 630,
   type = 'website',
   publishedAt,
   updatedAt,
   schemas = [],
   noindex = false,
+  canonical: canonicalEnabled = true,
 } = Astro.props;
 
-const canonical = absoluteUrl(path);
+const canonical = absoluteUrl(canonicalPath(path));
 const imageUrl = absoluteUrl(image);
 const graph = [ ...schemas ];
 const payload = {
@@ -42,8 +44,8 @@ const payload = {
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-<link rel="alternate" hreflang="pt-BR" href={canonical} />
+{canonicalEnabled && <link rel="canonical" href={canonical} />}
+{canonicalEnabled && <link rel="alternate" hreflang="pt-BR" href={canonical} />}
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 <meta name="author" content={site.author} />
 <meta name="theme-color" content="#F7F6F3" />
@@ -52,7 +54,7 @@ const payload = {
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{canonicalEnabled && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content={String(imageWidth)} />
 <meta property="og:image:height" content={String(imageHeight)} />

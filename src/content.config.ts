@@ -26,6 +26,18 @@ const artigos = defineCollection({
       )
       .min(3),
     related: z.array(z.string()).min(2),
+    sources: z
+      .array(
+        z.object({
+          work: z.string().min(2),
+          author: z.string().min(2),
+          year: z.number().int().min(700).max(2026).optional(),
+          url: z.string().url(),
+          person: z.boolean().default(false),
+        }),
+      )
+      .min(1)
+      .max(8),
     draft: z.boolean().default(false),
   }),
 });

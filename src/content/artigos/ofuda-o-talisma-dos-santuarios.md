@@ -3,7 +3,7 @@ title: "Ofuda: o talismã de papel dos santuários"
 description: "Ofuda é o talismã de papel ou madeira do santuário xintoísta. Veja a diferença para o omamori, o kamidana, o Jingū taima e a troca do ano."
 teaser: "O talismã de papel que fica junto aos kami."
 publishedAt: 2026-09-15
-updatedAt: 2026-10-06
+updatedAt: 2026-10-24
 categories:
   - talismas-e-amuletos
   - mitologia-e-kami
@@ -21,6 +21,16 @@ related:
   - omamori-tipos-e-significado
   - o-que-e-shimenawa
   - amaterasu-mitologia-xintoista
+sources:
+  - work: "お神札、お守り"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/omairi/omamori/"
+  - work: "お神札のまつり方"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/omatsuri/ofuda/"
+  - work: "Ise no Jingū"
+    author: "Kokugakuin University"
+    url: "https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3747"
 draft: false
 ---
 
@@ -32,7 +42,7 @@ O ofuda é o talismã que fica. Enquanto o omamori cabe na bolsa e acompanha a p
   <figcaption>Talismã de santuário, em papel ou madeira, para ficar num lugar fixo da casa.</figcaption>
 </figure>
 
-Para não misturar os objetos do balcão, esta matéria conversa o tempo todo com o [omamori](/artigos/omamori-tipos-e-significado), com a [shimenawa](/artigos/o-que-e-shimenawa) que marca o santuário de onde o papel saiu, e com [Amaterasu](/artigos/amaterasu-mitologia-xintoista), porque o ofuda mais distribuído do país está ligado a ela.
+Para não misturar os objetos do balcão, esta matéria conversa o tempo todo com o [omamori](/artigos/omamori-tipos-e-significado), com a [shimenawa](/artigos/o-que-e-shimenawa) que marca o santuário de onde o papel saiu, depois do [torii](/artigos/torii-o-portao-sagrado), e com [Amaterasu](/artigos/amaterasu-mitologia-xintoista), porque o ofuda mais distribuído do país está ligado a ela.
 
 ## O que está escrito
 
@@ -44,7 +54,7 @@ O ofuda não é um contrato com letra miúda que o comprador precise decifrar so
 
 ## Kamidana, a prateleira
 
-O kamidana é a prateleira dos kami dentro de casa. Pode ser um conjunto de madeira comprado pronto ou uma tábua simples, alta, limpa, longe do banheiro e de lugares de descuido. No centro, muitas famílias colocam o ofuda de Ise. Ao lado, ofuda de santuários de devoção particular: o da cidade natal, o ujigami do bairro, o de um lugar que acolheu a família num ano difícil.
+O kamidana é a prateleira dos kami dentro de casa. Pode ser um conjunto de madeira comprado pronto ou uma tábua simples, alta, limpa, longe do banheiro e de lugares de descuido. No centro, muitas famílias colocam o ofuda de Ise, o Jingū taima. A Jinja Honchō indica, na prateleira de três nichos, o taima no meio, o ofuda do ujigami à direita de quem olha e o de outro santuário à esquerda. Ao lado cabem também o da cidade natal e o de um lugar que acolheu a família num ano difícil.
 
 <figure class="term">
   <p class="kanji" lang="ja">神棚</p>
@@ -84,7 +94,7 @@ Os três objetos marcam proteção em escalas diferentes. A shimenawa fica no sa
 
 Confundir os nomes na hora da compra é comum para quem visita pela primeira vez. A pergunta útil no balcão é: este é para a casa ou para levar comigo? A resposta organiza o resto. Preço, tamanho e cor são secundários. O lugar de destino é que define o objeto.
 
-Engimono como o daruma e o maneki-neko podem morar na mesma casa e não ocupam o centro do kamidana. Se tudo vira “amuleto” numa prateleira só, o ofuda perde o ponto alto e limpo de que depende. Categoria também é uma forma de respeito.
+Engimono como o [daruma](/artigos/daruma-significado-e-tradicao) e o [maneki-neko](/artigos/maneki-neko-o-gato-da-sorte) podem morar na mesma casa e não ocupam o centro do kamidana. Se tudo vira “amuleto” numa prateleira só, o ofuda perde o ponto alto e limpo de que depende. Categoria também é uma forma de respeito.
 
 ## Casa pequena, crença sem pressa
 
@@ -97,9 +107,3 @@ Morar fora do Japão acrescenta uma dificuldade prática: a devolução. Um ofud
 Visitantes fotografam o balcão de ofuda como quem fotografa uma papelaria bonita. Parte dessa papelaria é bonita mesmo. O selo vermelho, a caligrafia, o envelope. A foto da fachada não é o problema. O problema é abrir um ofuda alheio, ou o próprio se ele veio lacrado, para “mostrar o kanji”. O kanji já está onde deve, do lado de quem o escreveu. Do lado de quem recebe, o gesto é outro: colocar alto, trocar no prazo, não acumular.
 
 Quem estuda xintoísmo por livro e nunca viu um kamidana ganha, com o ofuda, a escala doméstica que o mito não entrega. Amaterasu na caverna é uma cena. Amaterasu no papel da prateleira é um ano de casa. As duas cabem no mesmo verbete só se as duas forem nomeadas.
-
-## Nomes, lugares e fontes
-
-Ofuda, お札, é o nome corrente do talismã fixo de santuário. Kamidana, 神棚, é a prateleira. Jingū taima, 神宮大麻, é o ofuda de Ise, distribuído em rede. O hábito da troca anual e da queima é prática de santuário, visível no calendário de fim de ano, não um detalhe de romance. Templos budistas têm os seus papéis, com outros nomes e outro lugar na casa.
-
-O papel é pequeno de propósito. Ele não precisa ocupar a parede inteira para dizer que aquela casa tem um ponto voltado para o santuário. Precisa de altura, de prazo e de não ser confundido com o saquinho que vai no bolso.

@@ -3,7 +3,7 @@ title: "Omamori: tipos, significado e como usar"
 description: "O que é um omamori, quais tipos existem, por que o saquinho não se abre e como devolver o amuleto ao santuário."
 teaser: "O amuleto do santuário que não se deve abrir."
 publishedAt: 2026-09-22
-updatedAt: 2026-10-11
+updatedAt: 2026-10-24
 categories:
   - talismas-e-amuletos
   - cultura
@@ -12,7 +12,7 @@ faq:
   - q: "O que é um omamori?"
     a: "É um amuleto pessoal vendido em santuários xintoístas e templos budistas do Japão. Em geral vem num saquinho de brocado e pede proteção para um aspecto da vida, como estudo, viagem, saúde ou trabalho."
   - q: "Posso abrir o omamori?"
-    a: "O costume é não abrir. O saquinho protege o que foi consagrado lá dentro, quase sempre uma tabuleta ou um papel com o nome da instituição. Abrir desfaz o cuidado com que ele foi fechado."
+    a: "O costume é não abrir. O folheto da Jinja Honchō diz que a maior parte dos saquinhos guarda uma tabuleta de madeira consagrada, e que não se deve abrir nem olhar dentro. Abrir desfaz o cuidado com que ele foi fechado."
   - q: "Omamori e ofuda são a mesma coisa?"
     a: "Não. O omamori é portátil e pessoal. O ofuda fica em casa, em geral no kamidana ou num ponto fixo. Os dois vêm de santuário ou templo e os dois se renovam, mas o lugar de cada um é diferente."
   - q: "O que faço com o omamori velho?"
@@ -21,6 +21,19 @@ related:
   - ofuda-o-talisma-dos-santuarios
   - daruma-significado-e-tradicao
   - maneki-neko-o-gato-da-sorte
+sources:
+  - work: "Jinja"
+    author: "Jinja Honchō"
+    url: "https://jinjahoncho.or.jp/en/assets/pdf/pamphlet/jinja_EN.pdf"
+  - work: "お神札、お守り"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/omairi/omamori/"
+  - work: "お神札のまつり方"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/omatsuri/ofuda/"
+  - work: "Entering a Jinja"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/en/at-a-jinja/entering/"
 draft: false
 ---
 
@@ -68,7 +81,7 @@ Kenko, 健康, é o pedido amplo de saúde. Byōki heiyu, 病気平癒, pede a m
 
 ### Encontros e laços
 
-Enmusubi, 縁結び, é dos mais procurados por visitantes. A palavra fala em laços: amor, casamento, mas também encontros que mudam o rumo de uma vida, parcerias, reconciliações. Reduzir enmusubi a “amuleto de namoro” perde metade do campo. Muitos santuários de Inari, de deidades locais e templos específicos ficaram conhecidos por esse pedido.
+Enmusubi, 縁結び, é dos mais procurados por visitantes. A palavra fala em laços: amor, casamento, mas também encontros que mudam o rumo de uma vida, parcerias, reconciliações. Reduzir enmusubi a “amuleto de namoro” perde metade do campo. Muitos santuários de [Inari](/artigos/kitsune-a-raposa-do-japao), de deidades locais e templos específicos ficaram conhecidos por esse pedido.
 
 ### Trabalho, dinheiro e azar
 
@@ -84,7 +97,7 @@ Santuários grandes organizam filas, catálogos em inglês e máquinas de venda.
 
 ## Quanto tempo ele vale
 
-O ciclo mais citado é o de um ano. Compra-se no hatsumōde, a primeira visita do ano, ou quando o pedido começa, e devolve-se quando o período acaba. Há amuletos de prazo mais curto, ligados a uma prova com data, e há quem mantenha o mesmo por mais tempo se o santuário assim orienta. Na dúvida, vale a indicação do lugar que vendeu.
+O ciclo mais citado é o de um ano. A Jinja Honchō recomenda receber um novo no fim do ano e devolver o antigo para a queima. A mesma página diz que manter o omamori até o pedido se cumprir também é aceitável. Há ainda amuletos de prazo mais curto, ligados a uma prova com data. Na dúvida, vale a indicação do lugar que entregou.
 
 A devolução tem nome. Levar o amuleto de volta é osame, de osameru, recolher, entregar. Muitos santuários mantêm uma caixa ou um balcão só para amuletos usados. O que foi devolvido segue para o otakiage, a queima ritual, em geral uma vez por ano. O fogo não é castigo do objeto. É o encerramento limpo de algo que cumpriu a função e não deve ser rasgado no lixo.
 
@@ -100,7 +113,7 @@ Animais de estimação têm amuletos próprios em alguns santuários, assim como
 
 ## O que não confundir
 
-O [ofuda](/artigos/ofuda-o-talisma-dos-santuarios) protege a casa e fica parado. O omamori protege a pessoa e anda. O daruma é uma boneca de voto, com olhos para pintar, e não sai de um saquinho de brocado. O maneki-neko é um gato de convite, hoje espalhado pelo comércio, com outra história. A [shimenawa](/artigos/o-que-e-shimenawa) nem se carrega: ela marca o lugar.
+O ofuda protege a casa e fica parado. O omamori protege a pessoa e anda. O daruma é uma boneca de voto, com olhos para pintar, e não sai de um saquinho de brocado. O maneki-neko é um gato de convite, hoje espalhado pelo comércio, com outra história. A [shimenawa](/artigos/o-que-e-shimenawa) nem se carrega: ela marca o lugar.
 
 Chamar tudo de “amuleto japonês” serve para uma busca, não para uma compra. Na hora de escolher, o nome na etiqueta e o balcão importam mais do que a cor da moda.
 
@@ -111,9 +124,3 @@ Há ainda o engimono, categoria mais larga de objetos de sorte, que pode incluir
 Se há um pedido claro, esse pedido escolhe o tipo. Se a visita é a um santuário específico, o amuleto daquele lugar tem mais sentido do que um genérico de aeroporto. Se a pessoa não segue a religião e ainda assim quer o objeto, o mínimo honesto é saber de onde ele vem, não abri-lo por espetáculo e não tratar o kanji como estampa muda.
 
 Santuários não exigem declaração de fé na porta. Milhões de japoneses compram omamori uma vez por ano sem se descreverem como devotos exclusivos. O respeito pedido é com o objeto e com a casa que o deu, não um exame de identidade.
-
-## Nomes, lugares e fontes
-
-Os termos desta matéria são os que se leem nas etiquetas atuais dos santuários e templos. O ciclo de devolução e queima é prática institucional, visível nas caixas de osame e nos anúncios de otakiage, não um detalhe de romance. Para ver a variedade sem reduzir o assunto a uma loja só, servem tanto o balcão de um jinja de bairro quanto os grandes santuários urbanos, que organizam o catálogo por pedido.
-
-O saquinho fecha o que não precisa ser visto. A etiqueta diz o pedido. O ano diz quando devolver. O resto é cuidado ordinário, que é exatamente o tamanho do omamori.

@@ -3,7 +3,7 @@ title: "O que é shimenawa? A corda sagrada do Japão"
 description: "Shimenawa é a corda de palha que marca o sagrado no Japão. Veja significado, shide, Ano-Novo, Izumo e as rochas Meoto Iwa."
 teaser: "A corda que dá nome a este site."
 publishedAt: 2026-09-04
-updatedAt: 2026-10-02
+updatedAt: 2026-10-24
 categories:
   - simbolos
   - cultura
@@ -16,11 +16,40 @@ faq:
   - q: "Dá para pendurar shimenawa em casa?"
     a: "No Ano-Novo muitas casas japonesas colocam uma decoração chamada shimekazari, feita com a corda e outros símbolos. Fora desse costume, a corda dos santuários não é enfeite solto. O gesto certo é o do lugar que a oferece."
   - q: "Por que a shimenawa de Izumo é tão grossa?"
-    a: "O santuário de Izumo Taisha, em Shimane, troca periodicamente uma das maiores cordas do país. O tamanho torna visível a ideia de fronteira. Não é um requisito de todos os santuários."
+    a: "A corda famosa fica no Kaguraden de Izumo Taisha, em Shimane. O santuário a descreve como a maior do país e a troca a cada seis ou oito anos. O tamanho não é requisito dos outros jinja."
 related:
   - torii-o-portao-sagrado
   - ofuda-o-talisma-dos-santuarios
   - amaterasu-mitologia-xintoista
+sources:
+  - work: "Shimenawa"
+    author: "Kokugakuin University"
+    url: "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9616"
+  - work: "Kojiki, seção 16"
+    author: "Basil Hall Chamberlain"
+    year: 1882
+    url: "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)/Section_16"
+    person: true
+  - work: "Kojiki"
+    author: "Kokugakuin University"
+    year: 712
+    url: "https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3809"
+  - work: "Nihon Shoki"
+    author: "Kokugakuin University"
+    year: 720
+    url: "https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3867"
+  - work: "Kaguraden"
+    author: "Izumo Oyashiro"
+    url: "https://izumooyashiro.or.jp/en/archives/precincts/kaguraden-sacred-dance-hall"
+  - work: "Futami Okitama Jinja"
+    author: "Futami Okitama Jinja"
+    url: "https://futamiokitamajinja.or.jp/"
+  - work: "Entering a Jinja"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/en/at-a-jinja/entering/"
+  - work: "参道について"
+    author: "Jinja Honchō"
+    url: "https://www.jinjahoncho.or.jp/omairi/sandou/"
 draft: false
 ---
 
@@ -40,7 +69,7 @@ Shimenawa se escreve de mais de um jeito. A forma mais comum hoje é 注連縄. 
 
 A corda é feita, na maioria dos casos, de palha de arroz. Em santuários e ocasiões solenes também entra o cânhamo. A palha não é um material pobre escolhido por acaso. O arroz é o alimento que organizou a vida agrícola do arquipélago e continua no centro de muitas festas. Torcer a palha que sobrou da colheita e pendurá-la na entrada é um jeito de dizer que aquele ponto participa da mesma ordem que o santuário protege: fertilidade, colheita, casa, continuidade.
 
-A grossura varia demais. Num pequeno altar doméstico a corda pode ser fina o bastante para caber entre as mãos. Em Izumo ela chega a toneladas e pede dezenas de pessoas para ser trocada. As duas são shimenawa. O que define o objeto não é o tamanho, e sim a função de fronteira.
+A grossura varia demais. Num pequeno altar doméstico a corda pode ser fina o bastante para caber entre as mãos. Em Izumo, a do Kaguraden pesa 5,2 toneladas, mede 13,6 metros e é tecida por voluntários de Iinan. As duas são shimenawa. O que define o objeto não é o tamanho, e sim a função de fronteira.
 
 ## Para que a corda existe
 
@@ -54,9 +83,9 @@ Por isso a corda aparece em tantos suportes:
 - em casas, no fim do ano, como parte da decoração de Ano-Novo;
 - em certos ritos, fechando um recinto enquanto a cerimônia dura.
 
-A corda não “segura” o kami como uma cerca segura um animal. Ela torna visível um acordo: aqui não se entra do mesmo jeito que se entra num mercado. Em muitos santuários o caminho central, por baixo da corda e alinhado ao altar, é deixado livre porque se entende que é por ali que o kami passa. O visitante caminha pela lateral. É a mesma lógica da passagem pelo torii.
+A corda não “segura” o kami como uma cerca segura um animal. Ela torna visível um acordo: aqui não se entra do mesmo jeito que se entra num mercado. Em muitos santuários o caminho central, alinhado ao altar, é deixado livre porque se entende que é por ali que o kami passa. A Jinja Honchō registra esse hábito e acrescenta que não há regra rígida: se for preciso cruzar o meio, um aceno breve é uma forma de respeito. É a mesma cortesia da passagem pelo torii. Onde uma corda ou uma cerca fecha um trecho, não se entra.
 
-Há também uma leitura contada no mito. Quando Amaterasu sai da caverna celestial e a luz volta ao mundo, os kami estendem uma corda para que ela não se recolha outra vez. Não é um manual de como fabricar shimenawa, e os santuários não dependem dessa cena para justificar o objeto. Ainda assim, a história cola na corda uma função que as pessoas reconhecem: impedir que o sagrado se feche, ou que o profano entre sem cerimônia.
+Há também uma leitura contada no mito. No Kojiki, na tradução de Basil Hall Chamberlain, depois que Amaterasu sai da caverna uma corda de palha com as pontas soltas é estendida às costas dela, com a frase de que não deve voltar além daquele ponto. O Nihon Shoki é o outro compilado da corte, de 720, e também narra a era dos deuses. A entrada da Encyclopedia of Shinto sobre a shimenawa de santuário não reconta essa cena: define a corda como marca de espaço sagrado ou puro. As duas frases não se anulam, e nenhuma delas é um manual de oficina.
 
 ## O shide, o papel em zigue-zague
 
@@ -70,7 +99,7 @@ Presos à corda estão os shide, tiras de papel dobradas em zigue-zague. O kanji
 
 O papel desce em quatro ou mais dobras, branco, leve, e se mexe com o vento. Em fotos de viagem ele vira enfeite. No rito, acompanha o ato de purificar. O mesmo tipo de papel está no gohei, o bastão que o sacerdote agita. Ver shide na corda é ver, de forma fixa, um gesto que no ritual é movimento.
 
-O número de papéis, o intervalo entre eles e o lado para o qual a palha foi torcida mudam conforme o santuário e a região. Há quem diga que a torção para a esquerda é a mais comum, mas transformar isso em regra nacional é um erro. Izumo e Ise, para ficar em dois exemplos centrais, não fazem tudo igual. A variation é parte da tradição, não uma falha.
+O número de papéis, o intervalo entre eles e o lado para o qual a palha foi torcida mudam conforme o santuário e a região. A Encyclopedia of Shinto descreve a torção habitual como sendo para a esquerda, com a ponta grossa à direita quando a corda fica diante do santuário. Izumo faz o contrário nesse ponto: a torção começa pela esquerda de quem olha o salão, e o próprio santuário apresenta isso como peculiaridade sua. A variação é parte da tradição, não uma falha.
 
 Algumas cordas levam, além do papel, ramos de sakaki, a árvore sempre-verde usada em oferendas. Outras ficam só na palha. No Ano-Novo entram laranja amarga, samambaia e, às vezes, um lagostim de enfeite. Aí o conjunto já tem outro nome.
 
@@ -100,11 +129,11 @@ O material pede troca. Palha resseca, escurece, parte com o vento e com a chuva.
 
 Dois lugares concentram as fotografias, e os dois merecem contexto.
 
-Izumo Taisha, na província de Shimane, é um dos santuários mais antigos do país e o centro do culto a Ōkuninushi, kami associado à terra, ao casamento e à cessão do reino nos mitos. A shimenawa do haiden, o salão de culto, é famosa pela escala. Ficar debaixo dela muda a percepção do corpo: a fronteira deixa de ser um símbolo delicado e vira arquitetura. Quem visita no período da troca vê o trabalho, não só o resultado.
+Izumo Taisha, na província de Shimane, é um dos santuários mais antigos do país e o centro do culto a Ōkuninushi, kami associado à terra, ao casamento e à cessão do reino nos mitos. A corda famosa não está no haiden: fica na entrada do Kaguraden. O santuário a descreve como a maior do Japão e a troca a cada seis ou oito anos. Ficar debaixo dela muda a percepção do corpo: a fronteira deixa de ser um símbolo delicado e vira arquitetura.
 
-As rochas Meoto Iwa, em Futami, na costa de Mie, são outro caso. Duas pedras no mar, uma maior e uma menor, ligadas por uma shimenawa grossa, são chamadas de rochas casadas. A corda é refeita algumas vezes por ano, em cerimônia que junta pescadores e o santuário vizinho, Futami Okitama. A cena é fotogênica ao nascer do sol, e por isso circula sem legenda. A legenda é esta: a corda não está ali para o cartão-postal. Ela declara que aquelas pedras são um lugar de kami, ligado também ao santuário de Ise, não muito distante, onde se cultua Amaterasu.
+As rochas Meoto Iwa, em Futami, na costa de Mie, são outro caso. Duas pedras no mar, uma maior e uma menor, ligadas por uma shimenawa grossa, são chamadas de rochas casadas. O santuário de Futami Okitama refaz essa corda em cerimônia própria. A cena é fotogênica ao nascer do sol, e por isso circula sem legenda. A legenda é esta: a corda não está ali para o cartão-postal. Ela declara que aquelas pedras são um lugar de kami. O próprio santuário se apresenta como passo do peregrino a caminho de Ise, não muito distante, onde se cultua Amaterasu.
 
-Há shimenawa memoráveis em outros pontos: em volta de cedros no caminho de santuários de montanha, na ilha de Miyajima junto do torii que a maré cobre, em festas locais que estendem cordas pela rua para abrir o espaço do matsuri. Procurar só as duas mais famosas empobrece o objeto. A corda de uma árvore no bairro diz a mesma frase, em voz mais baixa.
+Há shimenawa memoráveis em outros pontos: em volta de cedros no caminho de santuários de montanha, na ilha de Miyajima junto do torii que a maré cobre, nos portões de Inari onde a [kitsune](/artigos/kitsune-a-raposa-do-japao) de pedra fica ao lado da corda, em festas locais que estendem cordas pela rua para abrir o espaço do matsuri. Procurar só as duas mais famosas empobrece o objeto. A corda de uma árvore no bairro diz a mesma frase, em voz mais baixa.
 
 ## Etiqueta diante da corda
 
@@ -121,9 +150,3 @@ Fora do Japão, grupos de artes marciais, casas de chá e festas nipo-brasileira
 A shimenawa não é um amuleto portátil. Quem quer levar proteção no bolso procura um omamori. Quem quer a presença do santuário dentro de casa, no ciclo anual, procura um ofuda e, se for o caso, monta um kamidana. A corda fica no lugar. Ela marca, não acompanha.
 
 Também não é um símbolo genérico de “energia positiva” desligado do xintoísmo. Dá para admirar o trançado como artesanato. Dá para desenhar a corda, como este site faz, como um sinal gráfico. O que não se sustenta é apagar o kami, o santuário e o calendário e ficar só com a palha bonita. A forma sem o limite é enfeite. A forma com o limite é shimenawa.
-
-## Nomes, lugares e fontes
-
-Os relatos mais antigos que associam uma corda ao fechamento da caverna estão no Kojiki, de 712, e no Nihon Shoki, de 720, os dois grandes compilados da mitologia da corte. Eles não descrevem o ofício atual da palha. Para ver a corda viva, os referências são os próprios santuários: Izumo Taisha, Futami Okitama e o circuito de Ise, além dos jinja de bairro, que quase sempre têm uma shimenawa ao alcance de quem olha para cima.
-
-O kanji, o romaji e o calendário de troca mudam no detalhe. A frase de fundo permanece: uma corda de palha diz que aquele metro quadrado não é apenas chão.

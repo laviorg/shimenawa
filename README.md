@@ -116,7 +116,7 @@ A primeira categoria da lista é a principal: entra na trilha, no selo da lista 
 </figure>
 ```
 
-A seção de perguntas frequentes e a lista de relacionadas são montadas pelo layout a partir do frontmatter. Não as repita como `##` no corpo, senão o sumário duplica.
+A seção de perguntas frequentes, a lista de relacionadas e a seção Fontes são montadas pelo layout a partir do frontmatter. Não as repita como `##` no corpo, senão o sumário duplica. Cada item de `sources` traz `work`, `author`, `url` e, quando for obra datada, `year`. Use `person: true` quando o autor for uma pessoa. O mesmo array vira `citation` no JSON-LD.
 
 4. Coloque a capa em `src/assets/covers/meu-slug.jpg`, com o mesmo nome do arquivo da matéria. A ilustração precisa ter pelo menos 1200px de largura (as atuais são 2000×1116). O `coverAlt` descreve a pintura, em português. Rode:
 
@@ -134,7 +134,7 @@ MDX funciona no mesmo diretório se precisar de um componente. Para texto, Markd
 
 ## Deploy na Vercel
 
-O repositório não usa adaptador de servidor. A Vercel detecta Astro e publica a pasta `dist`, já com o índice do Pagefind. O mesmo diretório é o que `wrangler pages deploy dist` envia.
+O repositório não usa adaptador de servidor. A Vercel detecta Astro e publica a pasta `dist`, já com o índice do Pagefind. O mesmo diretório é o que `wrangler pages deploy dist` envia. `public/_headers` vai junto para a Cloudflare Pages e define o cache do HTML e de `/_astro/*`.
 
 1. Entre em [vercel.com/new](https://vercel.com/new) e importe este repositório.
 2. Framework preset: **Astro**.

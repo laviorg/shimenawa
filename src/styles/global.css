@@ -1105,6 +1105,22 @@ main {
   line-height: 1.6;
 }
 
+.intro-follow {
+  margin: 14px 0 0;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.intro-follow a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .crumbs {
   margin: 0 0 18px;
 }

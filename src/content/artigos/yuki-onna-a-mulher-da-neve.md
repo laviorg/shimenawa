@@ -3,7 +3,7 @@ title: "Yuki-onna: a mulher da neve no folclore japonês"
 description: "Yuki-onna é a mulher da neve. Veja as versões regionais, o conto recolhido por Lafcadio Hearn e o que esse yokai diz sobre o inverno."
 teaser: "A mulher que surge quando a neve fecha a estrada."
 publishedAt: 2026-10-19
-updatedAt: 2026-10-21
+updatedAt: 2026-10-24
 categories:
   - yokai
   - lendas
@@ -21,6 +21,17 @@ related:
   - kappa-o-yokai-dos-rios
   - oni-os-demonios-do-folclore-japones
   - kitsune-a-raposa-do-japao
+sources:
+  - work: "Kwaidan"
+    author: "Lafcadio Hearn"
+    year: 1904
+    url: "https://www.gutenberg.org/ebooks/1210"
+    person: true
+  - work: "Tōno Monogatari"
+    author: "Yanagita Kunio"
+    year: 1910
+    url: "https://www.aozora.gr.jp/cards/001566/card52504.html"
+    person: true
 draft: false
 ---
 
@@ -32,7 +43,7 @@ Quando a neve apaga a estrada, o Japão antigo dava um rosto ao que apagava. Ess
   <figcaption>Mulher da neve. O nome é descritivo: yuki é neve, onna é mulher.</figcaption>
 </figure>
 
-Esta matéria distingue o folclore regional do conto que Lafcadio Hearn publicou em inglês, e situa a yuki-onna ao lado de outros yokai de paisagem: o [kappa](/artigos/kappa-o-yokai-dos-rios) no rio, o [oni](/artigos/oni-os-demonios-do-folclore-japones) na margem da aldeia, a [kitsune](/artigos/kitsune-a-raposa-do-japao) na fronteira entre casa e santuário.
+Esta matéria distingue o folclore regional do conto que Lafcadio Hearn publicou em inglês, e situa a yuki-onna ao lado de outros [yokai](/categorias/yokai) de paisagem: o [kappa](/artigos/kappa-o-yokai-dos-rios) no rio, o [oni](/artigos/oni-os-demonios-do-folclore-japones) na margem da aldeia, a [kitsune](/artigos/kitsune-a-raposa-do-japao) na fronteira entre casa e santuário.
 
 ## Um yokai com endereço climático
 
@@ -58,7 +69,7 @@ O enredo, em linhas que não substituem a leitura do livro, é o seguinte. Dois 
 
 É uma história de tabu, de casamento e de misericórdia condicional. É também, convém repetir, uma obra literária. Os nomes, a simetria e o final têm a mão de Hearn. Versões orais não precisam dessa arquitetura de conto de revista. Quem cita “a lenda da yuki-onna” e só sabe repetir Hearn está citando um autor, o que é legítimo se o autor for nomeado.
 
-Hearn não inventou a mulher da neve. Ele escolheu uma forma e a fez viajar. O favor que se faz ao folclore é devolver as outras formas para o lado da página, não derrubar a que ele escreveu.
+Hearn não inventou a mulher da neve. Ele escolheu uma forma e a fez viajar. Em Tōno Monogatari, de 1910, o relato 103 é outro: na noite de lua cheia do pequeno Ano-Novo, diz-se que a yuki-onna sai, as crianças são mandadas para casa, e poucos afirmam tê-la visto. Não há esposa, nem sopro, nem o nome Oyuki. O favor que se faz ao folclore é devolver as outras formas para o lado da página, não derrubar a que Hearn escreveu.
 
 ## Tabu, esposa e o que não se conta
 
@@ -89,9 +100,3 @@ Quem escreve ficção com essa figura herda as duas heranças: a oral e a de Hea
 O Japão continua tendo invernos que fecham estrada em Tōhoku, Hokkaidō e na costa do Mar do Japão. O alerta meteorológico substituiu a lenda na função prática. A lenda ficou com a imagem. Ainda assim, moradores mais velhos repetem o nome quando a neve passa de um certo ponto, não porque esperem ver uma mulher na curva, mas porque o nome é um jeito curto de dizer “não saia”.
 
 Esse uso tardio é tão folclórico quanto o relato antigo. Folclore não é só o que foi coletado em 1900. É também o que se diz quando a janela branqueia. A yuki-onna, nesse sentido, não acabou. Mudou de emprego: de explicação da morte para provérbio do cuidado.
-
-## Nomes, lugares e fontes
-
-O nome 雪女 é transparente. As variações regionais estão nas coletâneas de folclore de Tōhoku e Hokuriku. O conto literário de referência internacional é “Yuki-Onna”, de Lafcadio Hearn, no volume *Kwaidan* (1904), escrito em inglês a partir de matéria oral japonesa, com a colaboração doméstica que o próprio Hearn reconhecia. Não se deve citar o enredo dele como transcrição de um texto medieval.
-
-A mulher da neve é branca porque a estrada está branca. O resto — sopro, silêncio, filhos, partida — depende de quem conta, e de se está contando para fazer a criança dormir ou para fazer um livro durar um século.

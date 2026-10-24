@@ -65,6 +65,7 @@ export function articleSchema(input: {
   updatedAt: Date;
   categoryName: string;
   coverPath: string;
+  sources: { work: string; author: string; year?: number; url: string; person?: boolean }[];
 }) {
   const url = absoluteUrl(articlePath(input.slug));
   return {
@@ -88,9 +89,20 @@ export function articleSchema(input: {
     author: {
       '@type': 'Person',
       name: site.author,
+      jobTitle: 'Editor',
       url: absoluteUrl('/sobre'),
     },
     publisher: { '@id': `${site.url}/#organization` },
+    citation: input.sources.map((source) => ({
+      '@type': 'CreativeWork',
+      name: source.work,
+      author: {
+        '@type': source.person ? 'Person' : 'Organization',
+        name: source.author,
+      },
+      ...(source.year ? { datePublished: String(source.year) } : {}),
+      url: source.url,
+    })),
   };
 }
 

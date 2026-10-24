@@ -3,7 +3,7 @@ title: "Daruma: significado, olhos e a boneca que levanta"
 description: "O daruma vem de Bodhidharma. Saiba como pintar os olhos, o que é o okiagari e por que a boneca é queimada em Takasaki."
 teaser: "A boneca que espera um olho e se levanta ao cair."
 publishedAt: 2026-09-30
-updatedAt: 2026-10-09
+updatedAt: 2026-10-24
 categories:
   - cultura
   - talismas-e-amuletos
@@ -21,6 +21,13 @@ related:
   - omamori-tipos-e-significado
   - maneki-neko-o-gato-da-sorte
   - ofuda-o-talisma-dos-santuarios
+sources:
+  - work: "縁起だるま発祥の寺"
+    author: "Shōrinzan Daruma-ji"
+    url: "https://www.daruma.or.jp/%e7%b8%81%e8%b5%b7%e3%81%a0%e3%82%8b%e3%81%be/"
+  - work: "達磨大師"
+    author: "Shōrinzan Daruma-ji"
+    url: "https://www.daruma.or.jp/%e9%81%94%e7%a3%a8%e5%a4%a7%e5%b8%ab/"
 draft: false
 ---
 
@@ -40,7 +47,7 @@ Bodhidharma, Daruma daishi em japonês, é a figura a quem a tradição budista 
 
 A boneca japonesa guarda dessa narrativa a ausência de pernas e a teimosia. O corpo vira uma esfera vestida de vermelho, com bigode, sobrancelhas e um rosto que cabe numa mão ou ocupa meio metro na entrada de uma empresa. O monge foi reduzido ao gesto que a lenda mais queria ensinar: continuar sentado, continuar voltando ao centro.
 
-Não se trata de um kami do xintoísmo. O daruma nasce no campo budista e, como quase tudo no Japão religioso, circula depois em casas que também têm ofuda e visita de santuário no Ano-Novo. A pessoa que pinta o olho não precisa resolver essa vizinhança. Precisa saber que está diante de um voto, não de um enfeite neutro.
+Não se trata de um kami do [xintoísmo](/artigos/amaterasu-mitologia-xintoista). O daruma nasce no campo budista e, como quase tudo no Japão religioso, circula depois em casas que também têm [ofuda](/artigos/ofuda-o-talisma-dos-santuarios) e passam por um [torii](/artigos/torii-o-portao-sagrado) no Ano-Novo. A pessoa que pinta o olho não precisa resolver essa vizinhança. Precisa saber que está diante de um voto, não de um enfeite neutro.
 
 ## Okiagari, sete quedas
 
@@ -58,7 +65,7 @@ Por isso a boneca fica visível. Na oficina, na cozinha dos fundos da loja, na e
 
 ## Como os olhos entram na história
 
-O costume corrente é este. Formula-se um pedido concreto. Pinta-se um olho, com tinta preta, preenchendo uma das circunferências brancas. A boneca fica vesga de propósito, olhando com um olho só, até que o pedido se cumpra. Então se pinta o segundo, e o rosto fica inteiro. Há quem pinte o esquerdo primeiro, há quem pinte o direito, há templos que indicam um lado. A unidade nacional não existe. A unidade é a espera.
+O costume corrente é este. Formula-se um pedido concreto. Pinta-se um olho, com tinta preta, preenchendo uma das circunferências brancas. A boneca fica vesga de propósito, olhando com um olho só, até que o pedido se cumpra. Então se pinta o segundo, e o rosto fica inteiro. Há quem pinte o esquerdo primeiro, há quem pinte o direito, há templos que indicam um lado. No Shōrinzan Daruma-ji o indicado é o olho da direita de quem olha a boneca, no pedido, e o outro quando o ano correu bem ou o voto se cumpriu. A unidade nacional não existe. A unidade é a espera.
 
 O pedido funciona melhor quando cabe num prazo. “Ser feliz” não dá para pintar. “Abrir a loja”, “passar no exame”, “terminar a obra”, “recuperar o movimento do joelho” dão. O daruma não é agenda mágica. É um contrato visível consigo mesmo, testemunhado por um rosto.
 
@@ -76,9 +83,9 @@ O tamanho vai do pingente ao daruma de empresa, alto como uma criança. Os grand
 
 ## Takasaki e a queima
 
-A cidade de Takasaki, na província de Gunma, é o grande centro de fabricação. A história local liga a produção a um templo, o Shōrinzan Daruma-ji, e a um período em que camponeses passaram a fazer as bonecas como trabalho de entressafra. A região sustenta ofício, loja e calendário. Dizer “daruma de Takasaki” é dizer uma origem concreta, não um selo genérico de “feito no Japão”.
+A cidade de Takasaki, na província de Gunma, é o grande centro de fabricação. O Shōrinzan Daruma-ji conta que, na fome do Tenmei, o nono abade ensinou o papel machê a um aldeão, a partir de uma pintura do fundador, para que as bonecas fossem vendidas na feira de janeiro. A região sustenta ofício, loja e calendário. Dizer “daruma de Takasaki” é dizer uma origem concreta, não um selo genérico de “feito no Japão”.
 
-No fim do ciclo, as bonecas voltam. O daruma kuyō é a cerimônia de queima. No Shōrinzan, a cena é massiva: milhares de olhos, já pintados ou ainda vesgos, empilhados e queimados. O fogo encerra o voto. Não é destruição raivosa. É o mesmo gesto de devolver o omamori, aplicado a um corpo de papel e gesso que não deve virar lixo anônimo depois de ter ocupado a estante o ano inteiro.
+No fim do ciclo, as bonecas voltam. O daruma kuyō é a cerimônia de queima. No Shōrinzan, as bonecas voltam para o daruma kuyō: já pintadas ou ainda vesgas, são queimadas em conjunto. O fogo encerra o voto. Não é destruição raivosa. É o mesmo gesto de devolver o omamori, aplicado a um corpo de papel e gesso que não deve virar lixo anônimo depois de ter ocupado a estante o ano inteiro.
 
 Quem está fora do Japão e tem um daruma antigo pode guardar o respeito sem improvisar uma fogueira no quintal. A cerimônia pertence ao templo. Em casa, o equivalente modesto é não tratar a boneca como resíduo qualquer, e não pintar o segundo olho “para ela ficar bonita” se o voto não se cumpriu. Beleza simétrica não é o objetivo. O objetivo é a conta fechada.
 
@@ -86,7 +93,7 @@ Quem está fora do Japão e tem um daruma antigo pode guardar o respeito sem imp
 
 Na mesma prateleira de loja de bairro cabem três lógicas. O maneki-neko convida a sorte para entrar. O omamori acompanha a pessoa porque um santuário ou um templo o fechou. O daruma fica e observa um projeto. Comprar os três no mesmo dia não é errado. Usá-los como se fossem intercambiáveis é que embaralha o pedido.
 
-O [ofuda](/artigos/ofuda-o-talisma-dos-santuarios) é ainda outra coisa: papel de santuário para a casa, não uma boneca de olho. Se há um kamidana, o centro dele não é o daruma. A boneca pode morar na sala, no escritório, no chão da loja, desde que não esteja largada de lado, suja, debaixo de uma pilha de papéis. O voto pede a dignidade mínima de um objeto que se vê.
+O ofuda é ainda outra coisa: papel de santuário para a casa, não uma boneca de olho. Se há um kamidana, o centro dele não é o daruma. A boneca pode morar na sala, no escritório, no chão da loja, desde que não esteja largada de lado, suja, debaixo de uma pilha de papéis. O voto pede a dignidade mínima de um objeto que se vê.
 
 Presenteia-se daruma com cuidado. Dar a alguém uma boneca já com um olho pintado é empurrar um voto que a pessoa não formulou. O presente melhor, se houver, é a boneca de olhos em branco, junto com a explicação. Sem a explicação, o presente vira enfeite vesgo no futuro, quando alguém pintar “só um, porque fica artístico”.
 
@@ -95,9 +102,3 @@ Presenteia-se daruma com cuidado. Dar a alguém uma boneca já com um olho pinta
 É fácil transformar nana korobi ya oki em frase de rede social. A boneca resiste um pouco a isso porque é pesada e específica. Ela pede um pedido com prazo, um olho por vez, uma cidade que a fabrica, um templo que a queima. Tirar esses endereços e ficar só com “nunca desista” é desperdiçar o objeto.
 
 A queda real do daruma é pequena e física. A mão esbarra, a boneca tomba, a base faz o trabalho, o rosto volta. Ninguém aplaude. O voto grande é que continua em aberto, com um olho só, até a pessoa fazer a parte que a tinta não faz. Nesse intervalo, o daruma é um colega calado. Não é um milagre de gesso.
-
-## Nomes, lugares e fontes
-
-Daruma é Bodhidharma. A meditação de nove anos e a perda das pernas são lenda de transmissão do Zen, não biografia verificável. O okiagari é um princípio de brinquedo anterior à moral que o Japão colou nele. Takasaki e o Shōrinzan Daruma-ji sustentam o ofício e o kuyō mais conhecidos. O provérbio 七転び八起き circula com a boneca porque os dois dizem a mesma coisa em materiais diferentes: fala e gesso.
-
-Um olho no começo. Outro olho se houver razão. Entre eles, a base pesada, para a queda não ser o fim da história.

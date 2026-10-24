@@ -3,7 +3,7 @@ title: "Maneki-neko: o significado do gato da sorte"
 description: "Maneki-neko é o gato que chama sorte. Pata esquerda e direita, cores, a lenda do Gotokuji e o que é tradição ou comércio."
 teaser: "O gato que chama sorte, do templo à loja."
 publishedAt: 2026-10-03
-updatedAt: 2026-10-15
+updatedAt: 2026-10-24
 categories:
   - cultura
   - talismas-e-amuletos
@@ -15,13 +15,17 @@ faq:
   - q: "Pata esquerda ou direita dá mais sorte?"
     a: "Não há uma regra única no país inteiro. Uma tradição muito repetida diz que a pata esquerda chama pessoas e clientes, e a direita chama dinheiro. Outras casas inverteram ou simplificaram. A pata erguida importa mais do que a lenda da loja."
   - q: "Qual é a lenda do Gotokuji?"
-    a: "No templo Gōtokuji, em Tóquio, conta-se que um gato chamou um samurai da casa Ii para dentro do portão, e assim o homem escapou de um raio. Agradecido, ele tornou o templo próspero. É uma tradição do lugar, não um documento do século XVII."
+    a: "No templo Gōtokuji, em Tóquio, conta-se que um gato chamou Ii Naotaka para dentro do portão, e assim ele escapou de um temporal. O templo liga essa história à reabertura de 1633. O raio é o modo como o lugar conta o laço, não uma ata."
   - q: "Maneki-neko é um amuleto de santuário?"
     a: "Não no sentido do omamori. É um engimono, um objeto de sorte, com raízes em templos e em olarias. O gato de loja e o gato oferecido no Gōtokuji não têm o mesmo peso, embora compartilhem o gesto."
 related:
   - daruma-significado-e-tradicao
   - omamori-tipos-e-significado
   - ofuda-o-talisma-dos-santuarios
+sources:
+  - work: "豪徳寺と招き猫"
+    author: "Gōtokuji"
+    url: "https://www.gotokuji.jp/manekineko/"
 draft: false
 ---
 
@@ -33,7 +37,7 @@ O maneki-neko está em caixa registradora, em prateleira de aeroporto e em altar
   <figcaption>Gato que convida. Maneki é o convite com a mão. Neko é o gato.</figcaption>
 </figure>
 
-Ele não é um [omamori](/artigos/omamori-tipos-e-significado) fechado em saquinho, nem um [ofuda](/artigos/ofuda-o-talisma-dos-santuarios) de santuário, nem um [daruma](/artigos/daruma-significado-e-tradicao) de olho por pintar. É um engimono, objeto de sorte, com duas pátrias que se disputam a origem e uma terceira, a loja, que hoje é onde quase todo mundo o encontra.
+Ele não é um [omamori](/artigos/omamori-tipos-e-significado) fechado em saquinho, nem um [ofuda](/artigos/ofuda-o-talisma-dos-santuarios) de santuário, nem um [daruma](/artigos/daruma-significado-e-tradicao) de olho por pintar. Também não é a [kitsune](/artigos/kitsune-a-raposa-do-japao) de Inari, nem o [tengu](/artigos/tengu-guardioes-das-montanhas) de templo de montanha. É um engimono, objeto de sorte, com duas pátrias que se disputam a origem e uma terceira, a loja, que hoje é onde quase todo mundo o encontra.
 
 ## O gesto que o Ocidente lê ao contrário
 
@@ -45,7 +49,7 @@ Nenhuma dessas legendas tem um decreto nacional. São modos de a loja organizar 
 
 ## Duas origens, nenhum cartório
 
-A história mais fotografada é a do Gōtokuji, templo budista da escola Sōtō em Setagaya, Tóquio. Conta-se que um gato do templo chamou, com a pata, um samurai da casa Ii, que se abrigou sob o portão. Um raio caiu no lugar onde ele estaria se tivesse seguido. Agradecido, o senhor favoreceu o templo. O gato, morto depois de uma vida longa, passou a ser honrado ali. Hoje o terreno está cheio de maneki-neko brancos oferecidos por visitantes, fileiras que mais parecem um exército de louça.
+A história mais fotografada é a do Gōtokuji, templo budista em Setagaya, Tóquio. O próprio templo conta que um gato chamou, com a pata, Ii Naotaka, senhor de Hikone, que voltava de uma caçada com falcão. Ele se abrigou, veio a chuva, e o templo foi reaberto em 1633 com o apoio dele. O gato do lugar ergue a pata direita e não carrega moeda: chama a pessoa, não entrega a fortuna. Hoje o terreno está cheio de maneki-neko brancos oferecidos por visitantes, fileiras que mais parecem um exército de louça.
 
 A outra história forte é a de Imado, em Asakusa. Uma mulher pobre, sem ter o que vender, teria recebido em sonho o conselho de fazer um gato de cerâmica. O gato vendeu, a casa se reergueu, a olaria de Imado ganhou fama. Há variantes com uma gueira que entra no olho da mulher e um gato que a salva, ou com um gato que simplesmente indica o caminho da prosperidade. Imado e o Gōtokuji não precisam ser fundidos num enredo só. São tradições de lugar. As duas explicam por que o gato de cerâmica e o gato de templo convivem.
 
@@ -86,9 +90,3 @@ Gatos de carne e osso não são maneki-neko. A confusão rende piada e, às veze
 Se o interesse é o costume, um gato branco de pata móvel ou parada, comprado com atenção à origem, basta. Se a visita inclui Tóquio, o Gōtokuji mostra o que acontece quando milhares de pessoas deixam o mesmo pedido em louça. Se o interesse é só o desenho, a resina também é um desenho, e não precisa fingir que veio de Imado.
 
 A pata pode ser escolhida pelo lado que a própria loja explica, desde que essa explicação não seja repetida depois como lei nacional. A moeda pode estar escrita em kanji de fortuna sem que o dono finja ler um contrato. O guizo pode tilintar. Nenhum desses detalhes obriga a crença. Todos eles ficam mais interessantes quando se sabe que a mão chama, em vez de se despedir.
-
-## Nomes, lugares e fontes
-
-O nome 招き猫 descreve o gesto. O Templo Gōtokuji, em Setagaya, conserva a tradição da casa Ii e a fileira de gatos oferecidos. A tradição de Imado, em Asakusa, conserva a versão da olaria e da casa que se reergue. As tabelas de cor e de pata são uso comercial variável, e devem ser apresentadas como tal.
-
-O gato não acena para quem vai embora. Ele chama quem ainda está na calçada. Todo o significado cabe nessa correção de gesto. O resto é coleira, moeda e o tamanho da fé que cada balcão suporta.

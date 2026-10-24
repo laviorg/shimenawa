@@ -48,6 +48,9 @@ const crumbs = [
       <p class="eyebrow" lang="ja">{category.ja} · {category.romaji}</p>
       <h1 class="page-title">{category.name}</h1>
       <p class="lede" data-reveal>{category.lede}</p>
+      {category.follow.map((paragraph) => (
+        <p class="intro-follow" set:html={paragraph} />
+      ))}
     </div>
   </section>
   <section class="split">
