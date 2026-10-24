@@ -1,12 +1,14 @@
-# Cloudflare Pages. A regra mais abaixo vence quando o mesmo cabeçalho se repete.
-# HTML: o navegador revalida sempre; a borda guarda 10 minutos e pode servir cópia velha por um dia enquanto atualiza.
-# /_astro/* traz hash no nome: cache longo e imutável.
-
-/
-  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+# Cloudflare Pages combina as regras que casam o mesmo caminho; não substitui o cabeçalho anterior.
+# /* cobre o HTML: o navegador revalida sempre, a borda guarda 10 minutos e pode servir cópia velha por um dia.
+# /_astro/* traz hash no nome. ! Cache-Control apaga o valor herdado de /* antes do cache imutável.
 
 /*
   Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 /_astro/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
