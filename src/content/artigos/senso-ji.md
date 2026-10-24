@@ -25,6 +25,12 @@ sources:
   - work: "Asakusa Kannon Senso-ji"
     author: "Senso-ji"
     url: "https://www.senso-ji.jp/english/"
+  - work: "略式年表"
+    author: "浅草寺"
+    url: "https://www.senso-ji.jp/about/chronology.html"
+  - work: "年中行事"
+    author: "浅草寺"
+    url: "https://www.senso-ji.jp/annual_event/"
 draft: false
 ---
 
@@ -45,6 +51,8 @@ A história que o templo publica começa cedo, de manhã, em 18 de março de 628
 Em 645 um monge chamado Shōkai chegou à região e construiu um salão. Um sonho lhe pediu que escondesse a estátua. Desde então, diz a página, ela nunca foi mostrada. Asakusa, nesse relato, era uma aldeia de pesca num estuário da baía, no mato de Musashino. Cresceu porque gente vinha adorar. No meio do século IX, Ennin (794–864), sacerdote principal do Enryaku-ji, o templo-chefe da escola Tendai, visitou o Sensō-ji e esculpiu uma estátua idêntica à principal, para que alguma imagem pudesse, raramente, ser vista. A página a chama de hibutsu absoluto no trecho da visita de Ennin, e mais adiante separa as duas peças: a principal não se abre; a divulgada é a de Ennin.
 
 No período Kamakura (1185–1333) os xoguns mostraram grande devoção. Outros nomes, militares e letrados, seguiram. Em 1590 Tokugawa Ieyasu, o primeiro xogum Tokugawa, designou o Sensō-ji como templo das preces do xogunato. Os xoguns seguintes o visitaram muitas vezes, e a página diz que a crença em Kannon se espalhou entre a gente comum no período Edo (1603–1867). O templo acrescenta que, do fim do século XVIII ao XIX, a cidade de Edo se tornou a de maior população do mundo. Essa frase é um superlativo da própria página, sem a conta que a sustentaria. Esta matéria não a usa como fato. Usa o que vem em seguida e cabe no terreiro: Asakusa como centro de cultura de Edo, e, nos tempos modernos, de teatro, cinema, música e variedades.
+
+A página em inglês conta essa sequência. O templo publica a mesma linha numa tabela à parte, a cronologia abreviada. Ali estão 18 de março de 628, os irmãos e a rede; 645, Shōkai e a imagem fechada no zushi; 857, a vinda de Ennin, o ano que o texto em inglês deixa no meio do século IX; 10 de março de 1945, a perda do salão, do Niōmon e do pagode; 17 de outubro de 1958, o salão novo; 1º de maio de 1960, o Kaminarimon, noventa e cinco anos depois do incêndio da era Keiō. Os anos que o inglês narra são os da tabela. O dia do mês, quando a tabela o imprime, fica com ela.
 
 ## A estátua que fica fechada
 
@@ -86,7 +94,7 @@ Em 18 de março, o Honzon Jigen-e marca o aparecimento de Kannon em 628. Em 8 de
 
 Em 9 e 10 de julho, o Shiman-rokusen-nichi: a página diz que as preces desses dois dias valem 46 mil vezes as de outros dias. O período também é a feira de hōzuki, a lanterna-chinesa em vaso, nas barracas do recinto. De 17 a 19 de dezembro, o Osame-no-Kannon é a última festa do ano, com a feira de hagoita, as raquetes, junto dos salões e dos portões.
 
-Nenhuma dessas datas é um horário de abertura. A página lista o rito. A fila, o preço de um doce e o minuto de trem ficam de fora porque essa página não os publica.
+O calendário em inglês lista o rito. A página japonesa do ano litúrgico repete os nomes que importam aqui: em 18 de março, o aparecimento da imagem; em 8 de abril, a festa do nascimento do Buda; em 9 e 10 de julho, os 46 mil dias e a feira da lanterna-chinesa; em 18 de dezembro, a última festa, com a feira de raquetes em 17, 18 e 19. O Setsubun, nessa grade, entra em fevereiro sem um dia numerado. A frase “por volta de 3 de fevereiro” é a da página em inglês. O rodapé dessas páginas japonesas publica o horário do salão principal: das 6h às 17h, e de outubro a março a abertura às 6h30. Os outros salões, diz o mesmo rodapé, pedem consulta. A fila, o preço de um doce e o minuto de trem ficam de fora.
 
 ## O que não se copia de outro terreiro
 

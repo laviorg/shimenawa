@@ -7,6 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - lendas
+  - historia
 coverAlt: "Pintura em sumi-e de Amaterasu, com o espelho e o sol atrás de si, saindo da caverna."
 faq:
   - q: "Quem é Amaterasu?"

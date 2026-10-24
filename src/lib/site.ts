@@ -211,7 +211,7 @@ export const categories: Category[] = [
       'História, neste portal, não é a cronologia inteira do arquipélago. É o pedaço de tempo sem o qual uma matéria mente: por que um salão foi reconstruído, por que uma capital mudou de cidade, por que um kami ganhou um cargo no século IX.',
     follow: [
       'Quando a data vem de um santuário, de um templo ou de um livro, a matéria diz de quem é a data. O que não tem fonte fica de fora.',
-      'Enquanto esta seção abre o próprio arquivo, o século VIII já está em <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a> e o período Edo atravessa os yokai, a começar pela <a href="/artigos/kitsune-a-raposa-do-japao">kitsune</a>.',
+      'O arquivo abre com <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a> e <a href="/artigos/susanoo">Susanoo</a>, lidos pelo século VIII que o Kojiki e o Nihon Shoki puseram por escrito. O período Edo segue nos yokai, a começar pela <a href="/artigos/kitsune-a-raposa-do-japao">kitsune</a>.',
     ],
   },
   {

@@ -7,6 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - lendas
+  - historia
 coverAlt: "Pintura em sumi-e de uma figura de espada sobre a rocha, diante de uma onda e de raios no céu."
 faq:
   - q: "Quem é Susanoo?"
