@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória da matéria Tóquio, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e da Tokyo Tower vermelha no meio do skyline de Tóquio, sob um céu de tinta."
 faq:
   - q: "Meiji Jingū é um templo?"
     a: "É um santuário xintoísta. O lugar o descreve como dedicado às almas do imperador Meiji e da imperatriz Shōken. O salão principal foi concluído em 1920, destruído nos bombardeios do fim da Segunda Guerra e reconstruído em 1958."

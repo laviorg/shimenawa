@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - mitologia-e-kami
-coverAlt: "Marca provisória da matéria Fushimi Inari Taisha, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do túnel de torii vermelhos de Fushimi Inari, subindo entre cedros na névoa."
 faq:
   - q: "Fushimi Inari é um templo?"
     a: "É um jinja, um santuário xintoísta. O próprio lugar se chama Fushimi Inari Taisha e se apresenta como santuário-chefe de Inari. Houve um templo budista no recinto, o Aizenji, entre o fim do século XVII e o fim do período Edo. Ele não existe mais."

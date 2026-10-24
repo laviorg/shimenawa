@@ -229,4 +229,4 @@ Dezoito matérias, assinadas por Nicholas Nishimura. As seis mais novas ficam en
 - `/artigos/ema`
 - `/artigos/onigiri`
 
-As capas dessas seis últimas são marcas provisórias (título sobre fundo de papel). A ilustração e o Open Graph correspondente ainda serão trocados.
+As capas dessas seis últimas são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

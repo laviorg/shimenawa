@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria Onsen, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de um banho ao ar livre entre pedras, com vapor, pinheiro e uma lanterna acesa."
 faq:
   - q: "Onsen é piscina?"
     a: "Não. A Japan National Tourism Organization descreve o onsen como banho de água aquecida pelo calor da terra. O Ministério do Meio Ambiente, na Lei das Fontes Termais, define a fonte como água quente, água mineral ou vapor que sai do solo a 25 °C ou mais, ou com uma das substâncias da tabela da lei. Entra-se sem roupa de banho, depois de se lavar, e não se nada nem se espirra água. A toalha pequena fica fora do tanque."

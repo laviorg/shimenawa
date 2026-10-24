@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria Onigiri, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de três onigiri com nori num prato, um deles com ameixa no topo."
 faq:
   - q: "Onigiri e inarizushi são a mesma coisa?"
     a: "Não. O onigiri é o arroz moldado na mão, em triângulo, bola ou cilindro, muitas vezes com nori. O inarizushi é o arroz dentro de uma pele de tofu frito, associado às raposas de Inari. Os dois usam arroz e não dividem o formato."

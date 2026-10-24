@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - simbolos
   - cultura
-coverAlt: "Marca provisória da matéria Ema, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de placas ema penduradas num suporte de madeira, com um torii ao fundo."
 faq:
   - q: "Ema é o mesmo que omamori?"
     a: "Não. O ema fica no santuário ou no templo, pendurado, com o pedido escrito. O omamori sai com a pessoa. Os dois podem nascer na mesma visita e não trocam de função."

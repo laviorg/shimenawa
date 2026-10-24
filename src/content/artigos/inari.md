@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - simbolos
-coverAlt: "Marca provisória da matéria Inari, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma kitsune branca sentada diante de um torii vermelho, com feixes de arroz e pinheiros."
 faq:
   - q: "Inari é a raposa?"
     a: "Não no santuário. Fushimi Inari Taisha diz que a raposa é mensageira de Inari Ōkami, chamada byakkosan, e que o kami não é uma raposa. A estátua de pedra não recebe a reverência no lugar dele."
