@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o nome Gyūdon e um filete dourado."
+coverAlt: "Pintura em sumi-e de uma tigela de gyūdon com vapor, gengibre vermelho e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha?"
     a: "A ficha da Kikkoman é para duas pessoas: 200 gramas do corte bara ou do corte kata-rōsu, em fatias finas, meia cebola de 100 gramas, duas colheres de chá de óleo, 300 gramas de arroz cozido e um pouco de gengibre vermelho em conserva."

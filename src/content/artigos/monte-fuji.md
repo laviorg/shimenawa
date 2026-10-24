@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória em papel, com o nome Monte Fuji e um filete dourado."
+coverAlt: "Pintura em sumi-e do Fuji com neve acima das nuvens, um torii vermelho e pinheiros."
 faq:
   - q: "Qual altura a nota do instituto imprime?"
     a: "O ponto mais alto do Fuji permanece em 3.776 metros, sem mudança. O mesmo comunicado, de 24 de dezembro de 2024, imprime o marco de triangulação de segunda ordem chamado Fujisan em 3.775,56 metros, contra 3.775,51 então vigentes, e avisa que o valor novo ainda não podia ser usado em medição."

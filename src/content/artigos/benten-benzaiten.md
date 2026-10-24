@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - historia
-coverAlt: "Marca provisória em papel, com o nome Benten e Benzaiten e um filete dourado."
+coverAlt: "Pintura em sumi-e de uma mulher de branco tocando biwa sob um pinheiro, com riacho, torii vermelho e santuário."
 faq:
   - q: "O que Iwai Hiroshi diz que Benzaiten foi?"
     a: "Originalmente a deusa indiana da água, Sarasvatī. No Japão, o mesmo verbete a conhece como padroeira da música e da eloquência, que ele põe entre parênteses como sabedoria. Ela entra na lista mais comum dos sete deuses da fortuna."

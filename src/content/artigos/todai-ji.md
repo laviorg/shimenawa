@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória em papel, com o nome Tōdai-ji e um filete dourado."
+coverAlt: "Pintura em sumi-e do grande salão de telhado escuro, com névoa, pinheiros e uma lanterna no pátio."
 faq:
   - q: "Quando o templo diz que o bronze ficou pronto?"
     a: "A página do século VIII imprime a fundição em oito etapas ao longo de três anos, concluída em 749. O Grande Salão terminou em 751. A grande cerimônia de consagração foi no quarto mês de 752."

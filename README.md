@@ -254,4 +254,4 @@ Quarenta e três matérias, assinadas por Nicholas Nishimura. As mais novas fica
 - `/artigos/matsuri`
 - `/artigos/gyudon`
 
-As capas até o ramen são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. As cinco matérias acima, do bloco 6, usam marca provisória de papel até a pintura entrar. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - festivais
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o nome Matsuri e um filete dourado."
+coverAlt: "Pintura em sumi-e de um mikoshi carregado entre lanternas, barracas e um torii."
 faq:
   - q: "De que verbo a introdução faz a palavra vir?"
     a: "Okada Shōji escreve que a etimologia de matsuri tem sido interpretada a partir do verbo matsurau: ceder, servir ou submeter-se ao poder de um kami. Pelo rito visível, o kami aumenta a força do espírito e os humanos desfrutam o poder do kami."
