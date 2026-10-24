@@ -208,7 +208,7 @@ O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji q
 
 ## O que já está publicado
 
-Sessenta e três matérias, assinadas por Nicholas Nishimura. As mais novas ficam entre 1.700 e 2.300 palavras:
+Sessenta e oito matérias, assinadas por Nicholas Nishimura. As mais novas ficam entre 1.700 e 2.300 palavras:
 
 - `/artigos/o-que-e-shimenawa`
 - `/artigos/omamori-tipos-e-significado`
@@ -273,5 +273,10 @@ Sessenta e três matérias, assinadas por Nicholas Nishimura. As mais novas fica
 - `/artigos/tempura`
 - `/artigos/sukiyaki`
 - `/artigos/gion-matsuri`
+- `/artigos/matcha-latte`
+- `/artigos/kimono`
+- `/artigos/ikebana`
+- `/artigos/periodo-edo`
+- `/artigos/omotenashi`
 
-As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas até `/artigos/gion-matsuri` são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco matérias seguintes usam marca provisória em papel, no mesmo tamanho, até a pintura em sumi-e.
