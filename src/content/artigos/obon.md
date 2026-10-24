@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - festivais
-coverAlt: "Marca provisória em papel, com o título Obon e um fio dourado."
+coverAlt: "Pintura em sumi-e de lanternas vermelhas flutuando num rio, entre salgueiros, pinheiros e a lua."
 faq:
   - q: "Que datas a página de agosto dá ao Obon?"
     a: "Em geral entre 13 e 16 de agosto. O nome comum, escreve a JNTO, é Obon. Os espíritos dos familiares mortos diz-se que voltam e revisitam quem ficou. O tradicional, na mesma página, é a família reunida em casa, a dança da comunidade e o passeio. O feriado do Bon, no começo ou no meio de agosto, é um dos períodos de viagem mais cheios e mais caros."

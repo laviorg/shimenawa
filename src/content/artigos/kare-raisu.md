@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Kare Raisu e um fio dourado."
+coverAlt: "Pintura em sumi-e de um prato de curry sobre arroz, com picles vermelhos e uma colher."
 faq:
   - q: "Para quantas pessoas é a ficha de casa?"
     a: "A ficha da Kikkoman é para duas pessoas. A coxa é meia peça, cerca de 150 gramas. O arroz é 350 gramas. O tempo no alto é 40 minutos com um mais. A nota diz que o tempo de molho na geladeira não entra nesse 40. A nutrição é por pessoa: 603 quilocalorias, entre outros números impressos. A ficha não diz que o arroz ficou de fora da conta."

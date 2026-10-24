@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Gyoza e um fio dourado."
+coverAlt: "Pintura em sumi-e de gyoza numa frigideira, com vapor, hashis e um molho."
 faq:
   - q: "Para quantas pessoas é a ficha de casa?"
     a: "A ficha da Kikkoman é para quatro pessoas. O porco moído é 150 gramas. O repolho é 150 gramas. As peles são 24. O tempo no alto é 25 minutos. Nenhum passo imprime minuto, nem o volume da água quente. A nutrição é por pessoa, e a conta usou uma colher de sopa de vinagre e meia colher de sopa de shoyu no molho de mergulho."

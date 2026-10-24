@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Furoshiki e um fio dourado."
+coverAlt: "Pintura em sumi-e de um embrulho de pano com ondas, flores vermelhas e um laço."
 faq:
   - q: "De onde a matéria tira o nome furoshiki?"
     a: "Do texto de Uno Masaki, em setembro de 2020. Nos banhos públicos de Edo, a atual Tóquio, a pessoa embrulhava a roupa no vestiário para não misturar com a dos outros. “Furo” é banho e “shiki” é estender. A página diz que o costume de embrulhar objetos de valor em pano se diz ter começado no período Nara, e que o uso largo é do período Edo."

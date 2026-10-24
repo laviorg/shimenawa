@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - simbolos
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Inkan e um fio dourado."
+coverAlt: "Pintura em sumi-e de um carimbo com a face entalhada, almofada de tinta vermelha e estojo de madeira aberto."
 faq:
   - q: "Quantos carimbos a página de Shizuoka registra?"
     a: "Um por pessoa, no município em que a pessoa tem registro de morador. A abertura chama isso de registro do chamado jitsuin. Quem tem 15 anos ou mais e mora em Shizuoka pode registrar um. O mesmo carimbo não se divide com outra pessoa. A página não transforma essa regra no estatuto de todas as cidades."

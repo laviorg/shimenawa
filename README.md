@@ -269,4 +269,4 @@ Cinquenta e oito matérias, assinadas por Nicholas Nishimura. As mais novas fica
 - `/artigos/kare-raisu`
 - `/artigos/gyoza`
 
-As capas das cinquenta e três matérias anteriores são pinturas em sumi-e. As cinco mais novas, inkan, furoshiki, Obon, kare raisu e gyoza, ainda usam marca provisória em papel. Todas ficam em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
