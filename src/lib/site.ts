@@ -106,7 +106,7 @@ export const categories: Category[] = [
       'Kami não se traduz bem por “deus” e mitologia não esgota o xintoísmo. Amaterasu é a kami do sol e o centro de uma linhagem contada no século VIII. Ao mesmo tempo, milhares de santuários locais cultuam kami de rio, arroz, montanha e antepassado. Esta seção lê os mitos e o gesto de quem ainda sobe os degraus de um jinja.',
     follow: [
       'O Kojiki e o Nihon Shoki não contam a mesma cena do mesmo jeito. O santuário, depois, conta outra: rito, madeira nova e o papel de fim de ano.',
-      'A matéria de entrada é <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a>, da caverna ao santuário de Ise. O irmão expulso do céu está em <a href="/artigos/susanoo">Susanoo</a>.',
+      'A matéria de entrada é <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a>, da caverna ao santuário de Ise. O irmão expulso do céu está em <a href="/artigos/susanoo">Susanoo</a>. O par que os precede está em <a href="/artigos/izanagi-e-izanami">Izanagi e Izanami</a>.',
     ],
   },
   {
@@ -151,7 +151,7 @@ export const categories: Category[] = [
       'Santuário e templo não são o mesmo chão. O jinja é a casa do kami. O tera guarda um budismo que, no Japão, aprendeu a dividir a rua com ele. Esta seção trata o recinto como lugar, com endereço, montanha, salão e a etiqueta de quem entra.',
     follow: [
       'A foto do portão vermelho não esgota o terreno. O que importa é o que o lugar diz de si: quem está consagrado ali, o que foi reconstruído e por onde a visita passa.',
-      'A matéria de entrada é <a href="/artigos/fushimi-inari-taisha">Fushimi Inari Taisha</a>, a montanha de Inari em Quioto. Em Tóquio, o terreiro budista com matéria própria é o <a href="/artigos/senso-ji">Sensō-ji</a>.',
+      'A matéria de entrada é <a href="/artigos/fushimi-inari-taisha">Fushimi Inari Taisha</a>, a montanha de Inari em Quioto. Em Tóquio, o terreiro budista com matéria própria é o <a href="/artigos/senso-ji">Sensō-ji</a>, e o jinja da floresta de Yoyogi é o <a href="/artigos/meiji-jingu">Meiji Jingū</a>.',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const categories: Category[] = [
       'Destino, neste portal, não é um ranking de cartão-postal. É o modo de chegar a uma cidade sem tratar o mapa como lista de troféus. O bairro muda de tempo a cada estação. O santuário no meio da avenida continua sendo santuário.',
     follow: [
       'A matéria diz o que o lugar afirma de si e o que a visita pede. Não inventa fila, preço de hotel nem “imperdível”.',
-      'Comece por <a href="/artigos/tokio">Tóquio</a>, lida entre o santuário de Meiji, o templo de Asakusa e a rua. <a href="/artigos/kyoto">Quioto</a> entra pela festa de julho e pelo que a rua pede.',
+      'Comece por <a href="/artigos/tokio">Tóquio</a>, lida entre o santuário de Meiji, o templo de Asakusa e a rua. <a href="/artigos/kyoto">Quioto</a> entra pela festa de julho e pelo que a rua pede. <a href="/artigos/osaka">Osaka</a> entra pela comida e pelo castelo.',
     ],
   },
   {
@@ -196,7 +196,7 @@ export const categories: Category[] = [
       'Costume é o que se repete sem precisar de lenda para existir. Lavar-se antes da água quente. Tirar o sapato no degrau certo. Comer o arroz com a mão quando o arroz foi feito para isso. Esta seção guarda esses gestos, com a variação que cada casa publica na porta.',
     follow: [
       'A regra de um banho não é a regra do país inteiro. Quando a placa muda, a matéria diz que muda.',
-      'O texto que abre a seção é o <a href="/artigos/onsen">onsen</a>: como entrar na fonte termal sem tratar o tanque como piscina.',
+      'O texto que abre a seção é o <a href="/artigos/onsen">onsen</a>: como entrar na fonte termal sem tratar o tanque como piscina. A tigela de pó está em <a href="/artigos/cha-matcha">chá e matcha</a>.',
     ],
   },
   {
@@ -211,7 +211,7 @@ export const categories: Category[] = [
       'História, neste portal, não é a cronologia inteira do arquipélago. É o pedaço de tempo sem o qual uma matéria mente: por que um salão foi reconstruído, por que uma capital mudou de cidade, por que um kami ganhou um cargo no século IX.',
     follow: [
       'Quando a data vem de um santuário, de um templo ou de um livro, a matéria diz de quem é a data. O que não tem fonte fica de fora.',
-      'O arquivo abre com <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a> e <a href="/artigos/susanoo">Susanoo</a>, lidos pelo século VIII que o Kojiki e o Nihon Shoki puseram por escrito. O período Edo segue nos yokai, a começar pela <a href="/artigos/kitsune-a-raposa-do-japao">kitsune</a>.',
+      'O arquivo abre com <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a> e <a href="/artigos/susanoo">Susanoo</a>, lidos pelo século VIII que o Kojiki e o Nihon Shoki puseram por escrito. O par que forma a terra está em <a href="/artigos/izanagi-e-izanami">Izanagi e Izanami</a>. O período Edo segue nos yokai, a começar pela <a href="/artigos/kitsune-a-raposa-do-japao">kitsune</a>.',
     ],
   },
   {
@@ -226,7 +226,7 @@ export const categories: Category[] = [
       'Receita, aqui, não é lista solta de ingredientes. É o prato com a história que cabe nele, o que entra na panela e o gesto da mão. Quando uma casa, um ministério ou uma cozinha publicada dá tempo e medida, a matéria usa esses números e diz de onde vieram.',
     follow: [
       'O que não tem fonte não vira “dez minutos” nem caloria. Adaptação no Brasil aparece quando o grão, o peixe ou o molho daqui muda o resultado.',
-      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>.',
+      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>. A chapa de Osaka é o <a href="/artigos/okonomiyaki">okonomiyaki</a>.',
     ],
   },
 ];

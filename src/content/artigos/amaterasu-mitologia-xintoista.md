@@ -71,7 +71,7 @@ Kegare, a impureza que se acumula, e harai, a purificação que a alivia, explic
 
 ## Izanagi, Izanami e o nascimento
 
-Os compilados contam que o par Izanagi e Izanami forma a terra. Izanami morre ao dar à luz o kami do fogo. Izanagi desce ao mundo dos mortos, Yomi, para buscá-la, vê o que não devia ver e foge. De volta, ele se purifica num rio. Do olho esquerdo nasce Amaterasu. Do olho direito, Tsukuyomi, kami da lua. Do nariz, [Susanoo](/artigos/susanoo), associado ao mar e à tempestade, impetuoso, difícil de conter.
+Os compilados contam que o par [Izanagi e Izanami](/artigos/izanagi-e-izanami) forma a terra. Izanami morre ao dar à luz o kami do fogo. Izanagi desce ao mundo dos mortos, Yomi, para buscá-la, vê o que não devia ver e foge. De volta, ele se purifica num rio. Do olho esquerdo nasce Amaterasu. Do olho direito, Tsukuyomi, kami da lua. Do nariz, [Susanoo](/artigos/susanoo), associado ao mar e à tempestade, impetuoso, difícil de conter.
 
 É um nascimento por purificação, não por parto comum. O corpo do pai, lavado da sujeira de Yomi, produz os três kami celestes. A cena já instala um tema que o santuário repete em outra escala: lavar é gerar ordem. A fonte de água na entrada do jinja, o temizuya, não é ilustração desse mito, mas conversa com ele. Quem lava as mãos não está encenando Izanagi. Está no mesmo vocabulário.
 
