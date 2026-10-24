@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Ikebana e um fio dourado."
+coverAlt: "Pintura em sumi-e de um vaso com ramos e uma flor vermelha."
 faq:
   - q: "Que ano a história em inglês imprime para Senkei?"
     a: "1462. A página diz que o diário Hekizan nichiroku, de um monge zen do Tofukuji, declara que Senkei Ikenobo, sacerdote do Rokkakudo, foi convidado por um guerreiro a arranjar flores, e que Quioto as elogiou. O índice em japonês nomeia Senkei e o Rokkakudo no Muromachi inicial, e não imprime 1462."

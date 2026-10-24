@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Matcha Latte e um fio dourado."
+coverAlt: "Pintura em sumi-e de uma tigela de matcha e um chasen."
 faq:
   - q: "Para quantas pessoas é a ficha do ministério?"
     a: "Para uma pessoa. O matcha é uma colher, e a página imprime さじ, sem dizer se é de chá ou de sopa. Há duas linhas de água quente, 50 mililitros cada, uma marcada para dissolver. O leite é 100 mililitros. O açúcar é facultativo, sem medida. Não há minuto, nem grau numérico, nem linha de quilocalorias."

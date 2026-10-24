@@ -279,4 +279,4 @@ Sessenta e oito matérias, assinadas por Nicholas Nishimura. As mais novas ficam
 - `/artigos/periodo-edo`
 - `/artigos/omotenashi`
 
-As capas até `/artigos/gion-matsuri` são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco matérias seguintes usam marca provisória em papel, no mesmo tamanho, até a pintura em sumi-e.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

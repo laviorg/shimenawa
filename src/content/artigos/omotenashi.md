@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Omotenashi e um fio dourado."
+coverAlt: "Pintura em sumi-e de uma bandeja de chá com doce, tigela, chasen e chaleira, à janela."
 faq:
   - q: "De onde a página australiana diz que a palavra vem?"
     a: "Do sadō, a cerimônia do chá. Chama o omotenashi de cuidar dos convidados de todo o coração, um modo de hospitalidade centrado no cuidado e não na expectativa. A outra página, a do guia de luxo, diz que se pensa que as raízes remontam à cerimônia do chá. 'Vem' e 'se pensa' não são o mesmo verbo."

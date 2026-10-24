@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - historia
-coverAlt: "Marca provisória em papel, com o título Período Edo e um fio dourado."
+coverAlt: "Pintura em sumi-e de um castelo sobre a cidade, com pinheiros, névoa e uma ponte vermelha."
 faq:
   - q: "Que ano a tabela liga à abertura do xogunato?"
     a: "1603, era Keicho 8, na célula do acontecimento 'abertura do xogunato de Edo'. A página não imprime, nessa célula, o ano 1600. O 1600-1868 está noutra página da mesma biblioteca, no título variante em inglês do registro de autoridade. As duas marcas não se trocam."

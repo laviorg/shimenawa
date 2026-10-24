@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Kimono e um fio dourado."
+coverAlt: "Pintura em sumi-e de um kimono num suporte de madeira, com ondas, forro vermelho e laço."
 faq:
   - q: "Quando o relatório diz que a palavra waso se fixou?"
     a: "Com a entrada, na era Meiji, da roupa de tipo euro-americano, chamada de youfuku e yousou. A roupa japonesa de antes passou a chamar-se wafuku e wasou. A palavra kimono, que tinha o sentido largo de 'coisa de vestir', fixou-se no nagagi e no que se veste com ele. O relatório não dá um dia de Meiji para essa troca de nome."
