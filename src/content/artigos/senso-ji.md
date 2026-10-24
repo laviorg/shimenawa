@@ -88,7 +88,7 @@ A Nakamise é descrita como uma das ruas comerciais mais antigas do Japão. Brin
 
 ## O ano no terreiro
 
-O calendário que o templo publica não é o das cerejeiras. Hatsumōde, a primeira visita do ano, vai de 1 a 7 de janeiro, por segurança, saúde e colheita. O Setsubun, por volta de 3 de fevereiro, celebra a primavera lançando soja para afastar o mal e trazer sorte. A frase muda, e a página explica por quê: como não há demônios perto de Kannon, não se diz o tradicional “fora, demônios”. Diz-se vida longa e boa fortuna. A matéria do [oni](/artigos/oni-os-demonios-do-folclore-japones) guarda o grito que outros lugares usam. Aqui o dono do terreiro publica outro.
+O calendário que o templo publica não é o das cerejeiras. Hatsumōde, a primeira visita do ano, vai de 1 a 7 de janeiro, por segurança, saúde e colheita. O [Setsubun](/artigos/setsubun), por volta de 3 de fevereiro, celebra a primavera lançando soja para afastar o mal e trazer sorte. A frase muda, e a página explica por quê: como não há demônios perto de Kannon, não se diz o tradicional “fora, demônios”. Diz-se vida longa e boa fortuna. A matéria do [oni](/artigos/oni-os-demonios-do-folclore-japones) guarda o grito que outros lugares usam. Aqui o dono do terreiro publica outro.
 
 Em 18 de março, o Honzon Jigen-e marca o aparecimento de Kannon em 628. Em 8 de abril, o Hana Matsuri celebra o aniversário do Buda. A página diz que no Japão se borrifa chá de hortênsia sobre a estátua. Isso não é hanami. O piquenique debaixo da flor é outra data e outra prática, escrita na matéria de [sakura](/artigos/sakura-e-hanami).
 

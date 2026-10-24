@@ -31,7 +31,7 @@ sources:
 draft: false
 ---
 
-O oni tem chifre, clava e uma função que a casa repete todo ano: sair. No Setsubun, alguém veste a máscara, o outro atira soja, e a frase pede que o demônio fique do lado de fora e a fortuna do lado de dentro. Fora da festa, o mesmo corpo vermelho ou azul aparece no conto de Momotarō, na viga do templo, na gravura que ensina a não seguir um desconhecido montanha acima. O oni é o nome forte do que não deve morar na sala. Às vezes, paradoxalmente, a casa o contrata para espantar coisas piores.
+O oni tem chifre, clava e uma função que a casa repete todo ano: sair. No [Setsubun](/artigos/setsubun), alguém veste a máscara, o outro atira soja, e a frase pede que o demônio fique do lado de fora e a fortuna do lado de dentro. Fora da festa, o mesmo corpo vermelho ou azul aparece no conto de Momotarō, na viga do templo, na gravura que ensina a não seguir um desconhecido montanha acima. O oni é o nome forte do que não deve morar na sala. Às vezes, paradoxalmente, a casa o contrata para espantar coisas piores.
 
 <figure class="term">
   <p class="kanji" lang="ja">鬼</p>

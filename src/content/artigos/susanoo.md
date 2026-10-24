@@ -38,7 +38,7 @@ sources:
 draft: false
 ---
 
-Susanoo é o irmão que os compilados do século VIII não conseguem deixar quieto. A Encyclopedia of Shinto, no verbete de Kadoya Atsushi, o apresenta como um dos três filhos nobres, ao lado de [Amaterasu](/artigos/amaterasu-mitologia-xintoista) e de Tsukuyomi. O sol e a lua têm um ofício legível. Ele, não. A enciclopédia o associa a vento e chuva, em contraste com os dois, e acrescenta que muitos traços da personalidade dele permanecem pouco claros. A matéria da irmã, neste portal, o descreve ligado ao mar e à tempestade. As duas frases cabem porque a própria fonte se recusa a fechar o verbete num único elemento. Quem o reduz a “deus da tempestade” escolhe um apelido e joga fora o aviso.
+Susanoo é o irmão que os compilados do século VIII não conseguem deixar quieto. A Encyclopedia of Shinto, no verbete de Kadoya Atsushi, o apresenta como um dos três filhos nobres, ao lado de [Amaterasu](/artigos/amaterasu-mitologia-xintoista) e de [Tsukuyomi](/artigos/tsukuyomi). O sol e a lua têm um ofício legível. Ele, não. A enciclopédia o associa a vento e chuva, em contraste com os dois, e acrescenta que muitos traços da personalidade dele permanecem pouco claros. A matéria da irmã, neste portal, o descreve ligado ao mar e à tempestade. As duas frases cabem porque a própria fonte se recusa a fechar o verbete num único elemento. Quem o reduz a “deus da tempestade” escolhe um apelido e joga fora o aviso.
 
 <figure class="term">
   <p class="kanji" lang="ja">須佐之男命</p>
