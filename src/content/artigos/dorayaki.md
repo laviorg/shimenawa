@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Dorayaki e um fio dourado."
+coverAlt: "Pintura em sumi-e de dois dorayaki empilhados num prato, com chá, vapor e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha?"
     a: "O cabeçalho da Kikkoman diz quatro pessoas. A nota diz que os ingredientes são para quatro peças. As duas marcas ficam. O tempo no alto é 20 minutos com um mais, e a nota avisa que o descanso da massa não entra nesse tempo. O descanso impresso no passo é de 30 minutos. A nutrição é por pessoa: 195 quilocalorias, entre outros números desta ficha."

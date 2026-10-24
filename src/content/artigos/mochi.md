@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Mochi e um fio dourado."
+coverAlt: "Pintura em sumi-e de mochi numa bandeja de madeira, um partido com anko, e uma folha vermelha."
 faq:
   - q: "Para quantas pessoas é o mochi de folha?"
     a: "O cabeçalho da Kikkoman diz dez pessoas. A nota diz que os ingredientes são para dez mochi de folha de carvalho. As duas marcas ficam. O tempo no alto é 30 minutos. A nutrição é por pessoa: 108 quilocalorias, e a linha do sal imprime 0 grama. O an leva meia colher de chá de shoyu. O zero da linha não apaga essa colher."

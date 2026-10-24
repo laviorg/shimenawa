@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Sukiyaki e um fio dourado."
+coverAlt: "Pintura em sumi-e de uma panela de sukiyaki no fogareiro, com ovo cru, vapor e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha de Tóquio?"
     a: "A lista numerada é para cinco pessoas, fornecida pela Sapporo Beer. A carne de sukiyaki é 200 a 250 gramas, no total da ficha, sem divisão por pessoa. O caldo leva meia xícara de shoyu, de saquê, de mirin e de dashi, e três colheres de sopa de açúcar. Não há minuto de panela, nem grau. O passo põe o caldo primeiro e, quando ferve, os ingredientes."

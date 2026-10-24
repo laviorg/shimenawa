@@ -274,4 +274,4 @@ Sessenta e três matérias, assinadas por Nicholas Nishimura. As mais novas fica
 - `/artigos/sukiyaki`
 - `/artigos/gion-matsuri`
 
-As capas até o gyoza são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco seguintes — dorayaki, mochi, tempura, sukiyaki e gion-matsuri — ainda usam a marca provisória em papel, no mesmo tamanho.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

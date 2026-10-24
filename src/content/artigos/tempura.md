@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória em papel, com o título Tempura e um fio dourado."
+coverAlt: "Pintura em sumi-e de tempura de camarão numa cesta, com molho e hashis."
 faq:
   - q: "Para quantas pessoas é a ficha de legumes?"
     a: "O cabeçalho da Kikkoman diz de duas a três pessoas. A nota da nutrição diz que o cálculo tratou a receita como três pessoas, e que assumiu 65 por cento do tentsuyu comido. As duas marcas ficam. O tempo no alto é 30 minutos. A linha, por pessoa, imprime 433 quilocalorias. O óleo vai a 170 graus. A batata-doce e o lótus ficam 5 a 6 minutos. A berinjela e o maitake ficam 3 a 4."

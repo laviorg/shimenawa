@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - festivais
-coverAlt: "Marca provisória em papel, com o título Gion Matsuri e um fio dourado."
+coverAlt: "Pintura em sumi-e de um carro do Gion Matsuri entre lanternas vermelhas e a multidão."
 faq:
   - q: "Que datas a página da cidade imprime?"
     a: "De 1 a 31 de julho. A abertura que ela marca é o rito de 1 de julho, e o fecho é o rito de 31 de julho no santuário das epidemias. As procissões de carros são em 17 de julho, a da frente, e em 24 de julho, a de trás. A página não imprime 9 horas, nem 14 horas, nem o ano 869."
