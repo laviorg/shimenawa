@@ -1,6 +1,9 @@
 ---
 import Wordmark from './Wordmark.astro';
+import { categories, categoryPath, isExplorarCategory } from '../lib/site';
+
 const year = new Date().getFullYear();
+const explorar = categories.filter((category) => isExplorarCategory(category.id));
 ---
 
 <footer class="site-footer" data-pagefind-ignore>
@@ -16,6 +19,18 @@ const year = new Date().getFullYear();
         <li><a href="/categorias/lendas">Lendas</a></li>
         <li><a href="/categorias/yokai">Yokai</a></li>
       </ul>
+      <div class="footer-explore">
+        <p class="footer-label" id="footer-explorar">Explorar</p>
+        <ul aria-labelledby="footer-explorar">
+          {
+            explorar.map((category) => (
+              <li>
+                <a href={categoryPath(category.id)}>{category.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </nav>
     <p class="footer-legal">
       <a href="/politica-de-privacidade">Privacidade</a>

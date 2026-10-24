@@ -9,7 +9,7 @@ categories:
 coverAlt: "Marca provisória da matéria Onsen, com o título sobre fundo de papel."
 faq:
   - q: "Onsen é piscina?"
-    a: "Não. A Japan National Tourism Organization descreve o onsen como banho de água aquecida pelo calor da terra. Entra-se sem roupa de banho, depois de se lavar, e não se nada nem se espirra água. A toalha pequena fica fora do tanque."
+    a: "Não. A Japan National Tourism Organization descreve o onsen como banho de água aquecida pelo calor da terra. O Ministério do Meio Ambiente, na Lei das Fontes Termais, define a fonte como água quente, água mineral ou vapor que sai do solo a 25 °C ou mais, ou com uma das substâncias da tabela da lei. Entra-se sem roupa de banho, depois de se lavar, e não se nada nem se espirra água. A toalha pequena fica fora do tanque."
   - q: "Quem tem tatuagem pode entrar?"
     a: "Depende da casa. A JNTO diz que alguns onsen tradicionais não aceitam tatuagem, que isso tem mudado, e que a alternativa é procurar um lugar que aceite ou reservar um banho privado, o kashikiriburo. Há adesivos para tatuagens muito pequenas. A placa da entrada vale mais do que um guia geral."
   - q: "Quanto tempo se fica na água?"
@@ -24,6 +24,16 @@ sources:
   - work: "How to Best Enjoy Japan’s Onsen"
     author: "Japan National Tourism Organization"
     url: "https://www.japan.travel/en/guide/how-to-best-enjoy-onsen/"
+  - work: "温泉の定義"
+    author: "Ministry of the Environment"
+    url: "https://www.env.go.jp/nature/onsen/point/"
+  - work: "温泉法の概要"
+    author: "Ministry of the Environment"
+    url: "https://www.env.go.jp/nature/onsen/outline/index.html"
+  - work: "草津温泉について"
+    author: "Kusatsu Town"
+    year: 2025
+    url: "https://www.town.kusatsu.gunma.jp/s013/040/020/1485254967207/index.html"
 draft: false
 ---
 
@@ -61,6 +71,8 @@ A pergunta que mais trava a viagem está na porta, não no país. A JNTO diz que
 
 O guia nomeia vilas construídas em volta da fonte: Ginzan, em Yamagata, e Hakone, em Kanagawa, com ryokan, a pousada tradicional. Kusatsu, em Gunma, aparece como exemplo de uso diário, sem pernoite. Há também banho de dia em muitas cidades, e onsen dentro de parques nacionais, para quem quer a água mais perto do mato. [Tóquio](/artigos/tokio) serve de base para Hakone com mais facilidade do que para Ginzan, e mesmo assim a capital não é, por si, uma vila de fonte. O hotel urbano pode ter uma banheira funda. Isso não o transforma em onsen. A diferença está na água que a terra aquece, não na profundidade do tanque.
 
+A prefeitura de Kusatsu publica a ficha da própria água, atualizada em 4 de abril de 2025. As fontes jorram sozinhas e são de acidez forte. O tipo principal que o município registra é ácido, hipotônico e de alta temperatura, com pH em torno de 2,0. A página ilustra essa acidez com um prego de cinco sun deixado no rio da fonte: em cerca de dez dias, ele se dissolve. Seis fontes representam o conjunto, na maior parte de propriedade ou gestão da cidade: Bandai, Yubatake, Shirahata, Jizō, Sainokawara e Nikawa. A Bandai sai a cerca de 94,5 °C. A cidade a resfria, por troca de calor com água da torneira, até cerca de 60 °C antes do banho. As outras, diz a página, brotam por volta de 50 °C e seguem para o banho nessa temperatura. Há 19 banhos coletivos na cidade, e parte deles é gratuita para morador e visitante. Esses números são de Kusatsu. Não se transportam para Ginzan nem para Hakone.
+
 O ryokan acrescenta cama no chão, refeição e, às vezes, o banho privativo. Não é obrigatório dormir para entrar na água onde há plano de dia. Também não é obrigatório tratar o jantar da pousada como um prato único do Japão inteiro. Quem viaja cedo, ou volta tarde, come no caminho. O [onigiri](/artigos/onigiri) cabe nesse intervalo: arroz na mão, sem mesa, entre a estação e a casa de banho. Não é o kaiseki do ryokan. É a refeição que não pede que a pessoa esteja sentada.
 
 ## O santuário da vila
@@ -72,6 +84,10 @@ O viajante que junta os dois no mesmo fim de dia entende o país com mais precis
 ## O que não cabe prometer
 
 O guia fala em alívio e em pele macia como efeitos conhecidos da água mineral e do descanso. Não publica temperatura padrão, nem minuto ideal, nem lista de doenças que o banho trata. Este portal também não. “Fique vinte minutos a 42 graus” é o tipo de frase que circula sem dono. Sem a placa daquela casa, o número é invenção. A orientação que tem dono é a da JNTO: devagar, água fria se o calor apertar, sem álcool antes, sem foto, sem toalha na água, sabão antes e sabão nenhum dentro.
+
+A definição legal está no Ministério do Meio Ambiente, não no guia de viagem. A Lei das Fontes Termais (Shōwa 23, lei n.º 125) chama de onsen a água quente, a água mineral e o vapor ou outro gás — fora o gás natural feito sobretudo de hidrocarbonetos — que sai do solo e cabe na tabela da lei. O critério de temperatura é 25 °C ou mais no momento da coleta na fonte. Se a água sai mais fria, ainda pode ser onsen quando traz uma das substâncias listadas, na concentração que a tabela marca. A mesma página separa disso o ryōyōsen, a fonte que a lei admite para uso terapêutico, com uma tabela mais estreita. Nenhuma das duas tabelas é receita de saúde.
+
+O resumo da lei, no mesmo ministério, diz o que ela protege: a fonte, o entorno contra desastre de gás inflamável na extração, e o uso adequado. Banho ou bebida oferecidos ao público pedem licença do governador da província, ou do prefeito de uma cidade ou distrito que tenha centro de saúde. A casa autorizada afixa a composição e as contraindicações. O aviso se apoia em análise de laboratório registrado e se repete a cada dez anos. A placa da entrada é esse aviso. É ela, e não um minuto geral, que descreve a água daquela casa.
 
 O guia da JNTO descreve a fonte. Outra porta de banho, na cidade, pode repetir o sabão e a nudez e ter preço, horário e regra de tatuagem próprios. Sem uma página dessa casa, a diferença fica na placa, não numa tabela geral.
 

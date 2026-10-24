@@ -30,7 +30,7 @@ sources:
     author: "Kikkoman Corporation"
     year: 2024
     url: "https://www.kikkoman.com/en/cookbook/feature/0001.html"
-  - work: "nigiri (Rice Balls)"
+  - work: "Onigiri (Rice Balls)"
     author: "Ministry of Agriculture, Forestry and Fisheries"
     url: "https://www.maff.go.jp/e/policies/market/japan-cuisine/japan/7/index.html"
   - work: "Rice balls"
