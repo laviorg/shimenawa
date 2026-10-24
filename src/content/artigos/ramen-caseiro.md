@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria de ramen caseiro, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma tigela de ramen com vapor, ovo, nori e hashis."
 faq:
   - q: "Esta ficha é um ramen só de shoyu?"
     a: "A história da ficha nomeia três estilos: miso em Sapporo, shio em Hakodate e shoyu em Asahikawa. A receita cozinha outra coisa: uma sopa já feita de osso de porco, 8 xícaras, temperada com shoyu, mirin, açúcar, sal e pimenta. O shoyu está na panela. A ficha não chama essa tigela de ramen claro de Tóquio."

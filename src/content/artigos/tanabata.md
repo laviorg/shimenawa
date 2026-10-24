@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - festivais
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria Tanabata, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de bambus com tiras douradas sob um céu de estrelas."
 faq:
   - q: "Em que dia o verbete põe a festa?"
     a: "No sétimo dia do sétimo mês, isto é, 7 de julho. Yumiyama Tatsuya chama-a também hoshi-matsuri, festa das estrelas, e uma das cinco festas sazonais, gosekku, reconhecidas pelo bakufu Tokugawa. A primeira menção que ele imprime é o Código Yōrō, no século VII."

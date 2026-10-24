@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória da matéria Kiyomizu-dera, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do palco de madeira sobre a encosta, com névoa e um pagode ao fundo."
 faq:
   - q: "A que horas o templo abre em 2026?"
     a: "A tabela de 2026 abre às 6:00 em todos os períodos. Fecha às 18:00 de janeiro a 26 de março, de 6 de abril a 30 de junho, de setembro a 20 de novembro e em dezembro. Fecha às 18:30 de 1 de julho a 13 de agosto e de 17 a 31 de agosto. Nas três noites especiais fecha às 21:30, com última entrada às 21:00. Uma página curta imprime 21:00 como fim de recepção nessas noites."

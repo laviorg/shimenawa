@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - destinos
   - historia
-coverAlt: "Marca provisória da matéria Hiroshima, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do domo em ruínas à beira da água, com salgueiro e um sol vermelho."
 faq:
   - q: "Dá para entrar no Domo da Bomba Atômica?"
     a: "A página da cidade sobre a visita e a página do parque dizem a mesma coisa: olha-se de fora da cerca. O interior da cerca não está aberto ao público. O domo não é um edifício em que se entra."

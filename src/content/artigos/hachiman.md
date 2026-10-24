@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - historia
-coverAlt: "Marca provisória da matéria Hachiman, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma pomba branca sobre um santuário, com torii vermelho e pinheiros."
 faq:
   - q: "Onde Satō Masato faz o culto começar?"
     a: "No santuário de Usa, em Kyushu, e em cinco outros santuários da mesma ilha: Daibu, Chiriku, Fujisaki, Nitta e Shō Hachimangū. A viagem da sacerdotisa Ōga no Ason Morime até a capital, no tempo do Grande Buda de Tōdai-ji, é o que a página chama de entrada do culto no centro."
