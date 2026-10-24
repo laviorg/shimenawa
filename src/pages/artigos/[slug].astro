@@ -150,9 +150,7 @@ const showUpdated = isoDate(article.data.updatedAt) !== isoDate(article.data.pub
           <ul>
             {article.data.sources.map((source) => (
               <li>
-                <a href={source.url}>{source.work}</a>
-                {`, ${source.author}`}
-                {source.year ? `, ${source.year}` : ''}.
+                <a href={source.url}>{source.work}</a>{`, ${source.author}${source.year ? `, ${source.year}` : ''}.`}
               </li>
             ))}
           </ul>
