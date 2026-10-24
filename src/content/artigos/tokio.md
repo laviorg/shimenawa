@@ -50,7 +50,7 @@ Tóquio é a capital, e a Japan National Tourism Organization a situa na baía d
   <figcaption>A capital do lado leste. O nome não diz o que a visita vai encontrar em cada bairro.</figcaption>
 </figure>
 
-A JNTO reparte a cidade em temperamentos, não em troféus. Harajuku e Shibuya como moda e juventude. Ginza como vitrine. Shinjuku como distrito de negócios, torres e ruelas de bar. Asakusa como o centro antigo, com templo e lojas. Akihabara como eletrônicos, jogos e anime. O tempo também vem em traço largo, sem números de graus: primavera amena, verão quente e úmido com tufões, outono fresco, inverno frio e seco, neve rara. No começo do ano, a mesma página aponta Sensō-ji e Meiji Jingū entre os lugares cheios na peregrinação de Ano-Novo. Este texto fica com esses dois, porque os dois ensinam a ler o resto.
+A JNTO reparte a cidade em temperamentos, não em troféus. Harajuku e Shibuya como moda e juventude. Ginza como vitrine. Shinjuku como distrito de negócios, torres e ruelas de bar. Asakusa como o centro antigo, com templo e lojas. Akihabara como eletrônicos, jogos e anime. O tempo também vem em traço largo, sem números de graus: primavera amena, verão quente e úmido com tufões, outono fresco, inverno frio e seco, neve rara. No começo do ano, a mesma página aponta [Sensō-ji](/artigos/senso-ji) e Meiji Jingū entre os lugares cheios na peregrinação de Ano-Novo. Este texto fica com esses dois, porque os dois ensinam a ler o resto.
 
 ## A floresta que alguém plantou
 

@@ -208,7 +208,7 @@ O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji q
 
 ## O que já está publicado
 
-Dezoito matérias, assinadas por Nicholas Nishimura. As seis mais novas ficam entre 1.700 e 2.300 palavras:
+Vinte e três matérias, assinadas por Nicholas Nishimura. As mais novas ficam entre 1.700 e 2.300 palavras:
 
 - `/artigos/o-que-e-shimenawa`
 - `/artigos/omamori-tipos-e-significado`
@@ -228,5 +228,10 @@ Dezoito matérias, assinadas por Nicholas Nishimura. As seis mais novas ficam en
 - `/artigos/onsen`
 - `/artigos/ema`
 - `/artigos/onigiri`
+- `/artigos/susanoo`
+- `/artigos/senso-ji`
+- `/artigos/kyoto`
+- `/artigos/sakura-e-hanami`
+- `/artigos/misoshiru`
 
-As capas dessas seis últimas são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas de inari, Fushimi Inari, Tóquio, onsen, ema e onigiri são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco seguintes (Susanoo, Sensō-ji, Quioto, sakura e hanami, misoshiru) ainda usam marca provisória de papel, com o título, no mesmo tamanho. A ilustração entra no mesmo caminho quando estiver pronta.
