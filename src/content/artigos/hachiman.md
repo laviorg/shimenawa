@@ -7,6 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - historia
+  - templos-e-santuarios
 coverAlt: "Pintura em sumi-e de uma pomba branca sobre um santuário, com torii vermelho e pinheiros."
 faq:
   - q: "Onde Satō Masato faz o culto começar?"
@@ -51,7 +52,7 @@ Em 720, escreve Satō Masato, houve uma revolta do povo Hayato nas regiões de �
 
 Templos ligados a Hachiman existiam no período Hakuhō. Foram reunidos no complexo de santuário e templo, jingūji, chamado Templo de Miroku, estabelecido em 725. A página põe essa data antes da viagem à capital. Estar perto do continente, diz ela, colocou o santuário de Hachiman na frente de quem recebia influências de lá, e por isso o sincretismo de kami e Buda, shinbutsu shūgō, desenvolveu-se ali cedo. O verbete usa as duas grafias, shūgū e shūgō, no mesmo texto. Não explica a variação. Esta matéria também não escolhe uma delas.
 
-Quando o Grande Buda do templo Tōdai-ji foi construído no período de Nara, a sacerdotisa de santuário, negini, de Usa, Ōga no Ason Morime, viajou até a capital e recebeu uma mensagem, takusen, de Hachiman, dizendo que o kami ajudaria na construção da escultura. Assim, escreve Satō Masato, o culto entrou no centro do Japão. A viagem e o oráculo aceleraram a maré do sincretismo nas regiões centrais. O salão e o Buda que a matéria de [Nara](/artigos/nara) lê nas páginas do templo são o canteiro que este verbete nomeia. A medida do salão, os incêndios e o preço do ingresso ficam naquela matéria. Aqui cabe o que Satō Masato atribui ao kami: assistência à escultura, dita num oráculo, levada por uma sacerdotisa de Usa.
+Quando o Grande Buda do templo [Tōdai-ji](/artigos/todai-ji) foi construído no período de Nara, a sacerdotisa de santuário, negini, de Usa, Ōga no Ason Morime, viajou até a capital e recebeu uma mensagem, takusen, de Hachiman, dizendo que o kami ajudaria na construção da escultura. Assim, escreve Satō Masato, o culto entrou no centro do Japão. A viagem e o oráculo aceleraram a maré do sincretismo nas regiões centrais. O salão e o Buda que a matéria do templo lê nas páginas oficiais são o canteiro que este verbete nomeia. A medida do salão, os incêndios e o preço do ingresso ficam nessa matéria. A cidade, o cervo e a hora do aeroporto ficam em [Nara](/artigos/nara). Aqui cabe o que Satō Masato atribui ao kami: assistência à escultura, dita num oráculo, levada por uma sacerdotisa de Usa.
 
 ## O título de 781 e o festival dos animais
 
