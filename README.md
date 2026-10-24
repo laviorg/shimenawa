@@ -208,7 +208,7 @@ O arquivo `public/fonts/noto-sans-jp-500.woff2` contém só os kana e os kanji q
 
 ## O que já está publicado
 
-Quarenta e três matérias, assinadas por Nicholas Nishimura. As mais novas ficam entre 1.700 e 2.300 palavras:
+Quarenta e oito matérias, assinadas por Nicholas Nishimura. As mais novas ficam entre 1.700 e 2.300 palavras:
 
 - `/artigos/o-que-e-shimenawa`
 - `/artigos/omamori-tipos-e-significado`
@@ -253,5 +253,10 @@ Quarenta e três matérias, assinadas por Nicholas Nishimura. As mais novas fica
 - `/artigos/monte-fuji`
 - `/artigos/matsuri`
 - `/artigos/gyudon`
+- `/artigos/raijin-e-fujin`
+- `/artigos/itsukushima`
+- `/artigos/hokkaido`
+- `/artigos/komainu`
+- `/artigos/tonkatsu`
 
-As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
+As capas de quarenta e três matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco mais novas, Raijin e Fujin, Itsukushima, Hokkaido, komainu e tonkatsu, usam marca provisória em papel até a pintura em sumi-e.
