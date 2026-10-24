@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória da matéria Kinkaku-ji, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do pavilhão dourado sobre o lago, com pinheiros e o reflexo na água."
 faq:
   - q: "Qual é o nome oficial do Kinkaku-ji?"
     a: "A página sobre o templo diz que o nome popular, Templo do Pavilhão Dourado, veio do pavilhão. O nome oficial do ramo do Shokoku-ji é Rokuon-ji. As duas formas estão na mesma página. Uma não apaga a outra."

@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria takoyaki, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de takoyaki numa barca de madeira, com molho, bonito e vapor."
 faq:
   - q: "Para quantas pessoas é a ficha?"
     a: "As duas páginas, a inglesa e a japonesa, imprimem quatro porções, cerca de vinte bolinhas por porção. Não imprimem uma leva menor. Quem divide os 300 gramas de farinha ao meio faz outra conta, que a ficha não assinou."

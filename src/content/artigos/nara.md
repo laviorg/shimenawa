@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - destinos
   - templos-e-santuarios
-coverAlt: "Marca provisória da matéria Nara, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de cervos entre pinheiros, com o grande salão ao fundo e folhas de outono."
 faq:
   - q: "Quantos cervos a página de turismo conta?"
     a: "A JNTO põe, entre o que não se deve perder, alimentar alguns dos mil cervos mansos do Parque de Nara. A mesma página não imprime regra de reverência, preço de bolacha nem data de corte de galhada."

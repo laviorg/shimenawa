@@ -244,4 +244,4 @@ Trinta e três matérias, assinadas por Nicholas Nishimura. As mais novas ficam 
 - `/artigos/setsubun`
 - `/artigos/takoyaki`
 
-As capas das vinte e oito primeiras matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116, com Open Graph em `public/og/` a 1200×630. As cinco últimas (Tsukuyomi, Kinkaku-ji, Nara, Setsubun e takoyaki) ainda usam marca provisória de papel, no mesmo tamanho, até a ilustração chegar.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.

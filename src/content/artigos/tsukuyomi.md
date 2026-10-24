@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - historia
-coverAlt: "Marca provisória da matéria Tsukuyomi, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma figura de manto sobre um penhasco, diante de uma lua cheia."
 faq:
   - q: "Quem é Tsukuyomi nos compilados?"
     a: "No verbete de Mori Mizue, é o segundo dos três filhos nobres de Izanagi e Izanami, em geral tratado como kami masculino com domínio sobre a noite. O Kojiki e o Nihon Shoki não contam o nascimento dele numa frase só."

@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - festivais
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria Setsubun, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma máscara de oni ao lado de uma caixa de feijão, com grãos no chão."
 faq:
   - q: "Em que dia cai o Setsubun?"
     a: "O verbete de Endō Jun e o glossário de Kokugakuin imprimem 3 ou 4 de fevereiro. Nenhum dos dois imprime o dia 2 como regra. Uma nota do Sensō-ji, ainda no topo da página do rito, data a reunião de 2 de fevereiro do ano 3 da era Reiwa, isto é, 2021."
