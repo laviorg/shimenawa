@@ -6,7 +6,7 @@ publishedAt: 2026-10-24
 updatedAt: 2026-10-24
 categories:
   - destinos
-coverAlt: "Marca provisória da matéria Quioto, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de um pagode de cinco andares entre telhados, névoa e morros."
 faq:
   - q: "Quanto tempo leva do aeroporto a Quioto?"
     a: "A JNTO diz que os aeroportos mais próximos são Itami e o Kansai Internacional, os dois na província de Osaka, a cerca de 1 hora e de 1 hora e meia, respectivamente. Não publica um minuto de shinkansen a partir de Tóquio."

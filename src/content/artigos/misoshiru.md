@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - receitas
   - cultura-e-costumes
-coverAlt: "Marca provisória da matéria Misoshiru, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma tigela de missoshiru com tofu e wakame, e hashis ao lado."
 faq:
   - q: "O que é o miso, segundo a Kikkoman?"
     a: "Na série Fundamentals 101, de 2023, a Kikkoman descreve o miso como pasta fermentada de soja, sal e koji. O koji pode ser de arroz, de cevada ou de soja, e é ele que determina o tipo. A cor escurece com o tempo: vermelho, amarelo e branco."

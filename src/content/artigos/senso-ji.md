@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - templos-e-santuarios
   - destinos
-coverAlt: "Marca provisória da matéria Sensō-ji, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e do Kaminarimon, com a lanterna vermelha e as figuras de vento e trovão."
 faq:
   - q: "Sensō-ji é um santuário?"
     a: "É um templo budista. A página em inglês o apresenta como casa de Kannon, Shō Kanzeon Bosatsu, da seita Shō Kannon, com o nome de montanha Kinryūzan. O gesto que pede no salão é mãos juntas e a frase Namu Kanzeon Bosatsu, não as duas palmas do jinja."

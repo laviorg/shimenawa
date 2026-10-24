@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - cultura-e-costumes
   - festivais
-coverAlt: "Marca provisória da matéria Sakura e hanami, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de um galho de cerejeira em flor, com pétalas caindo."
 faq:
   - q: "Quando a cerejeira 'abre', para a meteorologia?"
     a: "O FAQ da Agência de Meteorologia do Japão diz que, para a sakura, a abertura é quando cinco ou seis flores se abriram. A folha da mesma agência precisa: o primeiro dia em que isso acontece na árvore-amostra. O auge é o primeiro dia em que cerca de 80% ou mais dos botões dessa árvore se abriram."

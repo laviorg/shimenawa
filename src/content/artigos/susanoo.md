@@ -7,7 +7,7 @@ updatedAt: 2026-10-24
 categories:
   - mitologia-e-kami
   - lendas
-coverAlt: "Marca provisória da matéria Susanoo, com o título sobre fundo de papel."
+coverAlt: "Pintura em sumi-e de uma figura de espada sobre a rocha, diante de uma onda e de raios no céu."
 faq:
   - q: "Quem é Susanoo?"
     a: "Susanoo no Mikoto é um dos três filhos nobres de Izanagi, ao lado de Amaterasu e Tsukuyomi, nos relatos do Kojiki e do Nihon Shoki. A Encyclopedia of Shinto o associa a vento e chuva e ao domínio do mar, e avisa que muito do caráter dele permanece pouco claro."

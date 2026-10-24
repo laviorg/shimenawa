@@ -234,4 +234,4 @@ Vinte e três matérias, assinadas por Nicholas Nishimura. As mais novas ficam e
 - `/artigos/sakura-e-hanami`
 - `/artigos/misoshiru`
 
-As capas de inari, Fushimi Inari, Tóquio, onsen, ema e onigiri são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630. As cinco seguintes (Susanoo, Sensō-ji, Quioto, sakura e hanami, misoshiru) ainda usam marca provisória de papel, com o título, no mesmo tamanho. A ilustração entra no mesmo caminho quando estiver pronta.
+As capas dessas matérias são pinturas em sumi-e, em `src/assets/covers/` a 2000×1116. O Open Graph correspondente está em `public/og/`, a 1200×630.
