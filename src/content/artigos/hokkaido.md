@@ -89,7 +89,7 @@ O jingisukan é cordeiro ou carneiro, com legumes, cozido à mesa numa grelha de
 
 O caril de sopa leva legumes que a página lista: batata, abóbora, cenoura, pimentão, repolho, quiabo e raiz de lótus. A carne padrão é a coxa de frango, e pode-se escolher cordeiro, porco ou ostra. O butadon de Obihiro é porco local, curado por pouco tempo, grelhado com molho doce e picante, sobre arroz de Hokkaido. Não é o lombo empanado da matéria do [tonkatsu](/artigos/tonkatsu). Esta linha não empresta 160 graus.
 
-A mesma lista ainda nomeia o caranguejo kegani, o kattedon de Kushiro, o peixe hokke do mar de Okhotsk, o yakitori de porco de Muroran, o de moela de Bibai, o melão de Yubari, ofícios Ainu, bandejas e tecido de casca de Nibutani, o urso de madeira de Yakumo e as figuras Bolta de Muroran. Cada item tem uma frase na página. Esta matéria não as transforma em modo de fazer.
+A mesma lista ainda nomeia o caranguejo kegani, o kattedon de Kushiro, o peixe hokke do mar de Okhotsk, o [yakitori de porco de Muroran](/artigos/yakitori), o de moela de Bibai, o melão de Yubari, ofícios Ainu, bandejas e tecido de casca de Nibutani, o urso de madeira de Yakumo e as figuras Bolta de Muroran. Cada item tem uma frase na página. Esta matéria não as transforma em modo de fazer.
 
 ## A estação, sem a profundidade da neve
 

@@ -106,7 +106,7 @@ export const categories: Category[] = [
       'Kami não se traduz bem por “deus” e mitologia não esgota o xintoísmo. Amaterasu é a kami do sol e o centro de uma linhagem contada no século VIII. Ao mesmo tempo, milhares de santuários locais cultuam kami de rio, arroz, montanha e antepassado. Esta seção lê os mitos e o gesto de quem ainda sobe os degraus de um jinja.',
     follow: [
       'O Kojiki e o Nihon Shoki não contam a mesma cena do mesmo jeito. O santuário, depois, conta outra: rito, madeira nova e o papel de fim de ano.',
-      'A matéria de entrada é <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a>, da caverna ao santuário de Ise. O irmão expulso do céu está em <a href="/artigos/susanoo">Susanoo</a>. O par que os precede está em <a href="/artigos/izanagi-e-izanami">Izanagi e Izanami</a>. A lua do mesmo nascimento está em <a href="/artigos/tsukuyomi">Tsukuyomi</a>. O culto que saiu de Usa está em <a href="/artigos/hachiman">Hachiman</a>. A da lista dos sete está em <a href="/artigos/benten-benzaiten">Benten</a>. O trovão e o vento estão em <a href="/artigos/raijin-e-fujin">Raijin e Fujin</a>.',
+      'A matéria de entrada é <a href="/artigos/amaterasu-mitologia-xintoista">Amaterasu</a>, da caverna ao santuário de Ise. O irmão expulso do céu está em <a href="/artigos/susanoo">Susanoo</a>. O par que os precede está em <a href="/artigos/izanagi-e-izanami">Izanagi e Izanami</a>. A lua do mesmo nascimento está em <a href="/artigos/tsukuyomi">Tsukuyomi</a>. O culto que saiu de Usa está em <a href="/artigos/hachiman">Hachiman</a>. A da lista dos sete está em <a href="/artigos/benten-benzaiten">Benten</a>. O trovão e o vento estão em <a href="/artigos/raijin-e-fujin">Raijin e Fujin</a>. O juiz dos rolos de museu está em <a href="/artigos/emma-o">Emma-ō</a>.',
     ],
   },
   {
@@ -121,7 +121,7 @@ export const categories: Category[] = [
       'Um portão vermelho, uma corda de palha, um papel em zigue-zague. São marcas de fronteira. Não decoram à toa: dizem que dali em diante o chão pede outro passo. Esta seção explica a forma, a variação regional e a etiqueta de quem visita.',
     follow: [
       'A forma muda: madeira crua ou vermelhão, corda fina ou corda que pesa toneladas. A função continua sendo a fronteira.',
-      'O nome do portal está em <a href="/artigos/o-que-e-shimenawa">o que é shimenawa</a>. O par à porta está no <a href="/artigos/komainu">komainu</a>.',
+      'O nome do portal está em <a href="/artigos/o-que-e-shimenawa">o que é shimenawa</a>. O par à porta está no <a href="/artigos/komainu">komainu</a>. O marco de Ano-Novo está no <a href="/artigos/kadomatsu">kadomatsu</a>.',
     ],
   },
   {
@@ -151,7 +151,7 @@ export const categories: Category[] = [
       'Santuário e templo não são o mesmo chão. O jinja é a casa do kami. O tera guarda um budismo que, no Japão, aprendeu a dividir a rua com ele. Esta seção trata o recinto como lugar, com endereço, montanha, salão e a etiqueta de quem entra.',
     follow: [
       'A foto do portão vermelho não esgota o terreno. O que importa é o que o lugar diz de si: quem está consagrado ali, o que foi reconstruído e por onde a visita passa.',
-      'A matéria de entrada é <a href="/artigos/fushimi-inari-taisha">Fushimi Inari Taisha</a>, a montanha de Inari em Quioto. Em Tóquio, o terreiro budista com matéria própria é o <a href="/artigos/senso-ji">Sensō-ji</a>, e o jinja da floresta de Yoyogi é o <a href="/artigos/meiji-jingu">Meiji Jingū</a>. O pavilhão dourado está no <a href="/artigos/kinkaku-ji">Kinkaku-ji</a>. O palco da encosta leste está no <a href="/artigos/kiyomizu-dera">Kiyomizu-dera</a>. O salão do Buda está no <a href="/artigos/todai-ji">Tōdai-ji</a>. A cidade fica em <a href="/artigos/nara">Nara</a>. O culto de Hachiman também entra aqui, em <a href="/artigos/hachiman">Hachiman</a>. O santuário da maré está em <a href="/artigos/itsukushima">Itsukushima</a>.',
+      'A matéria de entrada é <a href="/artigos/fushimi-inari-taisha">Fushimi Inari Taisha</a>, a montanha de Inari em Quioto. Em Tóquio, o terreiro budista com matéria própria é o <a href="/artigos/senso-ji">Sensō-ji</a>, e o jinja da floresta de Yoyogi é o <a href="/artigos/meiji-jingu">Meiji Jingū</a>. O pavilhão dourado está no <a href="/artigos/kinkaku-ji">Kinkaku-ji</a>. O palco da encosta leste está no <a href="/artigos/kiyomizu-dera">Kiyomizu-dera</a>. O salão do Buda está no <a href="/artigos/todai-ji">Tōdai-ji</a>. A cidade fica em <a href="/artigos/nara">Nara</a>. O culto de Hachiman também entra aqui, em <a href="/artigos/hachiman">Hachiman</a>. O santuário da maré está em <a href="/artigos/itsukushima">Itsukushima</a>. O de Ieyasu está no <a href="/artigos/nikko-toshogu">Nikkō Tōshō-gū</a>.',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const categories: Category[] = [
       'Destino, neste portal, não é um ranking de cartão-postal. É o modo de chegar a uma cidade sem tratar o mapa como lista de troféus. O bairro muda de tempo a cada estação. O santuário no meio da avenida continua sendo santuário.',
     follow: [
       'A matéria diz o que o lugar afirma de si e o que a visita pede. Não inventa fila, preço de hotel nem “imperdível”.',
-      'Comece por <a href="/artigos/tokio">Tóquio</a>, lida entre o santuário de Meiji, o templo de Asakusa e a rua. <a href="/artigos/kyoto">Quioto</a> entra pela festa de julho e pelo que a rua pede. <a href="/artigos/osaka">Osaka</a> entra pela comida e pelo castelo. <a href="/artigos/nara">Nara</a> entra pela primeira capital, pelo cervo e pelo salão. O pavilhão do norte de Quioto está no <a href="/artigos/kinkaku-ji">Kinkaku-ji</a>. O parque e o domo estão em <a href="/artigos/hiroshima">Hiroshima</a>. A montanha está no <a href="/artigos/monte-fuji">Monte Fuji</a>. A ilha do norte está em <a href="/artigos/hokkaido">Hokkaido</a>.',
+      'Comece por <a href="/artigos/tokio">Tóquio</a>, lida entre o santuário de Meiji, o templo de Asakusa e a rua. <a href="/artigos/kyoto">Quioto</a> entra pela festa de julho e pelo que a rua pede. <a href="/artigos/osaka">Osaka</a> entra pela comida e pelo castelo. <a href="/artigos/nara">Nara</a> entra pela primeira capital, pelo cervo e pelo salão. O pavilhão do norte de Quioto está no <a href="/artigos/kinkaku-ji">Kinkaku-ji</a>. O parque e o domo estão em <a href="/artigos/hiroshima">Hiroshima</a>. A montanha está no <a href="/artigos/monte-fuji">Monte Fuji</a>. A ilha do norte está em <a href="/artigos/hokkaido">Hokkaido</a>. A prefeitura mais ao sul está em <a href="/artigos/okinawa">Okinawa</a>.',
     ],
   },
   {
@@ -181,7 +181,7 @@ export const categories: Category[] = [
       'Festival, aqui, é o dia em que um lugar se mostra inteiro. O mikoshi atravessa o bairro. A barraca vende o que só existe naquela semana. A data não é enfeite: ela diz quem carrega o kami e quem fica na calçada.',
     follow: [
       'Cada matsuri tem dono. O de um santuário não se copia no do templo ao lado, mesmo quando os dois dividem a mesma avenida.',
-      'A visão geral da palavra está em <a href="/artigos/matsuri">matsuri</a>. A soja do Setsubun tem matéria própria, em <a href="/artigos/setsubun">Setsubun</a>. O demônio dessa noite continua no <a href="/artigos/oni-os-demonios-do-folclore-japones">oni</a>. A corda de Ano-Novo está na <a href="/artigos/o-que-e-shimenawa">shimenawa</a>. A sétima noite está no <a href="/artigos/tanabata">Tanabata</a>. A flor está em <a href="/artigos/sakura-e-hanami">sakura e hanami</a>.',
+      'A visão geral da palavra está em <a href="/artigos/matsuri">matsuri</a>. A soja do Setsubun tem matéria própria, em <a href="/artigos/setsubun">Setsubun</a>. O demônio dessa noite continua no <a href="/artigos/oni-os-demonios-do-folclore-japones">oni</a>. A corda de Ano-Novo está na <a href="/artigos/o-que-e-shimenawa">shimenawa</a>. O marco de pinho e bambu está no <a href="/artigos/kadomatsu">kadomatsu</a>. A sétima noite está no <a href="/artigos/tanabata">Tanabata</a>. A flor está em <a href="/artigos/sakura-e-hanami">sakura e hanami</a>.',
     ],
   },
   {
@@ -226,7 +226,7 @@ export const categories: Category[] = [
       'Receita, aqui, não é lista solta de ingredientes. É o prato com a história que cabe nele, o que entra na panela e o gesto da mão. Quando uma casa, um ministério ou uma cozinha publicada dá tempo e medida, a matéria usa esses números e diz de onde vieram.',
     follow: [
       'O que não tem fonte não vira “dez minutos” nem caloria. Adaptação no Brasil aparece quando o grão, o peixe ou o molho daqui muda o resultado.',
-      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>. A chapa de Osaka é o <a href="/artigos/okonomiyaki">okonomiyaki</a>. A bolinha de polvo está no <a href="/artigos/takoyaki">takoyaki</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>. A tigela de carne está no <a href="/artigos/gyudon">gyūdon</a>. O lombo empanado está no <a href="/artigos/tonkatsu">tonkatsu</a>.',
+      'A primeira da seção é o <a href="/artigos/onigiri">onigiri</a>, o arroz que se come com a mão. A sopa ao lado é o <a href="/artigos/misoshiru">misoshiru</a>. A chapa de Osaka é o <a href="/artigos/okonomiyaki">okonomiyaki</a>. A bolinha de polvo está no <a href="/artigos/takoyaki">takoyaki</a>. A tigela de Hokkaido está no <a href="/artigos/ramen-caseiro">ramen</a>. A tigela de carne está no <a href="/artigos/gyudon">gyūdon</a>. O lombo empanado está no <a href="/artigos/tonkatsu">tonkatsu</a>. O espeto da ficha está no <a href="/artigos/yakitori">yakitori</a>.',
     ],
   },
 ];
