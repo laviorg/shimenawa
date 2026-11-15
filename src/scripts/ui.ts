@@ -301,12 +301,12 @@ function syncCover() {
 }
 
 const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
+const missionEl =
+  document.querySelector<HTMLElement>('[data-hero-mission]') ??
+  document.querySelector<HTMLElement>('#portal') ??
+  document.querySelector<HTMLElement>('.sheet-lead');
 const copyBirds = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-bird')] : [];
 const copyTexts = heroCopy ? [...heroCopy.querySelectorAll<HTMLElement>('.hero-copy-text')] : [];
-const CAPTION_MS = 3200;
-let captionStart = 0;
-let captionFrame = 0;
-let captionTimer = 0;
 let captionArmed = false;
 let captionDone = false;
 
@@ -405,26 +405,41 @@ function applyCaption(progress: number): void {
   paintLine(text2, bird2, flyLine(text2, words2, line2), 1);
 }
 
-function stepCaption(): void {
-  if (!captionArmed || captionDone) return;
-  window.clearTimeout(captionTimer);
-  window.cancelAnimationFrame(captionFrame);
-  const progress = Math.min(1, (performance.now() - captionStart) / CAPTION_MS);
+// Caption under the rope: crane-reveal still for two lines, but progress is
+// scroll-linked from under-rope into the mission (#portal / .sheet-lead).
+function captionScrollProgress(): number {
+  if (!heroCopy || !missionEl) return 0;
+  const scroll = window.scrollY;
+  const start = 0;
+  const end = Math.max(48, pageTop(missionEl) - window.innerHeight * 0.42);
+  return rangeProgress(scroll, start, end);
+}
+
+function settleCaption(progress: number): void {
+  if (!heroCopy || !missionEl) return;
+  const scale = 1 + progress * 0.48;
+  const copyTop = pageTop(heroCopy);
+  const missionTop = pageTop(missionEl);
+  // Partial travel toward the mission resting place as scroll progresses.
+  const travel = Math.max(0, missionTop - copyTop - 24) * progress * 0.28;
+  heroCopy.style.transformOrigin = 'left bottom';
+  heroCopy.style.transform = `translate3d(0, ${travel.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+}
+
+function syncCaption(): void {
+  if (!captionArmed || !heroCopy) return;
+  const progress = captionScrollProgress();
   applyCaption(progress);
-  if (progress >= 1) {
-    captionDone = true;
-    return;
-  }
-  captionFrame = window.requestAnimationFrame(stepCaption);
-  captionTimer = window.setTimeout(stepCaption, 200);
+  settleCaption(progress);
+  captionDone = progress >= 1;
+  keepCaptionClear();
 }
 
 function startCaption(): void {
   if (reduce || !heroCopy || copyTexts.length < 2) return;
   captionArmed = true;
-  captionStart = performance.now();
   captionDone = false;
-  stepCaption();
+  syncCaption();
 }
 
 function onScroll() {
@@ -435,17 +450,15 @@ function onScroll() {
     syncHeader();
     syncCover();
     syncProjectMotion();
+    syncCaption();
   });
 }
 
 document.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', () => {
-  if (captionDone) applyCaption(1);
+  syncCaption();
   keepCaptionClear();
 }, { passive: true });
-document.addEventListener('visibilitychange', () => {
-  if (!captionDone) stepCaption();
-});
 function beginCaption(): void {
   const root = document.documentElement;
   if (root.classList.contains('is-intro')) {

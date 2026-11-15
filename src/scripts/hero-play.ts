@@ -43,6 +43,8 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
   let amountY = 0;
   let mouseX = 0;
   let mouseY = 0;
+  let lastClientX = window.innerWidth / 2;
+  let lastClientY = window.innerHeight / 2;
   let hovering = false;
   let dragging = false;
   let mode: 'idle' | 'pending' | 'drag' = 'idle';
@@ -206,6 +208,8 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
   }
 
   function setPointer(clientX: number, clientY: number): void {
+    lastClientX = clientX;
+    lastClientY = clientY;
     mouseX = Math.max(-1, Math.min(1, (2 * clientX - window.innerWidth) / window.innerWidth));
     mouseY = Math.max(-1, Math.min(1, (2 * clientY - window.innerHeight) / window.innerHeight));
   }
@@ -237,6 +241,8 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
     wake();
   }
 
+  // Click/drag end restores tsuru burst (como estava). Hover chiclete stretch
+  // stays while the pointer is on the rope; pointerleave also bursts on unstick.
   function finish(clientX: number, clientY: number, spawn: boolean): void {
     window.clearTimeout(pressTimer);
     const wasDrag = mode === 'drag';
@@ -297,6 +303,7 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
 
   window.addEventListener('pointerup', (event) => {
     if (mode === 'pending') {
+      // Tap without drag: burst like the original live behavior.
       window.clearTimeout(pressTimer);
       mode = 'idle';
       burst(0);
@@ -311,10 +318,16 @@ function startHero(heroEl: HTMLElement, magnetEl: HTMLElement, ropeEl: HTMLEleme
     finish(event.clientX, event.clientY, false);
   });
 
+  // Unstick from the rope: hover chiclete ends here; also burst on desgrudar
+  // (in addition to click/tap/drag finish above).
   heroEl.addEventListener('pointerleave', (event) => {
     if (event.pointerType === 'touch' || mode === 'drag') return;
     if (!hovering) return;
     hovering = false;
+    // Prefer last in-bounds pointer; leave events can report coords outside the hero.
+    const x = Number.isFinite(event.clientX) ? event.clientX : lastClientX;
+    const y = Number.isFinite(event.clientY) ? event.clientY : lastClientY;
+    burst(levelFor(x, y));
     beginReturn();
   });
 
