@@ -1,0 +1,5 @@
+# www -> apex (o canonical já aponta para o apex)
+https://www.shimenawa.com/* https://shimenawa.com/:splat 301
+
+# o índice correto do sitemap é sitemap-index.xml
+/sitemap.xml /sitemap-index.xml 301

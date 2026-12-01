@@ -26,7 +26,7 @@ const { articles } = Astro.props;
                 <span class="news-cat">{category.short}</span>
               </span>
               <span class="news-thumb">
-                <CoverPicture src={coverImage(article.id)} alt="" variant="card" />
+                <CoverPicture src={coverImage(article.id)} alt={article.data.coverAlt} variant="card" />
               </span>
               <span class="news-title">{article.data.title}</span>
             </a>
