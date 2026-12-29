@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CardStack from '../components/CardStack.astro';
-import NewsList from '../components/NewsList.astro';
-import NewYearCollection from '../components/NewYearCollection.astro';
-import ProjectHeart from '../components/ProjectHeart.astro';
+import HomeNewsroom from '../components/HomeNewsroom.astro';
 import CraneIcon from '../components/CraneIcon.astro';
 import RopeMark from '../components/RopeMark.astro';
 import { featuredArticles, getArticles } from '../lib/articles';
@@ -12,7 +9,6 @@ import { site } from '../lib/site';
 
 const articles = await getArticles();
 const featured = await featuredArticles();
-const news = articles.filter((article) => article.id !== 'kitsune-a-raposa-do-japao').slice(0, 5);
 ---
 
 <BaseLayout
@@ -46,74 +42,7 @@ const news = articles.filter((article) => article.id !== 'kitsune-a-raposa-do-ja
     </div>
   </section>
 
-  <section class="sheet sheet-lead" id="portal" data-hero-mission>
-    <div class="band band-lead">
-      <p class="label">(O que é)</p>
-      <div>
-        <p class="lead-xl" data-reveal>Shimenawa é a corda que separa o comum do sagrado.</p>
-        <p class="band-follow" data-reveal>
-          Aqui, ela dá nome a um site sobre o que fica do outro lado: lendas, espíritos e crenças do Japão, em português.
-        </p>
-        <p class="band-action">
-          <a class="btn" href="/sobre">Conheça o site →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet sheet-copy">
-    <div class="band band-copy">
-      <p class="label">(O que você encontra)</p>
-      <div>
-        <div class="copy-xl">
-          <p data-reveal>Yokai, santuários, destinos e a mesa.</p>
-        </div>
-        <p class="band-follow" data-reveal style="--d:1">
-          A raposa de pedra no santuário. O banho de fonte. O arroz que se come com a mão. Cada matéria explica de onde vem um costume e o que ele significa.
-        </p>
-        <p class="band-action">
-          <a class="btn" href="/categorias">Ver categorias →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <NewYearCollection articles={articles} />
-
-  <section class="band-work" id="foco">
-    <ProjectHeart />
-    <div class="work-inner">
-      <p class="label">(Comece por aqui)</p>
-      <CardStack articles={featured} showCover />
-    </div>
-  </section>
-
-  <section class="sheet sheet-news" id="recentes">
-    <span id="noticias" class="anchor-alias"></span>
-    <div class="band band-news">
-      <div class="news-side">
-        <p class="label">(Matérias recentes)</p>
-        <p class="news-more">
-          <a class="btn" href="/artigos">Todas as matérias →</a>
-        </p>
-      </div>
-      <NewsList articles={news} />
-    </div>
-  </section>
-
-  <section class="sheet sheet-cta">
-    <div class="band band-cta">
-      <p class="label">(Atravesse a corda)</p>
-      <div class="cta-copy">
-        <p class="cta-line">Uma história nova a cada poucos dias.</p>
-        <p class="band-follow">Siga pelo RSS ou comece pelo arquivo. Do outro lado da corda, sempre há mais uma lenda.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn" href="/artigos">Ver arquivo →</a>
-        <a class="btn" href="/rss.xml">RSS</a>
-      </div>
-    </div>
-  </section>
+  <HomeNewsroom articles={articles} featured={featured} />
   <script>
     import { startIntro } from '../scripts/intro.ts';
 

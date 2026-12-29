@@ -1,0 +1,277 @@
+---
+import { Picture } from 'astro:assets';
+import NewYearCollection from './NewYearCollection.astro';
+import { primaryCategory, type ArticleEntry } from '../lib/articles';
+import { cardWidths, coverImage, coverQuality } from '../lib/cover-images';
+import { articlePath, categories, categoryMap, categoryPath, isoDate, type CategoryId } from '../lib/site';
+
+interface Props {
+  articles: ArticleEntry[];
+  featured: ArticleEntry[];
+}
+const { articles, featured } = Astro.props;
+const lead = featured[0] ?? articles[0];
+const highlights = featured.filter((article) => article.id !== lead?.id).slice(0, 2);
+const reserved = new Set([lead?.id, ...highlights.map((article) => article.id)]);
+const latest = articles.filter((article) => !reserved.has(article.id)).slice(0, 5);
+const groups: { label: string; ja: string; ids: CategoryId[] }[] = [
+  { label: 'Lendas e espiritualidade', ja: '伝承', ids: ['lendas', 'yokai', 'mitologia-e-kami'] },
+  { label: 'Tradições e símbolos', ja: '伝統', ids: ['talismas-e-amuletos', 'simbolos', 'cultura'] },
+  { label: 'Conheça o Japão', ja: '日本', ids: ['templos-e-santuarios', 'destinos', 'festivais'] },
+  { label: 'Vida e história', ja: '暮らし', ids: ['cultura-e-costumes', 'historia', 'receitas'] },
+];
+const usedCovers = new Set([...reserved, ...latest.map((article) => article.id)]);
+const desks = groups.map((group) => ({
+  ...group,
+  sections: group.ids.map((id) => {
+    const matching = articles.filter((article) => article.data.categories.includes(id));
+    // Prefer a story actually catalogued here as its main subject; avoid repeated covers.
+    const headline = matching.find((article) => article.data.categories[0] === id && !usedCovers.has(article.id))
+      ?? matching.find((article) => !usedCovers.has(article.id))
+      ?? matching[0];
+    if (headline) usedCovers.add(headline.id);
+    return { category: categoryMap[id], headline, links: matching.filter((article) => article.id !== headline?.id).slice(0, 2) };
+  }),
+}));
+const shortDate = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+const fullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="sheet newsroom" id="portal" data-hero-mission>
+  <div class="newsroom-wrap">
+    <div class="newsroom-masthead">
+      <div>
+        <p class="newsroom-kicker">Cultura japonesa <span aria-hidden="true">•</span> 日本文化</p>
+        <h2>O Japão em português</h2>
+      </div>
+      <p class="newsroom-description">Lendas, espíritos e crenças. Lugares, costumes e os gestos que atravessam gerações. <a href="/sobre">Sobre o portal <span aria-hidden="true">↗</span></a></p>
+    </div>
+
+    <nav class="newsroom-nav" aria-label="Todas as categorias do portal">
+      <p class="newsroom-nav-hint"><a href="/categorias">Categorias <span aria-hidden="true">↗</span></a><span>Deslize para explorar <span aria-hidden="true">→</span></span></p>
+      <ul>
+        {categories.map((category) => (
+          <li><a href={categoryPath(category.id)}>{category.name}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="newsroom-top">
+      <section class="newsroom-feature" id="foco" aria-labelledby="newsroom-feature-title">
+        <div class="newsroom-section-head">
+          <h2 id="newsroom-feature-title">Em destaque</h2>
+          <span class="newsroom-note">Escolhas da redação</span>
+        </div>
+        {lead && (
+          <article class="newsroom-lead">
+            <a class="newsroom-lead-link" href={articlePath(lead.id)}>
+              <div class="newsroom-lead-heading">
+                <p class="newsroom-meta">{primaryCategory(lead).name}</p>
+                <h3>{lead.data.title}</h3>
+              </div>
+              <div class="newsroom-lead-picture">
+                <Picture src={coverImage(lead.id)} alt={lead.data.coverAlt} formats={['avif', 'webp']}
+                  widths={cardWidths} sizes="(min-width: 1040px) 800px, calc(100vw - 40px)"
+                  quality={coverQuality} loading="lazy" decoding="async" fetchpriority="low" />
+              </div>
+              <div class="newsroom-lead-copy">
+                <p>{lead.data.description}</p>
+                <span class="newsroom-read">Ler matéria <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </article>
+        )}
+        <div class="newsroom-secondary">
+          {highlights.map((article) => (
+            <article>
+              <a href={articlePath(article.id)}>
+                <Picture src={coverImage(article.id)} alt={article.data.coverAlt} formats={['avif', 'webp']}
+                  widths={cardWidths} sizes="(min-width: 1040px) 400px, (min-width: 560px) calc(50vw - 36px), 120px"
+                  quality={coverQuality} loading="lazy" decoding="async" fetchpriority="low" />
+                <div>
+                  <p class="newsroom-meta">{primaryCategory(article).short}</p>
+                  <h3>{article.data.title}</h3>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="newsroom-latest" id="recentes" aria-labelledby="newsroom-latest-title">
+        <span class="anchor-alias" id="noticias"></span>
+        <div class="newsroom-section-head">
+          <h2 id="newsroom-latest-title">Últimas matérias</h2>
+        </div>
+        <ol class="newsroom-timeline">
+          {latest.map((article, index) => (
+            <li>
+              <span class="newsroom-timeline-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <a href={articlePath(article.id)}>
+                <div class="newsroom-timeline-meta">
+                  <time datetime={isoDate(article.data.publishedAt)} title={fullDate.format(article.data.publishedAt)}>{shortDate.format(article.data.publishedAt)}</time>
+                  <span>{primaryCategory(article).short}</span>
+                </div>
+                <h3>{article.data.title}</h3>
+                <p>{article.data.teaser}</p>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="newsroom-all" href="/artigos">Todas as matérias <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+
+    <NewYearCollection articles={articles} compact />
+
+    <section class="newsroom-categories" aria-labelledby="newsroom-categories-title">
+      <div class="newsroom-section-head newsroom-category-head">
+        <h2 id="newsroom-categories-title">Por categoria</h2>
+        <a href="/categorias">Ver categorias <span aria-hidden="true">↗</span></a>
+      </div>
+      {desks.map((desk) => (
+        <section class="newsroom-desk">
+          <div class="newsroom-desk-head">
+            <h3>{desk.label}</h3>
+            <span lang="ja" aria-hidden="true">{desk.ja}</span>
+          </div>
+          <div class="newsroom-desk-grid">
+            {desk.sections.map(({ category, headline, links }) => (
+              <section class="newsroom-category">
+                <h4><a href={categoryPath(category.id)}>{category.name} <span aria-hidden="true">↗</span></a></h4>
+                {headline && (
+                  <article class="newsroom-category-lead">
+                    <a href={articlePath(headline.id)}>
+                      <Picture src={coverImage(headline.id)} alt={headline.data.coverAlt} formats={['avif', 'webp']}
+                        widths={cardWidths} sizes="(min-width: 1040px) 400px, (min-width: 700px) calc(33vw - 28px), 120px"
+                        quality={coverQuality} loading="lazy" decoding="async" fetchpriority="low" />
+                      <h5>{headline.data.title}</h5>
+                    </a>
+                  </article>
+                )}
+                {links.length > 0 && (
+                  <ul class="newsroom-category-links">
+                    {links.map((article) => <li><a href={articlePath(article.id)}>{article.data.title} <span aria-hidden="true">↗</span></a></li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section class="newsroom-cta" aria-labelledby="newsroom-cta-title">
+      <div>
+        <p class="newsroom-kicker">Do outro lado da corda</p>
+        <h2 id="newsroom-cta-title">Continue explorando.</h2>
+        <p>Uma história nova a cada poucos dias. Siga as matérias pelo RSS ou encontre sua próxima leitura no arquivo.</p>
+      </div>
+      <div class="newsroom-cta-actions">
+        <a class="btn" href="/artigos">Ver arquivo ↗</a>
+        <a class="btn" href="/rss.xml">RSS ↗</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .newsroom {
+    --news-muted: #565656;
+    --news-rule: #d4d4d4;
+    --news-red: #b5000f;
+    scroll-margin-top: calc(var(--header) + 12px);
+    padding-block: clamp(36px, 5vw, 72px);
+  }
+  .newsroom-wrap { width: var(--wrap); max-width: 1280px; margin-inline: auto; }
+  .newsroom :is(h2,h3,h4,h5,p,ol,ul) { margin: 0; }
+  .newsroom a { color: inherit; text-decoration: none; }
+  .newsroom a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .newsroom :is(a:hover,a:focus-visible) :is(h3,h5), .newsroom-nav a:hover,
+  .newsroom-category-links a:hover, .newsroom-category h4 a:hover { color: var(--news-red); text-decoration: underline; }
+  .newsroom-masthead { display: grid; gap: 14px; padding-bottom: 20px; }
+  .newsroom-kicker { color: var(--news-red); font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em; line-height: 1.6; }
+  .newsroom-masthead h2 { font-size: clamp(2.15rem, 6vw, 5.2rem); line-height: 1; letter-spacing: -.055em; margin-top: 8px; font-weight: 650; overflow-wrap: anywhere; }
+  .newsroom-description { color: var(--news-muted); font-size: .94rem; line-height: 1.6; max-width: 440px; }
+  .newsroom-description a { display: inline-flex; align-items: center; gap:.35em; min-height: 44px; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  .newsroom-nav-hint { display: none; }
+  .newsroom-nav { border-block: 1px solid var(--news-rule); padding-block: 9px; }
+  .newsroom-nav ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 0 18px; }
+  .newsroom-nav a { display: flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 650; line-height: 1.35; }
+  .newsroom-top { display: grid; grid-template-columns: minmax(0,1fr); gap: 44px; padding-block: 30px 42px; }
+  .newsroom-feature,.newsroom-latest { min-width: 0; position: relative; scroll-margin-top: calc(var(--header) + 16px); }
+  .newsroom-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; padding-top: 12px; margin-bottom: 22px; border-top: 2px solid var(--ink); }
+  .newsroom-section-head h2 { font-size: clamp(1.38rem, 3vw, 2rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.14; }
+  .newsroom-note { color: var(--news-muted); font-size: .77rem; font-weight: 600; }
+  .newsroom picture, .newsroom picture img { display: block; width: 100%; }
+  .newsroom picture img { aspect-ratio: 16/10; height: auto; object-fit: cover; border-radius: 5px; }
+  .newsroom-lead-link { display: block; }
+  .newsroom-lead-picture img { aspect-ratio: 16/9; }
+  .newsroom-lead-heading { padding-bottom: 12px; }
+  .newsroom-lead-copy { padding-block: 16px 24px; }
+  .newsroom-meta { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--news-red); font-weight: 750; line-height: 1.4; }
+  .newsroom-lead h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.9rem,4vw,3.25rem); line-height: 1.08; letter-spacing: -.025em; margin-block: 9px 4px; overflow-wrap: anywhere; }
+  .newsroom-lead-copy > p:not(.newsroom-meta) { color: var(--news-muted); font-size: 1rem; line-height: 1.55; }
+  .newsroom-read { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; font-size: .83rem; font-weight: 750; min-height: 44px; }
+  .newsroom-secondary { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .newsroom-secondary article { min-width: 0; border-top: 1px solid var(--news-rule); padding-top: 16px; }
+  .newsroom-secondary a { display: grid; grid-template-columns: minmax(0,36%) minmax(0,1fr); align-items: start; gap: 13px; }
+  .newsroom-secondary h3 { font-family: var(--serif); font-size: clamp(1.18rem, 2.25vw, 1.62rem); line-height: 1.14; margin-top: 6px; font-weight: 700; overflow-wrap: anywhere; }
+  .newsroom-timeline { list-style: none; padding: 0; }
+  .newsroom-timeline li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding-block: 16px; border-bottom: 1px solid var(--news-rule); }
+  .newsroom-timeline li:first-child { padding-top: 0; }
+  .newsroom-timeline-index { color: var(--news-red); font-size: .73rem; font-weight: 750; padding-top: 4px; }
+  .newsroom-timeline-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; color: var(--news-muted); font-size: .72rem; font-weight: 650; }
+  .newsroom-timeline-meta span { color: var(--news-red); }
+  .newsroom-timeline h3 { font-size: 1.12rem; letter-spacing: -.025em; font-weight: 680; line-height: 1.35; margin-block: 5px 4px; overflow-wrap: anywhere; }
+  .newsroom-timeline p { font-size: .83rem; line-height: 1.48; color: var(--news-muted); }
+  .newsroom-all { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 700; font-size: .86rem; text-decoration: underline !important; text-underline-offset: .2em; }
+  .newsroom-categories { padding-block: 44px; }
+  .newsroom-category-head { margin-bottom: 34px; }
+  .newsroom-category-head > a { font-weight: 650; font-size: .85rem; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+  .newsroom-desk { margin-bottom: 42px; }
+  .newsroom-desk:last-child { margin-bottom: 0; }
+  .newsroom-desk-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--news-rule); padding-bottom: 10px; }
+  .newsroom-desk-head h3 { font-size: clamp(1.26rem,2.2vw,1.65rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; }
+  .newsroom-desk-head span { font-family: var(--jp); color: var(--news-red); font-size: .94rem; flex: none; }
+  .newsroom-desk-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .newsroom-category { min-width: 0; }
+  .newsroom-category h4 { color: var(--news-red); font-size: .79rem; font-weight: 760; line-height: 1.3; text-transform: uppercase; letter-spacing: .045em; }
+  .newsroom-category h4 a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+  .newsroom-category-lead a { display: grid; grid-template-columns: minmax(0,36%) minmax(0,1fr); gap: 12px; align-items: start; }
+  .newsroom-category-lead h5 { font-family: var(--serif); font-size: clamp(1.13rem,2vw,1.6rem); font-weight: 700; letter-spacing: -.012em; line-height: 1.18; overflow-wrap: anywhere; }
+  .newsroom-category-links { list-style: none; padding: 8px 0 0; }
+  .newsroom-category-links li { border-bottom: 1px solid var(--news-rule); }
+  .newsroom-category-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding-block: 8px; font-size: .86rem; line-height: 1.4; }
+  .newsroom-category-links a span { color: var(--news-muted); flex: none; }
+  .newsroom-cta { display: grid; gap: 20px; border-block: 1px solid var(--news-rule); padding: 30px 0; }
+  .newsroom-cta h2 { font-family: var(--serif); font-size: clamp(1.7rem,4vw,3rem); line-height: 1.08; margin-block: 6px 10px; }
+  .newsroom-cta p:not(.newsroom-kicker) { color: var(--news-muted); max-width: 600px; font-size: .95rem; line-height: 1.55; }
+  .newsroom-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  @media (max-width: 699px) {
+    .newsroom-nav-hint { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--news-muted); font-size: .72rem; }
+    .newsroom-nav-hint a { font-size: .8rem; gap: 6px; }
+    .newsroom-nav ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: max-content; column-gap: 20px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 0 4px 5px; scrollbar-width: thin; }
+    .newsroom-nav ul a { min-height: 44px; }
+    .newsroom-nav ul a:focus-visible { outline-offset: -2px; }
+    .newsroom-masthead h2 { font-size: clamp(2.15rem, 8.8vw, 3.1rem); }
+    .newsroom-description { font-size: .89rem; }
+  }
+  @media (min-width: 560px) {
+    .newsroom-secondary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .newsroom-secondary a { display: block; }
+    .newsroom-secondary a > div { padding-top: 11px; }
+  }
+  @media (min-width: 700px) {
+    .newsroom-masthead { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: end; }
+    .newsroom-desk-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+    .newsroom-category-lead a { display: block; }
+    .newsroom-category-lead h5 { padding-block: 10px 2px; }
+    .newsroom-category + .newsroom-category { border-left: 1px solid var(--news-rule); padding-left: 20px; }
+    .newsroom-cta { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  }
+  @media (min-width: 1040px) {
+    .newsroom-top { grid-template-columns: minmax(0,2.25fr) minmax(0,1fr); gap: 32px; }
+    .newsroom-latest { padding-left: 28px; border-left: 1px solid var(--news-rule); }
+  }
+</style>
