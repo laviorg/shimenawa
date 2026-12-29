@@ -1,0 +1,194 @@
+---
+import { articlePath } from '../lib/site';
+import type { ArticleEntry } from '../lib/articles';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+const byId = new Map(articles.map((article) => [article.id, article]));
+const readings = [
+  { slug: 'kadomatsu', moment: 'À porta', title: 'Kadomatsu: bambu e pinheiro', description: 'Os arranjos que recebem o novo ano.' },
+  { slug: 'o-que-e-shimenawa', moment: 'À porta', title: 'Shimenawa: a corda sagrada', description: 'A corda e a decoração chamada shimekazari.' },
+  { slug: 'soba', moment: 'À mesa · Véspera', title: 'Soba: o toshikoshi de Edo', description: 'A massa da passagem de ano na tradição de Tóquio.' },
+  { slug: 'udon', moment: 'À mesa · Começo do ano', title: 'Udon: o Ano-Novo de Kagawa', description: 'Uma tradição regional, com vermelho e branco.' },
+  { slug: 'senso-ji', moment: 'A primeira visita', title: 'Sensō-ji: o templo de Asakusa', description: 'O calendário e os costumes de um templo budista.' },
+];
+const ready = readings.every(({ slug }) => byId.has(slug));
+---
+
+{ready && (
+  <section class="sheet seasonal" id="ano-novo" aria-labelledby="ano-novo-title">
+    <div class="seasonal-inner">
+      <div class="seasonal-hero">
+        <img
+          class="seasonal-art"
+          src="/og/kadomatsu.jpg"
+          alt={byId.get('kadomatsu')!.data.coverAlt}
+          width="1200"
+          height="630"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="seasonal-copy">
+          <p class="seasonal-kicker">Coleção · Ano-Novo</p>
+          <h2 id="ano-novo-title">Ano-Novo no Japão: da porta à primeira visita</h2>
+          <p class="seasonal-intro">
+            Na entrada, bambu e pinheiro. À mesa, soba na véspera ou udon de Ano-Novo em Kagawa.
+            Depois, a primeira visita ao templo ou ao santuário. Cinco leituras para conhecer costumes que mudam de lugar para lugar.
+          </p>
+        </div>
+      </div>
+      <ol class="seasonal-readings">
+        {readings.map(({ slug, moment, title, description }, index) => (
+          <li>
+            <a href={articlePath(slug)}>
+              <span class="seasonal-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="seasonal-info">
+                <span class="seasonal-moment">{moment}</span>
+                <span class="seasonal-title">{title}</span>
+                <span class="seasonal-description">{description}</span>
+              </span>
+              <span class="seasonal-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .seasonal { scroll-margin-top: calc(var(--header, 100px) + 12px); }
+  .seasonal-inner {
+    width: var(--wrap, min(1120px, calc(100% - 40px)));
+    margin-inline: auto;
+    padding-block: clamp(28px, 5vw, 72px);
+  }
+  .seasonal-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 350px;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f8f4e9;
+  }
+  .seasonal-art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .seasonal-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #f8f4e9 0%, #f8f4e9f5 35%, #f8f4e914 72%, transparent);
+  }
+  .seasonal-copy {
+    width: min(57%, 610px);
+    padding: clamp(28px, 4.5vw, 56px);
+  }
+  .seasonal-kicker {
+    margin: 0 0 16px;
+    color: #b5000f;
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .seasonal-copy h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.15rem, 4.2vw, 4rem);
+    line-height: 1.06;
+    font-weight: 750;
+    letter-spacing: -.055em;
+    color: var(--ink, #111);
+    overflow-wrap: anywhere;
+  }
+  .seasonal-intro {
+    max-width: 440px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #343434;
+  }
+  .seasonal-readings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(20px, 3vw, 40px);
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .seasonal-readings li {
+    min-width: 0;
+    border-bottom: 1px solid #d4d4d4;
+  }
+  .seasonal-readings li:last-child { grid-column: 1 / -1; }
+  .seasonal-readings a {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 92px;
+    padding: 18px 0;
+    color: var(--ink, #111);
+    text-decoration: none;
+  }
+  .seasonal-number { color: #b5000f; font-weight: 750; font-size: .8rem; line-height: 1.75; }
+  .seasonal-info { min-width: 0; flex: 1; }
+  .seasonal-moment, .seasonal-title, .seasonal-description { display: block; }
+  .seasonal-moment {
+    color: #5b5b5b;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    line-height: 1.5;
+  }
+  .seasonal-title {
+    margin-block: 4px;
+    font-size: clamp(1.125rem, 1.65vw, 1.4rem);
+    letter-spacing: -.025em;
+    font-weight: 730;
+    line-height: 1.25;
+  }
+  .seasonal-description { font-size: .85rem; line-height: 1.45; color: #454545; }
+  .seasonal-arrow { flex: 0 0 auto; font-size: 1.25rem; line-height: 1.3; padding: 3px 2px; }
+  .seasonal-readings a:hover .seasonal-title,
+  .seasonal-readings a:focus-visible .seasonal-title { color: #b5000f; text-decoration: underline; }
+  .seasonal-readings a:focus-visible { outline: 2px solid #111; outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 760px) {
+    .seasonal-inner { padding-block: 28px 36px; }
+    .seasonal-hero { display: block; min-height: 0; }
+    .seasonal-art {
+      position: relative;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      aspect-ratio: 16 / 9;
+      object-position: 75% center;
+    }
+    .seasonal-hero::before {
+      top: 0;
+      height: min(280px, calc((100vw - 40px) * 9 / 16));
+      background: linear-gradient(180deg, transparent 58%, #f8f4e9);
+    }
+    .seasonal-copy { width: 100%; padding: 4px 20px 25px; }
+    .seasonal-kicker { margin-bottom: 11px; font-size: .69rem; }
+    .seasonal-copy h2 { font-size: clamp(1.85rem, 7.9vw, 2.65rem); letter-spacing: -.045em; }
+    .seasonal-intro { font-size: .94rem; }
+    .seasonal-readings { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+    .seasonal-readings a { gap: 11px; min-height: 64px; padding-block: 14px; }
+    .seasonal-readings li:last-child { grid-column: auto; }
+    .seasonal-title { font-size: 1.125rem; }
+  }
+</style>
