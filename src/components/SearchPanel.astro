@@ -35,7 +35,6 @@ const overlay = mode === 'overlay';
           spellcheck="false"
           enterkeyhint="search"
           aria-label="Buscar lendas, santuários, receitas"
-          aria-autocomplete="list"
           aria-controls={overlay ? 'search-dialog-results' : 'search-page-results'}
         />
         {
@@ -51,6 +50,7 @@ const overlay = mode === 'overlay';
     </form>
     <p class="search-status" aria-live="polite"></p>
     <ul class="search-results" id={overlay ? 'search-dialog-results' : 'search-page-results'}></ul>
+    <button type="button" class="search-more" data-search-more hidden>Mostrar mais matérias</button>
     <noscript>
       <p class="search-fallback">A busca roda no navegador e precisa de JavaScript.</p>
     </noscript>

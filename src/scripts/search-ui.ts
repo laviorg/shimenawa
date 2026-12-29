@@ -9,7 +9,7 @@ interface PagefindSearch {
 }
 
 interface PagefindModule {
-  options?: (opts: { excerptLength?: number }) => Promise<void>;
+  options?: (opts: { bundlePath?: string; excerptLength?: number }) => Promise<void>;
   search: (query: string) => Promise<PagefindSearch>;
 }
 
@@ -41,8 +41,7 @@ function escapeHtml(value: string): string {
       case "'":
         return '&#39;';
       default: {
-        const neverChar: never = char;
-        return neverChar;
+        return char;
       }
     }
   });
@@ -80,6 +79,7 @@ function loadPagefind(): Promise<PagefindModule | null> {
       await mod.options?.({ bundlePath: '/pagefind/', excerptLength: 22 });
       return mod;
     } catch {
+      pagefindPromise = null;
       return null;
     }
   })();
@@ -104,11 +104,24 @@ function countLabel(total: number): string {
   return `${total} matérias`;
 }
 
+interface Matches {
+  query: string;
+  ticket: number;
+  hits: PagefindSearch['results'];
+  shown: number;
+}
+const matches = new WeakMap<HTMLElement, Matches>();
+
 async function runSearch(root: HTMLElement, query: string): Promise<void> {
   const ticket = Number(root.dataset.ticket ?? '0') + 1;
   root.dataset.ticket = String(ticket);
   const list = root.querySelector('.search-results');
-  if (!list) return;
+  const more = root.querySelector<HTMLButtonElement>('[data-search-more]');
+  if (!list || !more) return;
+  matches.delete(root);
+  more.hidden = true;
+  more.disabled = false;
+  list.replaceChildren();
   const trimmed = query.trim();
   if (modeOf(root) === 'page') {
     const url = new URL(window.location.href);
@@ -127,24 +140,45 @@ async function runSearch(root: HTMLElement, query: string): Promise<void> {
     return;
   }
   setStatus(root, 'Buscando…');
-  const pagefind = await loadPagefind();
-  if (root.dataset.ticket !== String(ticket)) return;
-  if (!pagefind) {
-    list.replaceChildren();
-    setStatus(root, 'A busca fica disponível depois da publicação do site.');
+  try {
+    const pagefind = await loadPagefind();
+    if (!pagefind) throw new Error('Índice indisponível');
+    if (root.dataset.ticket !== String(ticket)) return;
+    const response = await pagefind.search(trimmed);
+    if (root.dataset.ticket !== String(ticket)) return;
+    if (!response.results.length) {
+      setStatus(root, `Nenhuma matéria para “${trimmed}”. Tente outro termo.`);
+      return;
+    }
+    const result: Matches = { query: trimmed, ticket, hits: response.results, shown: 0 };
+    matches.set(root, result);
+    await appendResults(root, result);
+  } catch {
+    if (root.dataset.ticket === String(ticket)) {
+      setStatus(root, 'Não foi possível carregar a busca. Tente novamente ou explore as categorias.');
+    }
+  }
+}
+
+async function appendResults(root: HTMLElement, found: Matches): Promise<void> {
+  const list = root.querySelector('.search-results');
+  const more = root.querySelector<HTMLButtonElement>('[data-search-more]');
+  if (!list || !more || more.disabled || found.shown >= found.hits.length) return;
+  more.disabled = true;
+  const start = found.shown;
+  let rows: PagefindResultData[];
+  try {
+    rows = await Promise.all(found.hits.slice(start, start + RESULT_LIMIT).map((hit) => hit.data()));
+  } catch {
+    if (matches.get(root) === found) {
+      more.hidden = false;
+      more.disabled = false;
+      setStatus(root, 'Não foi possível carregar as matérias. Toque em “Mostrar mais matérias” para tentar novamente.');
+    }
     return;
   }
-  const response = await pagefind.search(trimmed);
-  if (root.dataset.ticket !== String(ticket)) return;
-  const total = response.results.length;
-  if (total === 0) {
-    list.replaceChildren();
-    setStatus(root, `Nenhuma matéria para “${trimmed}”.`);
-    return;
-  }
-  const slice = response.results.slice(0, RESULT_LIMIT);
-  const rows = await Promise.all(slice.map((result) => result.data()));
-  if (root.dataset.ticket !== String(ticket)) return;
+  if (root.dataset.ticket !== String(found.ticket)) return;
+  const trimmed = found.query;
   const fragment = document.createDocumentFragment();
   for (const row of rows) {
     const title = metaValue(row.meta, 'title') || 'Matéria';
@@ -162,6 +196,7 @@ async function runSearch(root: HTMLElement, query: string): Promise<void> {
       thumb.width = 240;
       thumb.height = 134;
       thumb.decoding = 'async';
+      thumb.loading = 'lazy';
     }
     const copy = document.createElement('span');
     copy.className = 'search-copy';
@@ -182,13 +217,19 @@ async function runSearch(root: HTMLElement, query: string): Promise<void> {
     item.append(link);
     fragment.append(item);
   }
-  list.replaceChildren(fragment);
-  setStatus(root, countLabel(total));
+  const firstNew = fragment.querySelector<HTMLAnchorElement>('a');
+  list.append(fragment);
+  found.shown += rows.length;
+  more.disabled = false;
+  const total = found.hits.length;
+  more.hidden = found.shown >= total;
+  setStatus(root, more.hidden ? countLabel(total) : `${found.shown} de ${countLabel(total)}`);
+  if (start > 0) firstNew?.focus();
 }
 
 function focusables(root: HTMLElement): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>('input, button, a[href]')].filter(
-    (el) => !el.hasAttribute('disabled'),
+    (el) => !el.hidden && !el.hasAttribute('disabled'),
   );
 }
 
@@ -266,6 +307,10 @@ function wire(root: HTMLElement): void {
   const input = root.querySelector<HTMLInputElement>('.search-input');
   const form = root.querySelector('form');
   if (!input) return;
+  root.querySelector('[data-search-more]')?.addEventListener('click', () => {
+    const found = matches.get(root);
+    if (found && found.query === input.value.trim()) void appendResults(root, found);
+  });
   let timer = 0;
   input.addEventListener('input', () => {
     window.clearTimeout(timer);
@@ -275,6 +320,7 @@ function wire(root: HTMLElement): void {
   });
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
+    window.clearTimeout(timer);
     void runSearch(root, input.value);
   });
   root.querySelector('[data-search-close]')?.addEventListener('click', () => {

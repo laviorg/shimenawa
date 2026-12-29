@@ -3,7 +3,7 @@ const menu = document.querySelector<HTMLElement>('#site-menu');
 const header = document.querySelector<HTMLElement>('.site-header');
 
 function hideMenu(): void {
-  if (!menu || menu.hidden) return;
+  if (!menu || menu.hidden || button?.getAttribute('aria-expanded') === 'true') return;
   menu.hidden = true;
 }
 
@@ -15,6 +15,7 @@ function setMenu(open: boolean) {
     menu.hidden = false;
     header?.classList.remove('is-hidden');
     requestAnimationFrame(() => {
+      if (button.getAttribute('aria-expanded') !== 'true') return;
       document.body.classList.add('menu-open');
       menu.querySelector<HTMLElement>('a')?.focus();
     });
@@ -43,7 +44,14 @@ document.addEventListener('keydown', (event) => {
   const first = items[0];
   const last = items[items.length - 1];
   if (!first || !last) return;
-  if (event.shiftKey && document.activeElement === first) {
+  const firstLink = items[1];
+  if (!event.shiftKey && document.activeElement === button && firstLink) {
+    event.preventDefault();
+    firstLink.focus();
+  } else if (event.shiftKey && document.activeElement === firstLink) {
+    event.preventDefault();
+    button.focus();
+  } else if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
   } else if (!event.shiftKey && document.activeElement === last) {
