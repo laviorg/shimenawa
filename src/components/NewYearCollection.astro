@@ -4,9 +4,10 @@ import type { ArticleEntry } from '../lib/articles';
 
 interface Props {
   articles: ArticleEntry[];
+  compact?: boolean;
 }
 
-const { articles } = Astro.props;
+const { articles, compact = false } = Astro.props;
 const byId = new Map(articles.map((article) => [article.id, article]));
 const readings = [
   { slug: 'kadomatsu', moment: 'À porta', title: 'Kadomatsu: bambu e pinheiro', description: 'Os arranjos que recebem o novo ano.' },
@@ -19,7 +20,7 @@ const ready = readings.every(({ slug }) => byId.has(slug));
 ---
 
 {ready && (
-  <section class="sheet seasonal" id="ano-novo" aria-labelledby="ano-novo-title">
+  <section class:list={["sheet seasonal", { "seasonal-compact": compact }]} id="ano-novo" aria-labelledby="ano-novo-title">
     <div class="seasonal-inner">
       <div class="seasonal-hero">
         <img
@@ -190,5 +191,33 @@ const ready = readings.every(({ slug }) => byId.has(slug));
     .seasonal-readings a { gap: 11px; min-height: 64px; padding-block: 14px; }
     .seasonal-readings li:last-child { grid-column: auto; }
     .seasonal-title { font-size: 1.125rem; }
+  }
+  .seasonal-compact { border-block: 1px solid #d4d4d4; border-radius: 0; }
+  .seasonal-compact .seasonal-inner {
+    width: 100%; padding-block: 22px;
+  }
+  .seasonal-compact .seasonal-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+    gap: 16px; min-height: 0; border-radius: 7px; overflow: hidden;
+    background: #f1ece1;
+  }
+  .seasonal-compact .seasonal-hero::before { display: none; }
+  .seasonal-compact .seasonal-art {
+    position: static; height: auto; max-height: none; aspect-ratio: 16 / 9; object-position: center;
+  }
+  .seasonal-compact .seasonal-copy { width: 100%; padding: 0 20px 22px; }
+  .seasonal-compact .seasonal-kicker { margin-bottom: 8px; }
+  .seasonal-compact .seasonal-copy h2 {
+    font-family: var(--serif); font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    letter-spacing: -.025em; margin-bottom: 10px; font-weight: 700;
+  }
+  .seasonal-compact .seasonal-intro { max-width: none; font-size: .92rem; }
+  .seasonal-compact .seasonal-readings { margin-top: 12px; }
+  .seasonal-compact .seasonal-readings a { min-height: 66px; padding-block: 12px; }
+  .seasonal-compact .seasonal-title { font-size: 1rem; }
+  @media (min-width: 700px) {
+    .seasonal-compact .seasonal-hero { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); gap: 22px; }
+    .seasonal-compact .seasonal-art { height: 100%; }
+    .seasonal-compact .seasonal-copy { padding: 22px 22px 22px 0; }
   }
 </style>
